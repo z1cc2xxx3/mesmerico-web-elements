@@ -38,10 +38,6 @@ GALLERY_SOURCE = os.path.join(WS, 'site', 'gallery-source')
 GALLERY = [
     ('十种图-示例画廊-v1.0/00-overview-ten-types.html', 'ten-types.html',
      '十种图全图型对照', '一张图看全 Archify 能画的十种结构图，点开任意一种都能进去看细节'),
-    ('独立站订单履约-SOP-v1.0/独立站-下单到售后全流程-SOP-v1.0.html', 'order-sop.html',
-     '独立站下单到售后全流程', '用流程图讲清一个跨境订单从付款到售后的每一步，含分叉和异常'),
-    ('AI组织分工与数据流-v1.0/AI组织-DSH-Hermes-Pi-Grok-分工与数据流-v1.0.html', 'ai-org.html',
-     'AI 组织分工与数据流', 'DSH / Hermes / Pi / Grok 各自管什么、数据怎么流'),
     ('样例-archify自带示例/Archify示例-Web应用架构-v1.0.html', 'web-arch.html',
      'Web 应用架构样例', '官方示例：谁和谁连着、边界在哪，点方块可逐级查看'),
     ('十种图-示例画廊-v1.0/04-dataflow-orders-to-reconciliation.html', 'dataflow-orders.html',
