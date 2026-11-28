@@ -220,9 +220,6 @@
       transform-origin: left center;
     }
     .el-scroll-2__head {
-      position: sticky;
-      top: 4px;
-      z-index: 2;
       display: flex;
       align-items: baseline;
       justify-content: space-between;
@@ -230,9 +227,7 @@
       margin: 0 -16px 4px;
       padding: 8px 16px;
       background: color-mix(in srgb, currentColor 4%, transparent);
-      border-bottom: 1px solid color-mix(in srgb, currentColor 6%, transparent);
-      -webkit-backdrop-filter: blur(8px);
-      backdrop-filter: blur(8px);
+      border-bottom: 1px solid color-mix(in srgb, currentColor 8%, transparent);
     }
     .el-scroll-2__label {
       font-size: 11px;
@@ -476,7 +471,7 @@
       font-size: 10px;
       font-weight: 600;
       letter-spacing: .2em;
-      color: #14b8a6;
+      color: color-mix(in srgb, #14b8a6 72%, currentColor);
     }
     .el-scroll-4__title {
       margin: 10px 0 0;
@@ -602,13 +597,13 @@
       padding: 16px;
       border-radius: 12px;
       border: 1px solid color-mix(in srgb, currentColor 11%, transparent);
-      background: color-mix(in srgb, currentColor 5%, transparent);
-      -webkit-backdrop-filter: blur(10px);
-      backdrop-filter: blur(10px);
+      background: color-mix(in srgb, currentColor 6%, transparent);
+      -webkit-backdrop-filter: blur(16px) saturate(1.1);
+      backdrop-filter: blur(16px) saturate(1.1);
       box-shadow: 0 6px 18px color-mix(in srgb, currentColor 7%, transparent);
       transform-origin: top center;
       transform: scale(calc(1 - 0.04 * var(--k, 0)));
-      opacity: calc(1 - 0.28 * var(--k, 0));
+      opacity: calc(1 - 0.14 * var(--k, 0));
       transition: transform 180ms cubic-bezier(.2, .7, .3, 1),
                   opacity 180ms cubic-bezier(.2, .7, .3, 1);
     }
