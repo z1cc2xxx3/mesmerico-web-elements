@@ -64,11 +64,32 @@
     clearTimeout(toastTimer);
     toastTimer = setTimeout(function () { toastEl.classList.remove('on'); }, 1700);
   }
+  /* 复制：clipboard API 在某些浏览器/环境里会一直不回调，所以加 1.2 秒兜底 */
   function copyText(text) {
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      return navigator.clipboard.writeText(text).catch(function () { return legacyCopy(text); });
-    }
-    return Promise.resolve(legacyCopy(text));
+    return new Promise(function (resolve, reject) {
+      var settled = false;
+      function finish(ok) {
+        if (settled) return;
+        settled = true;
+        ok ? resolve() : reject(new Error('copy failed'));
+      }
+      function fallback() {
+        try { legacyCopy(text); finish(true); } catch (e) { finish(false); }
+      }
+      var timer = setTimeout(fallback, 1200);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () {
+          clearTimeout(timer);
+          finish(true);
+        }, function () {
+          clearTimeout(timer);
+          fallback();
+        });
+      } else {
+        clearTimeout(timer);
+        fallback();
+      }
+    });
   }
   function legacyCopy(text) {
     var ta = document.createElement('textarea');

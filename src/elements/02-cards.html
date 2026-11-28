@@ -1,0 +1,417 @@
+<template data-el data-cat="cards" data-name="卡片 · 玻璃光晕" data-desc="鼠标划过时一团柔光跟着走，用来突出最重要的一张卡。" data-tags="玻璃,光晕,悬停" data-height="200" data-level="easy">
+  <div class="el-cards-1">
+    <span class="el-cards-1__glow" aria-hidden="true"></span>
+    <p class="el-cards-1__eyebrow"><span class="el-cards-1__pulse" aria-hidden="true"></span>本周同步</p>
+    <h3 class="el-cards-1__title">新增 1,284 条线索</h3>
+    <p class="el-cards-1__text">8 个渠道自动归集，重复项已合并。</p>
+    <p class="el-cards-1__foot"><span>6 位成员在线</span><span class="el-cards-1__time">2 分钟前</span></p>
+  </div>
+  <style>
+    .el-cards-1,.el-cards-1 *{box-sizing:border-box}
+    .el-cards-1{
+      position:relative;isolation:isolate;overflow:hidden;
+      width:100%;max-width:360px;padding:24px;border-radius:14px;
+      text-align:left;color:inherit;
+      background:color-mix(in srgb,currentColor 4%,transparent);
+      border:1px solid color-mix(in srgb,currentColor 9%,transparent);
+      box-shadow:0 16px 40px -26px color-mix(in srgb,currentColor 42%,transparent);
+      -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+      transition:border-color .22s cubic-bezier(.2,.7,.3,1),box-shadow .22s cubic-bezier(.2,.7,.3,1);
+    }
+    .el-cards-1--live{
+      border-color:color-mix(in srgb,#6366f1 32%,transparent);
+      box-shadow:0 18px 44px -26px color-mix(in srgb,#6366f1 38%,transparent);
+    }
+    .el-cards-1__glow{
+      position:absolute;left:var(--el-cards-1-x,72%);top:var(--el-cards-1-y,18%);
+      width:220px;height:220px;border-radius:50%;pointer-events:none;z-index:-1;
+      background:radial-gradient(closest-side,color-mix(in srgb,#6366f1 44%,transparent),transparent 72%);
+      filter:blur(9px);opacity:0;transform:translate(-50%,-50%) scale(.7);
+      transition:opacity .26s cubic-bezier(.2,.7,.3,1),transform .26s cubic-bezier(.2,.7,.3,1);
+    }
+    .el-cards-1--live .el-cards-1__glow{opacity:1;transform:translate(-50%,-50%) scale(1)}
+    .el-cards-1__eyebrow{
+      margin:0;display:flex;align-items:center;gap:6px;
+      font-size:12px;line-height:1.2;letter-spacing:.04em;
+      color:color-mix(in srgb,currentColor 55%,transparent);
+    }
+    .el-cards-1__pulse{width:6px;height:6px;border-radius:50%;background:#14b8a6;box-shadow:0 0 0 3px color-mix(in srgb,#14b8a6 18%,transparent)}
+    .el-cards-1__title{margin:10px 0 6px;font-size:15px;font-weight:600;line-height:1.45;letter-spacing:.01em}
+    .el-cards-1__text{margin:0;font-size:13px;line-height:1.55;color:color-mix(in srgb,currentColor 62%,transparent)}
+    .el-cards-1__foot{
+      margin:16px 0 0;padding-top:12px;display:flex;justify-content:space-between;gap:8px;
+      font-size:12px;line-height:1.4;color:color-mix(in srgb,currentColor 48%,transparent);
+      border-top:1px solid color-mix(in srgb,currentColor 8%,transparent);
+    }
+    .el-cards-1__time{color:color-mix(in srgb,currentColor 36%,transparent)}
+  </style>
+  <script>
+    (function () {
+      var s = document.currentScript;
+      var scope = (s && (s.closest('.stage') || s.parentElement)) || document;
+      var root = scope.querySelector('.el-cards-1') || document.querySelector('.el-cards-1');
+      if (!root || root.dataset.elReady) return;
+      root.dataset.elReady = '1';
+      function track(e) {
+        var r = root.getBoundingClientRect();
+        root.style.setProperty('--el-cards-1-x', (e.clientX - r.left) + 'px');
+        root.style.setProperty('--el-cards-1-y', (e.clientY - r.top) + 'px');
+      }
+      root.addEventListener('pointerenter', function (e) {
+        track(e);
+        root.classList.add('el-cards-1--live');
+      });
+      root.addEventListener('pointermove', track);
+      root.addEventListener('pointerleave', function () {
+        root.classList.remove('el-cards-1--live');
+      });
+    })();
+  </script>
+</template>
+
+<template data-el data-cat="cards" data-name="卡片 · 渐变描边" data-desc="一圈缓慢流动的渐变边，适合放升级提示或主推方案。" data-tags="渐变,描边,套餐" data-height="200" data-level="medium">
+  <div class="el-cards-2">
+    <div class="el-cards-2__head">
+      <h3 class="el-cards-2__title">团队版</h3>
+      <span class="el-cards-2__badge">推荐</span>
+    </div>
+    <p class="el-cards-2__text">无限项目 · 审计日志 · 优先支持</p>
+    <div class="el-cards-2__row">
+      <p class="el-cards-2__price">¥199<span class="el-cards-2__unit">/月</span></p>
+      <button class="el-cards-2__cta" type="button">升级方案</button>
+    </div>
+  </div>
+  <style>
+    @property --el-cards-2-angle{syntax:"<angle>";inherits:false;initial-value:0deg}
+    .el-cards-2,.el-cards-2 *{box-sizing:border-box}
+    .el-cards-2{
+      position:relative;isolation:isolate;
+      width:100%;max-width:360px;padding:16px;border-radius:14px;
+      text-align:left;color:inherit;
+      background:color-mix(in srgb,currentColor 4%,transparent);
+      border:1px solid color-mix(in srgb,currentColor 9%,transparent);
+      box-shadow:0 16px 40px -30px color-mix(in srgb,currentColor 50%,transparent);
+    }
+    @supports (mask-composite:exclude) or (-webkit-mask-composite:xor){
+      .el-cards-2::before{
+        content:"";position:absolute;inset:0;z-index:2;padding:1px;border-radius:inherit;
+        box-sizing:border-box;pointer-events:none;
+        background:conic-gradient(from var(--el-cards-2-angle,0deg),
+          transparent 0deg,
+          #6366f1 36deg,
+          #14b8a6 82deg,
+          transparent 152deg,
+          transparent 230deg,
+          color-mix(in srgb,#6366f1 70%,transparent) 298deg,
+          transparent 356deg);
+        -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+        mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+        mask-composite:exclude;-webkit-mask-composite:xor;
+        animation:el-cards-2-flow 18s linear infinite;
+      }
+    }
+    @keyframes el-cards-2-flow{to{--el-cards-2-angle:360deg}}
+    @media (prefers-reduced-motion:reduce){
+      .el-cards-2::before{animation:none}
+    }
+    .el-cards-2__head{display:flex;align-items:center;gap:8px}
+    .el-cards-2__title{margin:0;font-size:15px;font-weight:600;line-height:1.4}
+    .el-cards-2__badge{
+      padding:1px 8px;border-radius:8px;font-size:12px;line-height:1.6;
+      color:#6366f1;border:1px solid color-mix(in srgb,#6366f1 30%,transparent);
+      background:color-mix(in srgb,#6366f1 10%,transparent);
+    }
+    .el-cards-2__text{margin:6px 0 0;font-size:13px;line-height:1.5;color:color-mix(in srgb,currentColor 60%,transparent)}
+    .el-cards-2__row{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;margin-top:16px}
+    .el-cards-2__price{margin:0;font-size:20px;font-weight:600;line-height:1.2;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+    .el-cards-2__unit{margin-left:2px;font-size:12px;font-weight:400;color:color-mix(in srgb,currentColor 50%,transparent)}
+    .el-cards-2__cta{
+      height:32px;padding:0 12px;flex:0 0 auto;border:0;border-radius:10px;cursor:pointer;
+      font-size:12px;font-weight:600;line-height:1;color:#f6f7ff;
+      background:#6366f1;
+      transition:transform .2s cubic-bezier(.2,.7,.3,1),box-shadow .2s cubic-bezier(.2,.7,.3,1);
+    }
+    .el-cards-2__cta:hover{transform:translateY(-1px);box-shadow:0 6px 16px -6px color-mix(in srgb,#6366f1 70%,transparent)}
+    .el-cards-2__cta:active{transform:translateY(0)}
+    .el-cards-2__cta:focus-visible{outline:2px solid #6366f1;outline-offset:2px}
+  </style>
+</template>
+
+<template data-el data-cat="cards" data-name="卡片 · 封面悬停" data-desc="用渐变和 SVG 画封面，悬停时封面轻推、文字从下方浮现。" data-tags="封面,悬停,SVG" data-height="240" data-level="medium">
+  <div class="el-cards-3">
+    <div class="el-cards-3__media" aria-hidden="true">
+      <svg class="el-cards-3__art" viewBox="0 0 320 176" preserveAspectRatio="xMidYMid slice" focusable="false">
+        <g fill="none" stroke="#dbe4ff" stroke-opacity=".24">
+          <circle cx="246" cy="52" r="34"/>
+          <circle cx="246" cy="52" r="58"/>
+        </g>
+        <path d="M0 132c44-26 74-30 108-12s64 26 104 6 74-18 108 4v46H0z" fill="#070d1b" fill-opacity=".72"/>
+        <path d="M0 148c52-20 88-22 126-8s72 18 112 2 62-14 82-2v36H0z" fill="#050a15" fill-opacity=".9"/>
+        <g fill="#e6ecff" fill-opacity=".6">
+          <circle cx="56" cy="42" r="1.6"/><circle cx="96" cy="28" r="1.2"/>
+          <circle cx="140" cy="58" r="1.4"/><circle cx="88" cy="86" r="1.1"/>
+          <circle cx="190" cy="34" r="1.3"/>
+        </g>
+      </svg>
+    </div>
+    <span class="el-cards-3__tag">案例</span>
+    <div class="el-cards-3__caption">
+      <h3 class="el-cards-3__title">把首页加载压到 0.8 秒</h3>
+      <p class="el-cards-3__text">一次图片与字体层的性能改造复盘，含 6 个可复用步骤。</p>
+    </div>
+  </div>
+  <style>
+    .el-cards-3,.el-cards-3 *{box-sizing:border-box}
+    .el-cards-3{
+      position:relative;isolation:isolate;overflow:hidden;
+      width:100%;max-width:360px;height:176px;border-radius:14px;
+      text-align:left;color:inherit;
+      border:1px solid color-mix(in srgb,currentColor 12%,transparent);
+      box-shadow:0 18px 40px -28px color-mix(in srgb,currentColor 55%,transparent);
+    }
+    .el-cards-3__media{
+      position:absolute;inset:0;
+      background:
+        radial-gradient(120% 95% at 16% 6%,#474b9e 0%,rgba(71,75,158,0) 56%),
+        radial-gradient(95% 80% at 88% 18%,#0d6b64 0%,rgba(13,107,100,0) 58%),
+        linear-gradient(152deg,#1a1f4a 0%,#0b1020 62%,#070b16 100%);
+      transition:transform .24s cubic-bezier(.2,.7,.3,1);
+    }
+    .el-cards-3:hover .el-cards-3__media{transform:scale(1.04)}
+    .el-cards-3__media::after{
+      content:"";position:absolute;inset:0;
+      background:linear-gradient(to top,rgba(3,7,16,.9) 0%,rgba(3,7,16,.4) 46%,rgba(3,7,16,0) 78%);
+    }
+    .el-cards-3__art{position:absolute;inset:0;display:block;width:100%;height:100%}
+    .el-cards-3__tag{
+      position:absolute;z-index:2;top:12px;left:12px;
+      padding:2px 8px;border-radius:8px;font-size:12px;line-height:1.5;
+      color:#eef2ff;background:rgba(8,14,28,.44);
+      border:1px solid rgba(219,227,255,.24);
+      -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+    }
+    .el-cards-3__caption{
+      position:absolute;z-index:2;left:16px;right:16px;bottom:16px;
+      transition:transform .24s cubic-bezier(.2,.7,.3,1);
+    }
+    .el-cards-3:hover .el-cards-3__caption{transform:translateY(-20px)}
+    .el-cards-3__title{
+      margin:0;font-size:15px;font-weight:600;line-height:1.35;color:#f4f7ff;
+      transform:translateY(4px);
+      transition:transform .24s cubic-bezier(.2,.7,.3,1);
+    }
+    .el-cards-3:hover .el-cards-3__title{transform:translateY(0)}
+    .el-cards-3__text{
+      position:absolute;left:0;right:0;top:100%;margin:4px 0 0;
+      font-size:12px;line-height:1.5;color:#c3cee4;
+      opacity:0;transform:translateY(6px);
+      transition:opacity .22s cubic-bezier(.2,.7,.3,1) .04s,transform .22s cubic-bezier(.2,.7,.3,1) .04s;
+    }
+    .el-cards-3:hover .el-cards-3__text{opacity:1;transform:translateY(0)}
+  </style>
+</template>
+
+<template data-el data-cat="cards" data-name="卡片 · 数据指标" data-desc="一个数字、一个环比徽标、一条迷你趋势，适合放仪表盘顶部。" data-tags="指标,趋势,数据" data-height="240" data-level="medium">
+  <div class="el-cards-4">
+    <div class="el-cards-4__head">
+      <p class="el-cards-4__label">本月成交额</p>
+      <span class="el-cards-4__badge el-cards-4__badge--up">
+        <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="M6 9.6V3M3.2 5.6 6 2.6l2.8 3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        12.4%
+      </span>
+    </div>
+    <p class="el-cards-4__value">12,480<span class="el-cards-4__unit">单</span></p>
+    <div class="el-cards-4__spark">
+      <svg viewBox="0 0 240 46" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <path class="el-cards-4__area" d="M0 36C20 33 30 38 44 34C58 30 70 33 84 28C98 23 110 27 124 22C138 17 152 20 166 16C180 12 196 15 210 11C220 8 228 10 232 9L232 46L0 46Z"/>
+        <path class="el-cards-4__line" pathLength="1" d="M0 36C20 33 30 38 44 34C58 30 70 33 84 28C98 23 110 27 124 22C138 17 152 20 166 16C180 12 196 15 210 11C220 8 228 10 232 9"/>
+        <circle class="el-cards-4__dot" cx="232" cy="9" r="2.6"/>
+      </svg>
+    </div>
+    <div class="el-cards-4__foot">
+      <span>较上月 +1,326</span>
+      <span class="el-cards-4__down">
+        <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="M6 2.4V9M3.2 6.4 6 9.4l2.8-3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        退款率 0.8%
+      </span>
+    </div>
+  </div>
+  <style>
+    .el-cards-4,.el-cards-4 *{box-sizing:border-box}
+    .el-cards-4{
+      width:100%;max-width:360px;padding:16px;border-radius:14px;
+      text-align:left;color:inherit;
+      background:color-mix(in srgb,currentColor 4%,transparent);
+      border:1px solid color-mix(in srgb,currentColor 9%,transparent);
+      box-shadow:0 16px 40px -28px color-mix(in srgb,currentColor 45%,transparent);
+    }
+    .el-cards-4__head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+    .el-cards-4__label{margin:0;font-size:12px;line-height:1.5;color:color-mix(in srgb,currentColor 55%,transparent)}
+    .el-cards-4__badge{
+      display:inline-flex;align-items:center;gap:2px;flex:0 0 auto;
+      padding:1px 8px 1px 6px;border-radius:8px;
+      font-size:12px;font-weight:600;line-height:1.6;font-variant-numeric:tabular-nums;
+    }
+    .el-cards-4__badge--up{color:#10b981;background:color-mix(in srgb,#10b981 12%,transparent);border:1px solid color-mix(in srgb,#10b981 24%,transparent)}
+    .el-cards-4__value{margin:8px 0 0;font-size:36px;font-weight:600;line-height:1.15;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+    .el-cards-4__unit{margin-left:6px;font-size:12px;font-weight:400;letter-spacing:0;color:color-mix(in srgb,currentColor 48%,transparent)}
+    .el-cards-4__spark{margin-top:10px}
+    .el-cards-4__spark svg{display:block;width:100%;height:40px;overflow:visible}
+    .el-cards-4__area{fill:#6366f1;fill-opacity:.14}
+    .el-cards-4__line{fill:none;stroke:#6366f1;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    .el-cards-4:hover .el-cards-4__line{animation:el-cards-4-draw .26s cubic-bezier(.2,.7,.3,1)}
+    @keyframes el-cards-4-draw{from{stroke-dasharray:1;stroke-dashoffset:1}to{stroke-dasharray:1;stroke-dashoffset:0}}
+    .el-cards-4__dot{fill:#6366f1;stroke:color-mix(in srgb,#6366f1 22%,transparent);stroke-width:4}
+    .el-cards-4__foot{
+      display:flex;justify-content:space-between;gap:8px;margin-top:12px;padding-top:10px;
+      font-size:12px;line-height:1.4;color:color-mix(in srgb,currentColor 48%,transparent);
+      border-top:1px solid color-mix(in srgb,currentColor 8%,transparent);
+    }
+    .el-cards-4__down{display:inline-flex;align-items:center;gap:3px;color:#f43f5e}
+  </style>
+</template>
+
+<template data-el data-cat="cards" data-name="卡片 · 拼块网格" data-desc="一大两小的 Bento 拼法，窄了自动变单列，适合放概览信息。" data-tags="网格,Bento,布局" data-height="220" data-level="easy">
+  <div class="el-cards-5">
+    <div class="el-cards-5__grid">
+      <div class="el-cards-5__tile el-cards-5__tile--wide">
+        <div class="el-cards-5__top">
+          <span class="el-cards-5__kicker">总览</span>
+          <span class="el-cards-5__chip">本周 +6</span>
+        </div>
+        <p class="el-cards-5__big">24<span class="el-cards-5__unit">个项目</span></p>
+      </div>
+      <div class="el-cards-5__tile">
+        <p class="el-cards-5__kicker">进行中</p>
+        <p class="el-cards-5__num">8</p>
+        <span class="el-cards-5__bar el-cards-5__bar--low" aria-hidden="true"></span>
+      </div>
+      <div class="el-cards-5__tile">
+        <p class="el-cards-5__kicker">已完成</p>
+        <p class="el-cards-5__num">16</p>
+        <span class="el-cards-5__bar el-cards-5__bar--high" aria-hidden="true"></span>
+      </div>
+    </div>
+  </div>
+  <style>
+    .el-cards-5,.el-cards-5 *{box-sizing:border-box}
+    .el-cards-5{container-type:inline-size;width:100%;max-width:380px;color:inherit;text-align:left}
+    .el-cards-5__grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+    .el-cards-5__tile{
+      position:relative;overflow:hidden;padding:12px 14px;border-radius:12px;
+      background:color-mix(in srgb,currentColor 3%,transparent);
+      border:1px solid color-mix(in srgb,currentColor 9%,transparent);
+      transition:background .2s cubic-bezier(.2,.7,.3,1),border-color .2s cubic-bezier(.2,.7,.3,1);
+    }
+    .el-cards-5__tile:hover{
+      background:color-mix(in srgb,currentColor 6%,transparent);
+      border-color:color-mix(in srgb,currentColor 16%,transparent);
+    }
+    .el-cards-5__tile--wide{grid-column:span 2;min-height:78px}
+    .el-cards-5__tile--wide::after{
+      content:"";position:absolute;right:10px;bottom:4px;width:96px;height:32px;pointer-events:none;
+      background-image:radial-gradient(color-mix(in srgb,currentColor 28%,transparent) 1px,transparent 1px);
+      background-size:8px 8px;opacity:.45;
+      -webkit-mask-image:linear-gradient(to top left,#000 10%,transparent 85%);
+      mask-image:linear-gradient(to top left,#000 10%,transparent 85%);
+    }
+    .el-cards-5__top{display:flex;align-items:center;justify-content:space-between;gap:8px;position:relative;z-index:1}
+    .el-cards-5__kicker{margin:0;font-size:12px;line-height:1.5;color:color-mix(in srgb,currentColor 55%,transparent)}
+    .el-cards-5__chip{
+      padding:0 6px;border-radius:6px;font-size:12px;line-height:1.6;
+      color:#14b8a6;background:color-mix(in srgb,#14b8a6 12%,transparent);
+    }
+    .el-cards-5__big{
+      position:relative;z-index:1;margin:10px 0 0;
+      font-size:24px;font-weight:600;line-height:1.1;letter-spacing:-.01em;font-variant-numeric:tabular-nums;
+    }
+    .el-cards-5__unit{margin-left:5px;font-size:12px;font-weight:400;color:color-mix(in srgb,currentColor 50%,transparent)}
+    .el-cards-5__num{margin:4px 0 0;font-size:20px;font-weight:600;line-height:1.1;font-variant-numeric:tabular-nums}
+    .el-cards-5__bar{
+      display:block;height:3px;margin-top:10px;border-radius:2px;
+      background:color-mix(in srgb,currentColor 10%,transparent);
+    }
+    .el-cards-5__bar--low{background-image:linear-gradient(to right,#14b8a6 0,#14b8a6 34%,transparent 34%)}
+    .el-cards-5__bar--high{background-image:linear-gradient(to right,#6366f1 0,#6366f1 66%,transparent 66%)}
+    @container (max-width:219px){
+      .el-cards-5__grid{grid-template-columns:1fr}
+      .el-cards-5__tile--wide{grid-column:auto;min-height:0}
+      .el-cards-5__tile{padding:8px 12px}
+      .el-cards-5__bar{display:none}
+      .el-cards-5__big{font-size:20px}
+      .el-cards-5__num{font-size:18px}
+    }
+  </style>
+</template>
+
+<template data-el data-cat="cards" data-name="卡片 · 列表行" data-desc="三行设置入口，悬停整行浮起并在左侧亮出强调条。" data-tags="列表,悬停,设置" data-height="240" data-level="easy">
+  <div class="el-cards-6">
+    <button class="el-cards-6__row" type="button">
+      <span class="el-cards-6__ico" aria-hidden="true">
+        <svg viewBox="0 0 16 16" width="16" height="16" focusable="false"><circle cx="6" cy="5.4" r="2.4" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M1.8 13.6c.3-2.4 2-3.9 4.2-3.9s3.9 1.5 4.2 3.9" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><path d="M10.8 4.2a2.2 2.2 0 0 1 .2 4.3M11.6 10.2c1.4.4 2.2 1.6 2.4 3.4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+      </span>
+      <span class="el-cards-6__txt">
+        <span class="el-cards-6__title">团队成员</span>
+        <span class="el-cards-6__sub">6 人 · 2 个邀请待接受</span>
+      </span>
+      <svg class="el-cards-6__chev" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <button class="el-cards-6__row" type="button">
+      <span class="el-cards-6__ico" aria-hidden="true">
+        <svg viewBox="0 0 16 16" width="16" height="16" focusable="false"><rect x="1.6" y="3.4" width="12.8" height="9.2" rx="2" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M1.6 6.6h12.8" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M4.2 9.8h3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+      </span>
+      <span class="el-cards-6__txt">
+        <span class="el-cards-6__title">收款方式</span>
+        <span class="el-cards-6__sub">Visa 尾号 4242 · 默认</span>
+      </span>
+      <svg class="el-cards-6__chev" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <button class="el-cards-6__row" type="button">
+      <span class="el-cards-6__ico" aria-hidden="true">
+        <svg viewBox="0 0 16 16" width="16" height="16" focusable="false"><path d="M8 2.2a3.3 3.3 0 0 1 3.3 3.3v2.7l1.3 2.1H3.4l1.3-2.1V5.5A3.3 3.3 0 0 1 8 2.2Z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M6.6 12.9a1.5 1.5 0 0 0 2.8 0" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+      </span>
+      <span class="el-cards-6__txt">
+        <span class="el-cards-6__title">通知偏好</span>
+        <span class="el-cards-6__sub">仅重要事件 · 邮件 + 站内</span>
+      </span>
+      <svg class="el-cards-6__chev" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </div>
+  <style>
+    .el-cards-6,.el-cards-6 *{box-sizing:border-box}
+    .el-cards-6{display:flex;flex-direction:column;gap:2px;width:100%;max-width:360px;color:inherit;text-align:left}
+    .el-cards-6__row{
+      position:relative;display:flex;align-items:center;gap:12px;width:100%;
+      padding:8px 10px;border-radius:10px;border:1px solid transparent;
+      background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer;
+      transition:transform .2s cubic-bezier(.2,.7,.3,1),background .2s cubic-bezier(.2,.7,.3,1),border-color .2s cubic-bezier(.2,.7,.3,1),box-shadow .2s cubic-bezier(.2,.7,.3,1);
+    }
+    .el-cards-6__row::before{
+      content:"";position:absolute;left:0;top:50%;width:2px;height:20px;border-radius:2px;
+      background:#6366f1;transform:translateY(-50%) scaleY(0);transform-origin:center;
+      transition:transform .2s cubic-bezier(.2,.7,.3,1);
+    }
+    .el-cards-6__row:hover{
+      transform:translateY(-2px);
+      background:color-mix(in srgb,currentColor 4%,transparent);
+      border-color:color-mix(in srgb,currentColor 9%,transparent);
+      box-shadow:0 8px 20px -14px color-mix(in srgb,currentColor 55%,transparent);
+    }
+    .el-cards-6__row:hover::before{transform:translateY(-50%) scaleY(1)}
+    .el-cards-6__row:focus-visible{outline:2px solid #6366f1;outline-offset:2px}
+    .el-cards-6__ico{
+      display:flex;align-items:center;justify-content:center;flex:0 0 auto;
+      width:32px;height:32px;border-radius:10px;
+      color:color-mix(in srgb,currentColor 72%,transparent);
+      background:color-mix(in srgb,currentColor 6%,transparent);
+      border:1px solid color-mix(in srgb,currentColor 8%,transparent);
+      transition:color .2s cubic-bezier(.2,.7,.3,1),background .2s cubic-bezier(.2,.7,.3,1);
+    }
+    .el-cards-6__row:hover .el-cards-6__ico{color:#6366f1;background:color-mix(in srgb,#6366f1 12%,transparent)}
+    .el-cards-6__txt{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1 1 auto}
+    .el-cards-6__title{font-size:13px;font-weight:600;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .el-cards-6__sub{font-size:12px;line-height:1.4;color:color-mix(in srgb,currentColor 50%,transparent);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .el-cards-6__chev{flex:0 0 auto;color:color-mix(in srgb,currentColor 35%,transparent);transition:transform .2s cubic-bezier(.2,.7,.3,1),color .2s cubic-bezier(.2,.7,.3,1)}
+    .el-cards-6__row:hover .el-cards-6__chev{transform:translateX(2px);color:color-mix(in srgb,currentColor 65%,transparent)}
+  </style>
+</template>

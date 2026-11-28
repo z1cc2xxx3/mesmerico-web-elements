@@ -14,7 +14,7 @@
 }
 html[data-theme="light"]{
   --bg:#f4f6fb; --bg2:#eaeef7;
-  --card:rgba(255,255,255,.78); --card-brd:rgba(16,24,40,.1);
+  --card:#ffffff; --card-brd:rgba(16,24,40,.085);
   --text:#131a28; --text2:#3f4a5f; --text3:#72809a;
   --accent:#0d9488; --accent2:#3b5bdb;
   --good:#047857; --warn:#b45309; --bad:#be123c;
@@ -134,6 +134,7 @@ html[data-theme="light"] .howto-card{box-shadow:0 20px 50px rgba(16,24,40,.08)}
 
 /* 两栏布局 */
 .layout{display:grid;grid-template-columns:200px minmax(0,1fr);gap:32px;padding-bottom:80px}
+.content{min-width:0}
 .rail{position:sticky;top:80px;align-self:start;display:flex;flex-direction:column;gap:2px;padding-bottom:24px}
 .rail-title{font:600 10.5px/1.4 var(--mono);letter-spacing:.16em;color:var(--text3);text-transform:uppercase;margin:0 0 10px;padding-left:10px}
 .rail a{
@@ -171,6 +172,7 @@ html[data-theme="light"] .howto-card{box-shadow:0 20px 50px rgba(16,24,40,.08)}
 
 /* 卡片网格 */
 .grid{display:grid;gap:20px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid > *, .card, .preview, .preview .stage{min-width:0}
 @media(min-width:1500px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
 .card{
@@ -187,9 +189,9 @@ html[data-theme="light"] .card:hover{box-shadow:0 18px 40px rgba(16,24,40,.1)}
   border-radius:16px 16px 0 0;
 }
 .preview .stage{
-  position:relative;width:100%;display:flex;flex-direction:column;
-  align-items:center;justify-content:center;gap:8px;color:var(--text);
+  position:relative;width:100%;display:block;text-align:center;color:var(--text);
 }
+.preview .stage > *{margin-left:auto;margin-right:auto}
 
 .meta{display:flex;align-items:flex-start;gap:8px;padding:12px 16px;border-top:1px solid var(--card-brd);border-radius:0 0 16px 16px;background:var(--card)}
 .meta-txt{min-width:0;flex:1}
@@ -248,7 +250,7 @@ footer{position:relative;z-index:1;max-width:1360px;margin:0 auto;padding:32px;b
 
 /* 断点 */
 @media(max-width:1180px){
-  .layout{grid-template-columns:1fr;gap:0}
+  .layout{grid-template-columns:minmax(0,1fr);gap:0}
   .rail{display:none}
   .chips{display:flex}
   main{padding:0 20px}
@@ -258,7 +260,7 @@ footer{position:relative;z-index:1;max-width:1360px;margin:0 auto;padding:32px;b
   .hero{grid-template-columns:1fr;gap:28px;padding:44px 0 32px}
 }
 @media(max-width:1000px){
-  .grid{grid-template-columns:1fr}
+  .grid{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:768px){
   .preview{padding:16px;min-height:min(var(--ph,160px),200px)}

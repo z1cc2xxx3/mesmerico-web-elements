@@ -1,0 +1,357 @@
+<template data-el data-cat="mobile" data-name="移动 · 底部标签栏" data-desc="手机端把导航钉在底部，拇指够得着，还替安全区留好了位置。" data-tags="底栏,标签,安全区" data-height="220" data-level="medium">
+  <div class="el-mobile-1">
+    <div class="el-mobile-1__stage" aria-hidden="true">
+      <span class="el-mobile-1__ghost"></span>
+      <span class="el-mobile-1__ghost el-mobile-1__ghost--mid"></span>
+      <span class="el-mobile-1__ghost el-mobile-1__ghost--short"></span>
+    </div>
+    <nav class="el-mobile-1__bar" aria-label="底部导航演示">
+      <div class="el-mobile-1__tabs">
+        <button type="button" class="el-mobile-1__tab" aria-current="page">
+          <svg class="el-mobile-1__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3.6 10.6 12 3.6l8.4 7"/>
+            <path d="M5.6 9.9V20h12.8V9.9"/>
+          </svg>
+          <span class="el-mobile-1__txt">首页</span>
+        </button>
+        <button type="button" class="el-mobile-1__tab">
+          <svg class="el-mobile-1__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="8.2"/>
+            <path d="m15.3 8.7-2 4.6-4.6 2 2-4.6z"/>
+          </svg>
+          <span class="el-mobile-1__txt">发现</span>
+        </button>
+        <button type="button" class="el-mobile-1__tab">
+          <svg class="el-mobile-1__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20.4 12.1c0 3.9-3.8 7.1-8.4 7.1-1 0-2-.15-2.9-.42L4.6 20l1.2-3.2a6.8 6.8 0 0 1-2.2-4.7c0-3.9 3.8-7.1 8.4-7.1s8.4 3.2 8.4 7.1Z"/>
+          </svg>
+          <span class="el-mobile-1__txt">消息</span>
+        </button>
+        <button type="button" class="el-mobile-1__tab">
+          <svg class="el-mobile-1__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="8.8" r="3.4"/>
+            <path d="M5.6 19.4c1.3-3 3.6-4.5 6.4-4.5s5.1 1.5 6.4 4.5"/>
+          </svg>
+          <span class="el-mobile-1__txt">我的</span>
+        </button>
+      </div>
+      <span class="el-mobile-1__handle" aria-hidden="true"></span>
+    </nav>
+  </div>
+  <style>
+    .el-mobile-1{width:100%;max-width:100%;box-sizing:border-box;display:flex;flex-direction:column;gap:12px;font-family:ui-sans-serif,system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+    .el-mobile-1__stage{box-sizing:border-box;display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:14px;border:1px solid color-mix(in srgb,currentColor 9%,transparent);background:color-mix(in srgb,currentColor 3%,transparent)}
+    .el-mobile-1__ghost{display:block;height:8px;border-radius:999px;background:color-mix(in srgb,currentColor 8%,transparent)}
+    .el-mobile-1__ghost--mid{width:64%}
+    .el-mobile-1__ghost--short{width:38%}
+    .el-mobile-1__bar{box-sizing:border-box;border-radius:16px;border:1px solid color-mix(in srgb,currentColor 12%,transparent);background:color-mix(in srgb,currentColor 7%,transparent);box-shadow:0 8px 18px color-mix(in srgb,currentColor 10%,transparent);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+    .el-mobile-1__tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+    .el-mobile-1__tab{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 2px;border:0;border-radius:12px;background:transparent;color:color-mix(in srgb,currentColor 58%,transparent);font-family:inherit;font-size:12px;font-weight:500;line-height:1.2;cursor:pointer;transition:color .2s cubic-bezier(.2,.7,.3,1),background-color .2s cubic-bezier(.2,.7,.3,1)}
+    .el-mobile-1__tab:hover{background:color-mix(in srgb,currentColor 5%,transparent)}
+    .el-mobile-1__tab:focus-visible{outline:2px solid #6366f1;outline-offset:2px}
+    .el-mobile-1__tab[aria-current="page"]{color:#6366f1;background:color-mix(in srgb,#6366f1 11%,transparent)}
+    .el-mobile-1__ico{display:block;width:20px;height:20px}
+    .el-mobile-1__txt{white-space:nowrap}
+    .el-mobile-1__tab.is-pop .el-mobile-1__ico{animation:el-mobile-1-pop .22s cubic-bezier(.2,.7,.3,1)}
+    .el-mobile-1__handle{display:block;width:36px;height:3px;margin:8px auto 0;border-radius:999px;background:color-mix(in srgb,currentColor 22%,transparent)}
+    @keyframes el-mobile-1-pop{0%{transform:scale(1)}45%{transform:scale(1.12)}100%{transform:scale(1)}}
+  </style>
+  <script>
+    (function () {
+      var s = document.currentScript;
+      var scope = (s && s.closest && s.closest('template')) || (s && s.parentElement) || document;
+      var root = scope.querySelector('.el-mobile-1');
+      if (!root || root.getAttribute('data-el-init') === '1') return;
+      root.setAttribute('data-el-init', '1');
+
+      var tabs = root.querySelectorAll('.el-mobile-1__tab');
+
+      for (var i = 0; i < tabs.length; i++) {
+        tabs[i].addEventListener('click', function () {
+          for (var j = 0; j < tabs.length; j++) tabs[j].removeAttribute('aria-current');
+          this.setAttribute('aria-current', 'page');
+          this.classList.remove('is-pop');
+          void this.offsetWidth;
+          this.classList.add('is-pop');
+        });
+      }
+
+      root.addEventListener('animationend', function (e) {
+        var tab = e.target && e.target.closest ? e.target.closest('.el-mobile-1__tab') : null;
+        if (tab) tab.classList.remove('is-pop');
+      });
+    })();
+  </script>
+</template>
+
+<template data-el data-cat="mobile" data-name="移动 · 自适应网格" data-desc="卡片数量不定、容器又窄时，让它自己决定每行放几个。" data-tags="网格,auto-fit,卡片" data-height="240" data-level="easy">
+  <div class="el-mobile-2">
+    <div class="el-mobile-2__grid">
+      <div class="el-mobile-2__cell"><span class="el-mobile-2__no">01</span><span class="el-mobile-2__nm">概览</span></div>
+      <div class="el-mobile-2__cell"><span class="el-mobile-2__no">02</span><span class="el-mobile-2__nm">订单</span></div>
+      <div class="el-mobile-2__cell"><span class="el-mobile-2__no">03</span><span class="el-mobile-2__nm">客户</span></div>
+      <div class="el-mobile-2__cell"><span class="el-mobile-2__no">04</span><span class="el-mobile-2__nm">设置</span></div>
+    </div>
+    <p class="el-mobile-2__hint">预览拖窄，每行自己少一列。</p>
+  </div>
+  <style>
+    .el-mobile-2{width:100%;max-width:100%;box-sizing:border-box;font-family:ui-sans-serif,system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+    .el-mobile-2__grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px}
+    .el-mobile-2__cell{position:relative;box-sizing:border-box;min-height:72px;padding:12px;border-radius:12px;border:1px solid color-mix(in srgb,currentColor 12%,transparent);background:color-mix(in srgb,currentColor 3%,transparent);display:flex;flex-direction:column;justify-content:space-between;gap:8px;overflow:hidden;transition:border-color .2s cubic-bezier(.2,.7,.3,1)}
+    .el-mobile-2__no{font-size:18px;font-weight:600;line-height:1;letter-spacing:.02em;font-variant-numeric:tabular-nums;color:color-mix(in srgb,currentColor 40%,transparent);transition:color .2s cubic-bezier(.2,.7,.3,1)}
+    .el-mobile-2__nm{font-size:13px;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .el-mobile-2__cell::after{content:"";position:absolute;left:12px;right:12px;bottom:8px;height:2px;border-radius:2px;background:#6366f1;transform:scaleX(0);transform-origin:left center;transition:transform .22s cubic-bezier(.2,.7,.3,1)}
+    .el-mobile-2__cell:hover{border-color:color-mix(in srgb,#6366f1 34%,transparent)}
+    .el-mobile-2__cell:hover .el-mobile-2__no{color:#6366f1}
+    .el-mobile-2__cell:hover::after{transform:scaleX(1)}
+    .el-mobile-2__hint{margin:10px 0 0;font-size:12px;line-height:1.5;color:color-mix(in srgb,currentColor 55%,transparent)}
+  </style>
+</template>
+
+<template data-el data-cat="mobile" data-name="移动 · 横滑吸附卡" data-desc="手机上一排卡片，滑一下就吸住一张，还留着下一张的边缘提示。" data-tags="横滑,吸附,卡片" data-height="220" data-level="medium">
+  <div class="el-mobile-3">
+    <div class="el-mobile-3__head">
+      <span class="el-mobile-3__title">本周精选</span>
+      <span class="el-mobile-3__count"><b class="el-mobile-3__cur">01</b> / 05</span>
+    </div>
+    <div class="el-mobile-3__track" tabindex="0" role="group" aria-label="横向卡片，可左右滑动">
+      <article class="el-mobile-3__card">
+        <span class="el-mobile-3__idx" aria-hidden="true">01</span>
+        <p class="el-mobile-3__name">磨砂玻璃卡</p>
+        <p class="el-mobile-3__tag">交互 · 6 个</p>
+      </article>
+      <article class="el-mobile-3__card">
+        <span class="el-mobile-3__idx" aria-hidden="true">02</span>
+        <p class="el-mobile-3__name">悬停微抬</p>
+        <p class="el-mobile-3__tag">动效 · 4 个</p>
+      </article>
+      <article class="el-mobile-3__card">
+        <span class="el-mobile-3__idx" aria-hidden="true">03</span>
+        <p class="el-mobile-3__name">细线描边</p>
+        <p class="el-mobile-3__tag">布局 · 8 个</p>
+      </article>
+      <article class="el-mobile-3__card">
+        <span class="el-mobile-3__idx" aria-hidden="true">04</span>
+        <p class="el-mobile-3__name">数字滚动</p>
+        <p class="el-mobile-3__tag">数据 · 3 个</p>
+      </article>
+      <article class="el-mobile-3__card">
+        <span class="el-mobile-3__idx" aria-hidden="true">05</span>
+        <p class="el-mobile-3__name">滚动进场</p>
+        <p class="el-mobile-3__tag">动画 · 5 个</p>
+      </article>
+    </div>
+  </div>
+  <style>
+    .el-mobile-3{width:100%;max-width:100%;box-sizing:border-box;font-family:ui-sans-serif,system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+    .el-mobile-3__head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:4px}
+    .el-mobile-3__title{font-size:13px;font-weight:600;line-height:1.4}
+    .el-mobile-3__count{font-size:12px;font-variant-numeric:tabular-nums;color:color-mix(in srgb,currentColor 50%,transparent)}
+    .el-mobile-3__count b{font-weight:600;color:#6366f1}
+    .el-mobile-3__track{display:flex;gap:12px;overflow-x:auto;overflow-y:hidden;padding:4px 16px 10px;scroll-snap-type:x mandatory;scroll-padding-inline:16px;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+    .el-mobile-3__track::-webkit-scrollbar{display:none}
+    .el-mobile-3__track:focus-visible{outline:2px solid #6366f1;outline-offset:2px;border-radius:14px}
+    .el-mobile-3__card{position:relative;flex:0 0 78%;scroll-snap-align:start;box-sizing:border-box;min-height:96px;padding:12px 14px;border-radius:14px;border:1px solid color-mix(in srgb,currentColor 12%,transparent);background:color-mix(in srgb,currentColor 4%,transparent);display:flex;flex-direction:column;justify-content:flex-end;gap:4px;transition:border-color .2s cubic-bezier(.2,.7,.3,1)}
+    .el-mobile-3__card:hover{border-color:color-mix(in srgb,#6366f1 30%,transparent)}
+    .el-mobile-3__idx{position:absolute;top:10px;right:12px;font-size:12px;font-variant-numeric:tabular-nums;letter-spacing:.06em;color:color-mix(in srgb,currentColor 34%,transparent)}
+    .el-mobile-3__name{margin:0;font-size:13px;font-weight:600;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .el-mobile-3__tag{margin:0;font-size:12px;line-height:1.4;color:color-mix(in srgb,currentColor 55%,transparent)}
+  </style>
+  <script>
+    (function () {
+      var s = document.currentScript;
+      var scope = (s && s.closest && s.closest('template')) || (s && s.parentElement) || document;
+      var root = scope.querySelector('.el-mobile-3');
+      if (!root || root.getAttribute('data-el-init') === '1') return;
+      root.setAttribute('data-el-init', '1');
+
+      var track = root.querySelector('.el-mobile-3__track');
+      var cur = root.querySelector('.el-mobile-3__cur');
+      var cards = root.querySelectorAll('.el-mobile-3__card');
+      if (!track || !cards.length) return;
+
+      var queued = false;
+      function pad(n) { return (n < 10 ? '0' : '') + n; }
+      function sync() {
+        queued = false;
+        var step = cards.length > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : cards[0].offsetWidth;
+        if (step <= 0) return;
+        var at = Math.round(track.scrollLeft / step);
+        if (at < 0) at = 0;
+        if (at > cards.length - 1) at = cards.length - 1;
+        if (cur) cur.textContent = pad(at + 1);
+      }
+
+      track.addEventListener('scroll', function () {
+        if (!queued) { queued = true; requestAnimationFrame(sync); }
+      }, { passive: true });
+      sync();
+    })();
+  </script>
+</template>
+
+<template data-el data-cat="mobile" data-name="移动 · 列表行" data-desc="消息、联系人这类列表，一行塞下头像、标题、副标题和时间。" data-tags="列表,头像,按压" data-height="260" data-level="easy">
+  <div class="el-mobile-4">
+    <div class="el-mobile-4__list">
+      <button type="button" class="el-mobile-4__row" data-tone="a">
+        <span class="el-mobile-4__ava" aria-hidden="true">林</span>
+        <span class="el-mobile-4__body">
+          <span class="el-mobile-4__name">林小满</span>
+          <span class="el-mobile-4__sub">首页的间距已经改好了</span>
+        </span>
+        <span class="el-mobile-4__time">9:41</span>
+      </button>
+      <button type="button" class="el-mobile-4__row" data-tone="b">
+        <span class="el-mobile-4__ava" aria-hidden="true">周</span>
+        <span class="el-mobile-4__body">
+          <span class="el-mobile-4__name">周与安</span>
+          <span class="el-mobile-4__sub">图片压到 120KB 再传一次</span>
+        </span>
+        <span class="el-mobile-4__time">昨天</span>
+      </button>
+      <button type="button" class="el-mobile-4__row" data-tone="c">
+        <span class="el-mobile-4__ava" aria-hidden="true">陈</span>
+        <span class="el-mobile-4__body">
+          <span class="el-mobile-4__name">陈默</span>
+          <span class="el-mobile-4__sub">合同我放到共享盘了</span>
+        </span>
+        <span class="el-mobile-4__time">周一</span>
+      </button>
+    </div>
+  </div>
+  <style>
+    .el-mobile-4{width:100%;max-width:100%;box-sizing:border-box;font-family:ui-sans-serif,system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+    .el-mobile-4__list{border:1px solid color-mix(in srgb,currentColor 12%,transparent);border-radius:14px;overflow:hidden;background:color-mix(in srgb,currentColor 2%,transparent)}
+    .el-mobile-4__row{display:flex;align-items:center;gap:12px;width:100%;box-sizing:border-box;min-height:56px;padding:8px 12px;border:0;background:transparent;color:inherit;font-family:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background-color .18s cubic-bezier(.2,.7,.3,1)}
+    .el-mobile-4__row:not(:last-child){box-shadow:inset 0 -1px 0 color-mix(in srgb,currentColor 9%,transparent)}
+    .el-mobile-4__row:hover{background:color-mix(in srgb,currentColor 4%,transparent)}
+    .el-mobile-4__row:active{background:color-mix(in srgb,currentColor 11%,transparent)}
+    .el-mobile-4__row:focus-visible{outline:2px solid #6366f1;outline-offset:-2px}
+    .el-mobile-4__ava{flex:0 0 36px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-size:14px;font-weight:600;letter-spacing:.02em;transition:box-shadow .18s cubic-bezier(.2,.7,.3,1)}
+    .el-mobile-4__row[data-tone="a"] .el-mobile-4__ava{color:#6366f1;background:color-mix(in srgb,#6366f1 16%,transparent)}
+    .el-mobile-4__row[data-tone="b"] .el-mobile-4__ava{color:#14b8a6;background:color-mix(in srgb,#14b8a6 16%,transparent)}
+    .el-mobile-4__row[data-tone="c"] .el-mobile-4__ava{color:#f59e0b;background:color-mix(in srgb,#f59e0b 16%,transparent)}
+    .el-mobile-4__row:active .el-mobile-4__ava{box-shadow:0 0 0 2px color-mix(in srgb,#6366f1 40%,transparent)}
+    .el-mobile-4__body{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px}
+    .el-mobile-4__name{font-size:13px;font-weight:600;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .el-mobile-4__sub{font-size:12px;line-height:1.35;color:color-mix(in srgb,currentColor 56%,transparent);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .el-mobile-4__time{flex:0 0 auto;font-size:12px;line-height:1.4;font-variant-numeric:tabular-nums;color:color-mix(in srgb,currentColor 46%,transparent)}
+  </style>
+</template>
+
+<template data-el data-cat="mobile" data-name="移动 · 表格转卡片" data-desc="同一份 HTML，桌面看是表格，手机看每行自动拆成标签卡。" data-tags="表格,容器查询,响应式" data-height="260" data-level="hard">
+  <div class="el-mobile-5">
+    <div class="el-mobile-5__wrap">
+      <table class="el-mobile-5__table">
+        <thead>
+          <tr>
+            <th scope="col">订单</th>
+            <th scope="col">状态</th>
+            <th scope="col">金额</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="订单">#2041</td>
+            <td data-label="状态"><span class="el-mobile-5__badge">已发货</span></td>
+            <td data-label="金额">¥ 268</td>
+          </tr>
+          <tr>
+            <td data-label="订单">#2042</td>
+            <td data-label="状态"><span class="el-mobile-5__badge" data-state="wait">待付款</span></td>
+            <td data-label="金额">¥ 96</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="el-mobile-5__hint">
+      <span class="el-mobile-5__hint--wide">现在够宽：3 列表格。</span>
+      <span class="el-mobile-5__hint--narrow">现在变窄：每行拆成标签卡。</span>
+    </p>
+  </div>
+  <style>
+    .el-mobile-5{container-type:inline-size;width:100%;max-width:100%;box-sizing:border-box;font-family:ui-sans-serif,system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+    .el-mobile-5__wrap{box-sizing:border-box;padding:12px;border-radius:14px;border:1px solid color-mix(in srgb,currentColor 12%,transparent);background:color-mix(in srgb,currentColor 3%,transparent);overflow:hidden}
+    .el-mobile-5__table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:13px}
+    .el-mobile-5__table th{font-size:12px;font-weight:500;text-align:left;padding:6px 8px;color:color-mix(in srgb,currentColor 52%,transparent);border-bottom:1px solid color-mix(in srgb,currentColor 10%,transparent)}
+    .el-mobile-5__table td{padding:10px 8px;border-bottom:1px solid color-mix(in srgb,currentColor 8%,transparent);overflow-wrap:anywhere}
+    .el-mobile-5__table tr:last-child td{border-bottom:0}
+    .el-mobile-5__table th:last-child,.el-mobile-5__table td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+    .el-mobile-5__badge{display:inline-block;padding:0 8px;border-radius:999px;font-size:12px;line-height:1.7;color:#14b8a6;background:color-mix(in srgb,#14b8a6 14%,transparent)}
+    .el-mobile-5__badge[data-state="wait"]{color:#f59e0b;background:color-mix(in srgb,#f59e0b 15%,transparent)}
+    .el-mobile-5__hint{margin:10px 0 0;font-size:12px;line-height:1.5;color:color-mix(in srgb,currentColor 55%,transparent)}
+    .el-mobile-5__hint--narrow{display:none}
+
+    @container (max-width: 380px){
+      .el-mobile-5__table thead{display:none}
+      .el-mobile-5__table,.el-mobile-5__table tbody{display:block}
+      .el-mobile-5__table tr{display:block;box-sizing:border-box;padding:8px 10px;margin-bottom:8px;border-radius:12px;border:1px solid color-mix(in srgb,currentColor 10%,transparent);background:color-mix(in srgb,currentColor 4%,transparent)}
+      .el-mobile-5__table tr:last-child{margin-bottom:0}
+      .el-mobile-5__table td{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:3px 0;border-bottom:0;text-align:right}
+      .el-mobile-5__table td::before{content:attr(data-label);font-size:12px;color:color-mix(in srgb,currentColor 52%,transparent)}
+      .el-mobile-5__table td:first-child{font-size:13px;font-weight:600}
+      .el-mobile-5__hint--wide{display:none}
+      .el-mobile-5__hint--narrow{display:inline}
+    }
+  </style>
+</template>
+
+<template data-el data-cat="mobile" data-name="移动 · 流体标题" data-desc="标题要在小屏不换行、大屏不显小，一段 clamp 就够。" data-tags="clamp,字号,标题" data-height="240" data-level="medium">
+  <div class="el-mobile-6">
+    <div class="el-mobile-6__stage">
+      <p class="el-mobile-6__eyebrow">流体标题</p>
+      <h3 class="el-mobile-6__title">窗口一变，字号自己跟上</h3>
+      <p class="el-mobile-6__sub">这行说明文字钉在 13px，永远不被挤扁。</p>
+    </div>
+    <div class="el-mobile-6__readout">
+      <span>容器 <b class="el-mobile-6__w">420</b> px</span>
+      <span>字号 <b class="el-mobile-6__f">18.0</b> px</span>
+    </div>
+    <div class="el-mobile-6__track" aria-hidden="true"><span class="el-mobile-6__knob"></span></div>
+  </div>
+  <style>
+    .el-mobile-6{container-type:inline-size;width:100%;max-width:100%;box-sizing:border-box;font-family:ui-sans-serif,system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+    .el-mobile-6__stage{box-sizing:border-box;padding:16px;border-radius:14px;border:1px solid color-mix(in srgb,currentColor 12%,transparent);background:color-mix(in srgb,currentColor 3%,transparent)}
+    .el-mobile-6__eyebrow{margin:0 0 8px;font-size:12px;letter-spacing:.1em;color:color-mix(in srgb,currentColor 50%,transparent)}
+    .el-mobile-6__title{margin:0;font-size:clamp(15px,calc(10px + 1.55cqi),24px);font-weight:600;line-height:1.25;letter-spacing:-.01em;overflow-wrap:anywhere}
+    .el-mobile-6__sub{margin:8px 0 0;font-size:13px;line-height:1.5;color:color-mix(in srgb,currentColor 60%,transparent)}
+    .el-mobile-6__readout{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-top:12px;font-size:12px;color:color-mix(in srgb,currentColor 58%,transparent)}
+    .el-mobile-6__readout b{font-weight:600;font-variant-numeric:tabular-nums;color:color-mix(in srgb,currentColor 88%,transparent)}
+    .el-mobile-6__track{position:relative;height:4px;margin-top:10px;border-radius:999px;background:color-mix(in srgb,currentColor 12%,transparent)}
+    .el-mobile-6__knob{position:absolute;top:-3px;left:0;width:10px;height:10px;border-radius:50%;background:#6366f1;box-shadow:0 0 0 2px color-mix(in srgb,#6366f1 22%,transparent);transition:transform .18s cubic-bezier(.2,.7,.3,1)}
+  </style>
+  <script>
+    (function () {
+      var s = document.currentScript;
+      var scope = (s && s.closest && s.closest('template')) || (s && s.parentElement) || document;
+      var root = scope.querySelector('.el-mobile-6');
+      if (!root || root.getAttribute('data-el-init') === '1') return;
+      root.setAttribute('data-el-init', '1');
+
+      var title = root.querySelector('.el-mobile-6__title');
+      var wOut = root.querySelector('.el-mobile-6__w');
+      var fOut = root.querySelector('.el-mobile-6__f');
+      var track = root.querySelector('.el-mobile-6__track');
+      var knob = root.querySelector('.el-mobile-6__knob');
+
+      function sync() {
+        var w = root.clientWidth || 0;
+        var fs = title ? parseFloat(getComputedStyle(title).fontSize) : 0;
+        if (wOut) wOut.textContent = Math.round(w);
+        if (fOut) fOut.textContent = (fs || 0).toFixed(1);
+        if (track && knob) {
+          var tw = track.clientWidth || 0;
+          var at = (Math.min(900, Math.max(320, w)) - 320) / 580;
+          knob.style.transform = 'translateX(' + Math.round(at * Math.max(0, tw - 10)) + 'px)';
+        }
+      }
+
+      if (typeof ResizeObserver === 'function') {
+        new ResizeObserver(sync).observe(root);
+      } else {
+        window.addEventListener('resize', sync);
+      }
+      sync();
+    })();
+  </script>
+</template>

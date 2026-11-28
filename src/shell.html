@@ -10,6 +10,9 @@
   /* 先定主题，避免刷新白闪 */
   (function () {
     try {
+      /* 地址栏带 ?theme=light 时优先，方便截图和分享 */
+      var q = new URLSearchParams(location.search).get('theme');
+      if (q === 'light' || q === 'dark') { document.documentElement.dataset.theme = q; return; }
       var t = localStorage.getItem('el-lib-theme');
       if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
     } catch (e) {}

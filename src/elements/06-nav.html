@@ -1,0 +1,533 @@
+<template data-el data-cat="nav" data-name="导航 · 顶栏下划线" data-desc="一行放完品牌、链接和按钮，链接下划线从中间展开。" data-tags="顶栏,链接,下划线" data-height="160" data-level="easy">
+  <div class="el-nav-1">
+    <span class="el-nav-1__brand">
+      <svg class="el-nav-1__mark" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false">
+        <rect x="1" y="1" width="18" height="18" rx="6" fill="#6366f1"/>
+        <path d="M7 13.4V6.6l6 6.8V6.6" fill="none" stroke="#eef2ff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="el-nav-1__word">Nebula</span>
+    </span>
+    <nav class="el-nav-1__links" aria-label="主导航">
+      <a class="el-nav-1__link el-nav-1__link--on" href="#">产品</a>
+      <a class="el-nav-1__link" href="#">文档</a>
+      <a class="el-nav-1__link" href="#">定价</a>
+    </nav>
+    <button class="el-nav-1__cta" type="button">开始</button>
+  </div>
+  <style>
+    .el-nav-1,.el-nav-1 *{box-sizing:border-box}
+    .el-nav-1{
+      container-type:inline-size;
+      display:flex;align-items:center;gap:12px;
+      width:100%;max-width:420px;height:52px;padding:0 12px;border-radius:14px;
+      color:inherit;text-align:left;
+      background:color-mix(in srgb,currentColor 5%,transparent);
+      border:1px solid color-mix(in srgb,currentColor 9%,transparent);
+      box-shadow:0 14px 34px -26px color-mix(in srgb,currentColor 45%,transparent);
+      -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+    }
+    .el-nav-1__brand{display:flex;align-items:center;gap:6px;flex:0 0 auto;min-width:0}
+    .el-nav-1__mark{display:block;flex:0 0 auto;border-radius:6px}
+    .el-nav-1__word{font-size:13px;font-weight:600;line-height:1;letter-spacing:.01em;white-space:nowrap}
+    .el-nav-1__links{display:flex;align-items:center;justify-content:center;gap:14px;flex:1 1 auto;min-width:0}
+    .el-nav-1__link{
+      position:relative;flex:0 0 auto;padding:3px 0;
+      font-size:12.5px;line-height:1.3;color:color-mix(in srgb,currentColor 62%,transparent);
+      text-decoration:none;white-space:nowrap;
+      transition:color .2s cubic-bezier(.2,.7,.3,1);
+    }
+    .el-nav-1__link::after{
+      content:"";position:absolute;left:0;right:0;bottom:-3px;height:1.5px;border-radius:2px;
+      background:#6366f1;transform:scaleX(0);transform-origin:center;
+      transition:transform .2s cubic-bezier(.2,.7,.3,1);
+    }
+    .el-nav-1__link:hover,.el-nav-1__link:focus-visible,.el-nav-1__link--on{color:currentColor}
+    .el-nav-1__link:hover::after,.el-nav-1__link:focus-visible::after,.el-nav-1__link--on::after{transform:scaleX(1)}
+    .el-nav-1__link:focus-visible{outline:2px solid #6366f1;outline-offset:2px;border-radius:4px}
+    .el-nav-1__cta{
+      flex:0 0 auto;height:32px;padding:0 12px;border:0;border-radius:10px;cursor:pointer;
+      font-size:12px;font-weight:600;line-height:1;color:#f6f7ff;background:#6366f1;
+      transition:transform .2s cubic-bezier(.2,.7,.3,1),box-shadow .2s cubic-bezier(.2,.7,.3,1);
+    }
+    .el-nav-1__cta:hover{transform:translateY(-1px);box-shadow:0 6px 16px -6px color-mix(in srgb,#6366f1 70%,transparent)}
+    .el-nav-1__cta:active{transform:translateY(0)}
+    .el-nav-1__cta:focus-visible{outline:2px solid #6366f1;outline-offset:2px}
+    @container (max-width:340px){
+      .el-nav-1__word{display:none}
+      .el-nav-1__links{gap:12px}
+    }
+  </style>
+  <script>
+    (function () {
+      var s = document.currentScript;
+      var scope = (s && (s.closest('.stage') || s.parentElement)) || document;
+      var root = scope.querySelector('.el-nav-1') || document.querySelector('.el-nav-1');
+      if (!root || root.dataset.elReady) return;
+      root.dataset.elReady = '1';
+      var links = [].slice.call(root.querySelectorAll('.el-nav-1__link'));
+      links.forEach(function (a) {
+        a.addEventListener('click', function (e) {
+          e.preventDefault();
+          links.forEach(function (x) { x.classList.toggle('el-nav-1__link--on', x === a); });
+        });
+      });
+    })();
+  </script>
+</template>
+
+<template data-el data-cat="nav" data-name="导航 · 滑动标签" data-desc="指示条按真实宽度滑到当前标签下面，面板跟着淡入。" data-tags="标签页,指示条,切换" data-height="220" data-level="medium">
+  <div class="el-nav-2">
+    <div class="el-nav-2__tabs" role="tablist" aria-label="视图切换">
+      <button class="el-nav-2__tab el-nav-2__tab--on" type="button" role="tab" aria-selected="true">概览</button>
+      <button class="el-nav-2__tab" type="button" role="tab" aria-selected="false" tabindex="-1">全部动态</button>
+      <button class="el-nav-2__tab" type="button" role="tab" aria-selected="false" tabindex="-1">成员</button>
+      <span class="el-nav-2__ink" aria-hidden="true"></span>
+    </div>
+    <div class="el-nav-2__panels">
+      <div class="el-nav-2__panel el-nav-2__panel--on" role="tabpanel">
+        <p class="el-nav-2__kicker">本周进度</p>
+        <p class="el-nav-2__line">24 个项目在推进，完成率 68%。</p>
+        <p class="el-nav-2__sub">较上周提升 6 个百分点</p>
+      </div>
+      <div class="el-nav-2__panel" role="tabpanel">
+        <p class="el-nav-2__kicker">待办</p>
+        <p class="el-nav-2__line">3 条提交待审，1 条冲突待处理。</p>
+        <p class="el-nav-2__sub">最晚今天 18:00 前处理</p>
+      </div>
+      <div class="el-nav-2__panel" role="tabpanel">
+        <p class="el-nav-2__kicker">成员</p>
+        <p class="el-nav-2__line">6 人在线，2 个邀请未接受。</p>
+        <p class="el-nav-2__sub">邀请 7 天后自动失效</p>
+      </div>
+    </div>
+  </div>
+  <style>
+    .el-nav-2,.el-nav-2 *{box-sizing:border-box}
+    .el-nav-2{width:100%;max-width:380px;color:inherit;text-align:left}
+    .el-nav-2__tabs{
+      position:relative;display:flex;align-items:center;gap:4px;
+      border-bottom:1px solid color-mix(in srgb,currentColor 9%,transparent);
+    }
+    .el-nav-2__tab{
+      height:36px;padding:0 12px;border:0;border-radius:8px 8px 0 0;background:transparent;
+      color:color-mix(in srgb,currentColor 60%,transparent);
+      font:inherit;font-size:12.5px;font-weight:500;line-height:1;cursor:pointer;white-space:nowrap;
+      transition:color .2s cubic-bezier(.2,.7,.3,1),background .2s cubic-bezier(.2,.7,.3,1);
+    }
+    .el-nav-2__tab:hover{color:currentColor;background:color-mix(in srgb,currentColor 4%,transparent)}
+    .el-nav-2__tab--on{color:currentColor;font-weight:600}
+    .el-nav-2__tab:focus-visible{outline:2px solid #6366f1;outline-offset:2px}
+    .el-nav-2__ink{
+      position:absolute;left:0;bottom:-1px;width:48px;height:2px;border-radius:2px;
+      background:#6366f1;box-shadow:0 1px 6px color-mix(in srgb,#6366f1 45%,transparent);
+      transform:translateX(0);pointer-events:none;
+    }
+    .el-nav-2--ready .el-nav-2__ink{
+      transition:transform .24s cubic-bezier(.2,.7,.3,1),width .24s cubic-bezier(.2,.7,.3,1);
+    }
+    .el-nav-2__panels{min-height:92px;padding-top:14px}
+    .el-nav-2__panel{display:none}
+    .el-nav-2__panel--on{display:block;animation:el-nav-2-in .22s cubic-bezier(.2,.7,.3,1)}
+    @keyframes el-nav-2-in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+    .el-nav-2__kicker{margin:0;font-size:12px;line-height:1.5;color:color-mix(in srgb,currentColor 50%,transparent)}
+    .el-nav-2__line{margin:6px 0 0;font-size:13px;line-height:1.5}
+    .el-nav-2__sub{margin:4px 0 0;font-size:12px;line-height:1.5;color:color-mix(in srgb,currentColor 42%,transparent)}
+    @media (prefers-reduced-motion:reduce){
+      .el-nav-2__ink,.el-nav-2__panel--on{animation:none;transition:none}
+    }
+  </style>
+  <script>
+    (function () {
+      var s = document.currentScript;
+      var scope = (s && (s.closest('.stage') || s.parentElement)) || document;
+      var root = scope.querySelector('.el-nav-2') || document.querySelector('.el-nav-2');
+      if (!root || root.dataset.elReady) return;
+      root.dataset.elReady = '1';
+      var bar = root.querySelector('.el-nav-2__tabs');
+      var ink = root.querySelector('.el-nav-2__ink');
+      var tabs = [].slice.call(root.querySelectorAll('.el-nav-2__tab'));
+      var panels = [].slice.call(root.querySelectorAll('.el-nav-2__panel'));
+
+      function place(tab) {
+        var i = tabs.indexOf(tab);
+        if (i < 0) return;
+        ink.style.width = tab.offsetWidth + 'px';
+        ink.style.transform = 'translateX(' + tab.offsetLeft + 'px)';
+        tabs.forEach(function (t, j) {
+          t.classList.toggle('el-nav-2__tab--on', j === i);
+          t.setAttribute('aria-selected', j === i ? 'true' : 'false');
+          t.tabIndex = j === i ? 0 : -1;
+        });
+        panels.forEach(function (p, j) {
+          p.classList.toggle('el-nav-2__panel--on', j === i);
+        });
+      }
+      function sync() {
+        place(root.querySelector('.el-nav-2__tab--on') || tabs[0]);
+      }
+      tabs.forEach(function (t) {
+        t.addEventListener('click', function () { place(t); });
+      });
+      bar.addEventListener('keydown', function (e) {
+        var i = tabs.indexOf(document.activeElement);
+        var d = e.key === 'ArrowRight' ? 1 : (e.key === 'ArrowLeft' ? -1 : 0);
+        if (i < 0 || !d) return;
+        e.preventDefault();
+        var next = tabs[(i + d + tabs.length) % tabs.length];
+        next.focus();
+        place(next);
+      });
+      sync();
+      requestAnimationFrame(function () { root.classList.add('el-nav-2--ready'); });
+      if (window.ResizeObserver) {
+        new ResizeObserver(sync).observe(bar);
+      } else {
+        window.addEventListener('resize', sync, { passive: true });
+      }
+    })();
+  </script>
+</template>
+
+<template data-el data-cat="nav" data-name="导航 · 面包屑" data-desc="斜杠分层，当前页加粗，祖先项悬停变强调色。" data-tags="面包屑,层级,路径" data-height="140" data-level="easy">
+  <nav class="el-nav-3" aria-label="面包屑">
+    <a class="el-nav-3__home" href="#" aria-label="首页">
+      <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M2.6 6.9 8 2.6l5.4 4.3V13a.8.8 0 0 1-.8.8H3.4a.8.8 0 0 1-.8-.8Z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>
+    </a>
+    <span class="el-nav-3__sep" aria-hidden="true">/</span>
+    <a class="el-nav-3__item" href="#">项目</a>
+    <span class="el-nav-3__sep" aria-hidden="true">/</span>
+    <a class="el-nav-3__item" href="#">网页元素库</a>
+    <span class="el-nav-3__sep" aria-hidden="true">/</span>
+    <span class="el-nav-3__now" aria-current="page">卡片分类</span>
+  </nav>
+  <style>
+    .el-nav-3,.el-nav-3 *{box-sizing:border-box}
+    .el-nav-3{
+      display:flex;flex-wrap:wrap;align-items:center;gap:2px 4px;
+      width:100%;max-width:420px;color:inherit;text-align:left;
+    }
+    .el-nav-3__home{
+      display:inline-flex;align-items:center;justify-content:center;
+      width:22px;height:22px;border-radius:7px;flex:0 0 auto;
+      color:color-mix(in srgb,currentColor 55%,transparent);
+      transition:color .18s cubic-bezier(.2,.7,.3,1),background .18s cubic-bezier(.2,.7,.3,1);
+    }
+    .el-nav-3__home:hover,.el-nav-3__home:focus-visible{color:#6366f1;background:color-mix(in srgb,#6366f1 10%,transparent)}
+    .el-nav-3__home:focus-visible{outline:2px solid #6366f1;outline-offset:2px}
+    .el-nav-3__sep{font-size:12.5px;line-height:1;color:color-mix(in srgb,currentColor 28%,transparent);padding:0 1px}
+    .el-nav-3__item{
+      position:relative;padding:2px 1px;font-size:12.5px;line-height:1.4;
+      color:color-mix(in srgb,currentColor 62%,transparent);text-decoration:none;
+      transition:color .18s cubic-bezier(.2,.7,.3,1);
+    }
+    .el-nav-3__item::after{
+      content:"";position:absolute;left:1px;right:1px;bottom:0;height:1px;border-radius:1px;
+      background:#6366f1;transform:scaleX(0);transform-origin:left;
+      transition:transform .2s cubic-bezier(.2,.7,.3,1);
+    }
+    .el-nav-3__item:hover,.el-nav-3__item:focus-visible{color:#6366f1}
+    .el-nav-3__item:hover::after,.el-nav-3__item:focus-visible::after{transform:scaleX(1)}
+    .el-nav-3__item:focus-visible{outline:2px solid #6366f1;outline-offset:2px;border-radius:4px}
+    .el-nav-3__now{font-size:12.5px;line-height:1.4;font-weight:600;color:currentColor}
+  </style>
+  <script>
+    (function () {
+      var s = document.currentScript;
+      var scope = (s && (s.closest('.stage') || s.parentElement)) || document;
+      var root = scope.querySelector('.el-nav-3') || document.querySelector('.el-nav-3');
+      if (!root) return;
+      [].slice.call(root.querySelectorAll('a')).forEach(function (a) {
+        a.addEventListener('click', function (e) { e.preventDefault(); });
+      });
+    })();
+  </script>
+</template>
+
+<template data-el data-cat="nav" data-name="导航 · 侧边导航" data-desc="竖向四项，当前项亮出左侧竖条，点击切换当前页。" data-tags="侧栏,高亮,切换" data-height="260" data-level="easy">
+  <div class="el-nav-4">
+    <nav class="el-nav-4__list" aria-label="后台导航">
+      <button class="el-nav-4__item el-nav-4__item--on" type="button" aria-current="page">
+        <span class="el-nav-4__name">仪表盘</span>
+      </button>
+      <button class="el-nav-4__item" type="button">
+        <span class="el-nav-4__name">订单</span>
+        <span class="el-nav-4__num">12</span>
+      </button>
+      <button class="el-nav-4__item" type="button">
+        <span class="el-nav-4__name">客户</span>
+        <span class="el-nav-4__num">48</span>
+      </button>
+      <button class="el-nav-4__item" type="button">
+        <span class="el-nav-4__name">设置</span>
+      </button>
+    </nav>
+    <p class="el-nav-4__foot" aria-live="polite">当前：仪表盘</p>
+  </div>
+  <style>
+    .el-nav-4,.el-nav-4 *{box-sizing:border-box}
+    .el-nav-4{width:100%;max-width:320px;color:inherit;text-align:left}
+    .el-nav-4__list{display:flex;flex-direction:column;gap:2px}
+    .el-nav-4__item{
+      position:relative;display:flex;align-items:center;gap:8px;width:100%;
+      padding:8px 10px 8px 14px;border:1px solid transparent;border-radius:10px;
+      background:transparent;color:color-mix(in srgb,currentColor 62%,transparent);
+      font:inherit;font-size:12.5px;line-height:1.4;text-align:left;cursor:pointer;
+      transition:background .2s cubic-bezier(.2,.7,.3,1),color .2s cubic-bezier(.2,.7,.3,1),border-color .2s cubic-bezier(.2,.7,.3,1);
+    }
+    .el-nav-4__item::before{
+      content:"";position:absolute;left:4px;top:50%;width:2px;height:16px;border-radius:2px;
+      background:#6366f1;transform:translateY(-50%) scaleY(0);transform-origin:center;
+      transition:transform .2s cubic-bezier(.2,.7,.3,1);
+    }
+    .el-nav-4__item:hover{color:currentColor;background:color-mix(in srgb,currentColor 4%,transparent)}
+    .el-nav-4__item--on{
+      color:currentColor;font-weight:600;
+      background:color-mix(in srgb,currentColor 6%,transparent);
+      border-color:color-mix(in srgb,currentColor 8%,transparent);
+    }
+    .el-nav-4__item--on::before{transform:translateY(-50%) scaleY(1)}
+    .el-nav-4__item:focus-visible{outline:2px solid #6366f1;outline-offset:2px}
+    .el-nav-4__name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .el-nav-4__num{
+      margin-left:auto;flex:0 0 auto;padding:0 6px;border-radius:6px;
+      font-size:12px;font-weight:500;line-height:1.6;font-variant-numeric:tabular-nums;
+      color:color-mix(in srgb,currentColor 55%,transparent);
+      background:color-mix(in srgb,currentColor 6%,transparent);
+    }
+    .el-nav-4__foot{margin:12px 0 0;padding-left:14px;font-size:12px;line-height:1.5;color:color-mix(in srgb,currentColor 45%,transparent)}
+  </style>
+  <script>
+    (function () {
+      var s = document.currentScript;
+      var scope = (s && (s.closest('.stage') || s.parentElement)) || document;
+      var root = scope.querySelector('.el-nav-4') || document.querySelector('.el-nav-4');
+      if (!root || root.dataset.elReady) return;
+      root.dataset.elReady = '1';
+      var items = [].slice.call(root.querySelectorAll('.el-nav-4__item'));
+      var foot = root.querySelector('.el-nav-4__foot');
+      items.forEach(function (item) {
+        item.addEventListener('click', function () {
+          items.forEach(function (x) {
+            var on = x === item;
+            x.classList.toggle('el-nav-4__item--on', on);
+            if (on) { x.setAttribute('aria-current', 'page'); }
+            else { x.removeAttribute('aria-current'); }
+          });
+          var name = item.querySelector('.el-nav-4__name');
+          if (foot && name) foot.textContent = '当前：' + name.textContent;
+        });
+      });
+    })();
+  </script>
+</template>
+
+<template data-el data-cat="nav" data-name="导航 · 下拉菜单" data-desc="悬停预览、点击固定，菜单卡片淡入并轻轻上移 4px。" data-tags="下拉,菜单,弹层" data-height="260" data-level="hard">
+  <div class="el-nav-5">
+    <div class="el-nav-5__bar">
+      <span class="el-nav-5__brand"><span class="el-nav-5__dot" aria-hidden="true"></span>工作区</span>
+      <button class="el-nav-5__trigger" type="button" aria-haspopup="menu" aria-expanded="false">
+        更多
+        <svg class="el-nav-5__chev" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="M2.8 4.6 6 7.8l3.2-3.2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+    <p class="el-nav-5__hint">团队空间 · 4 个成员</p>
+    <div class="el-nav-5__menu" role="menu" aria-label="更多操作">
+      <button class="el-nav-5__opt" type="button" role="menuitem">
+        <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><circle cx="6.4" cy="5.2" r="2.3" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M2.2 13.4c.3-2.3 2-3.8 4.2-3.8 1.4 0 2.6.6 3.3 1.7" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><path d="M11.6 8.4v3.6M9.8 10.2h3.6" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+        邀请成员
+        <span class="el-nav-5__key">⌘I</span>
+      </button>
+      <button class="el-nav-5__opt" type="button" role="menuitem">
+        <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M8 2.4v7.4M5.2 7.2 8 10l2.8-2.8" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M2.8 11.6v1.2a.8.8 0 0 0 .8.8h8.8a.8.8 0 0 0 .8-.8v-1.2" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+        导出数据
+        <span class="el-nav-5__key">⌘E</span>
+      </button>
+      <button class="el-nav-5__opt" type="button" role="menuitem">
+        <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><rect x="2.2" y="3.2" width="11.6" height="3.2" rx="1" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M3.4 6.4h9.2v6.4a.8.8 0 0 1-.8.8H4.2a.8.8 0 0 1-.8-.8Z" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M6.6 9.2h2.8" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+        归档项目
+        <span class="el-nav-5__key">⌘⇧A</span>
+      </button>
+    </div>
+  </div>
+  <style>
+    .el-nav-5,.el-nav-5 *{box-sizing:border-box}
+    .el-nav-5{
+      position:relative;width:100%;max-width:360px;min-height:184px;padding:12px;border-radius:12px;
+      color:inherit;text-align:left;
+      background:color-mix(in srgb,currentColor 2.5%,transparent);
+      border:1px solid color-mix(in srgb,currentColor 8%,transparent);
+    }
+    .el-nav-5__bar{display:flex;align-items:center;justify-content:space-between;gap:8px}
+    .el-nav-5__brand{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;line-height:1}
+    .el-nav-5__dot{width:6px;height:6px;border-radius:50%;background:linear-gradient(135deg,#14b8a6,#6366f1)}
+    .el-nav-5__trigger{
+      display:inline-flex;align-items:center;gap:4px;height:30px;padding:0 10px;
+      border:1px solid color-mix(in srgb,currentColor 11%,transparent);border-radius:10px;
+      background:color-mix(in srgb,currentColor 4%,transparent);
+      color:color-mix(in srgb,currentColor 78%,transparent);
+      font:inherit;font-size:12px;line-height:1;cursor:pointer;
+      transition:background .2s cubic-bezier(.2,.7,.3,1),border-color .2s cubic-bezier(.2,.7,.3,1),color .2s cubic-bezier(.2,.7,.3,1);
+    }
+    .el-nav-5__trigger:hover{background:color-mix(in srgb,currentColor 7%,transparent);border-color:color-mix(in srgb,currentColor 18%,transparent);color:currentColor}
+    .el-nav-5__trigger:focus-visible{outline:2px solid #6366f1;outline-offset:2px}
+    .el-nav-5__chev{transition:transform .2s cubic-bezier(.2,.7,.3,1)}
+    .el-nav-5--open .el-nav-5__chev{transform:rotate(180deg)}
+    .el-nav-5__hint{margin:12px 0 0;font-size:12px;line-height:1.5;color:color-mix(in srgb,currentColor 42%,transparent)}
+    .el-nav-5__menu{
+      position:absolute;z-index:3;top:50px;right:12px;width:184px;max-width:calc(100% - 24px);
+      padding:6px;border-radius:12px;
+      background:color-mix(in srgb,currentColor 8%,transparent);
+      border:1px solid color-mix(in srgb,currentColor 12%,transparent);
+      box-shadow:0 18px 40px -22px color-mix(in srgb,currentColor 55%,transparent);
+      -webkit-backdrop-filter:blur(16px) saturate(1.15);backdrop-filter:blur(16px) saturate(1.15);
+      opacity:0;visibility:hidden;transform:translateY(4px);pointer-events:none;
+      transition:opacity .18s cubic-bezier(.2,.7,.3,1),transform .18s cubic-bezier(.2,.7,.3,1),visibility 0s linear .18s;
+    }
+    .el-nav-5--open .el-nav-5__menu{
+      opacity:1;visibility:visible;transform:translateY(0);pointer-events:auto;
+      transition:opacity .18s cubic-bezier(.2,.7,.3,1),transform .18s cubic-bezier(.2,.7,.3,1),visibility 0s;
+    }
+    .el-nav-5__opt{
+      display:flex;align-items:center;gap:8px;width:100%;height:32px;padding:0 8px;
+      border:0;border-radius:8px;background:transparent;
+      color:color-mix(in srgb,currentColor 72%,transparent);
+      font:inherit;font-size:12px;line-height:1;text-align:left;cursor:pointer;
+      transition:background .18s cubic-bezier(.2,.7,.3,1),color .18s cubic-bezier(.2,.7,.3,1);
+    }
+    .el-nav-5__opt:hover{background:color-mix(in srgb,currentColor 7%,transparent);color:currentColor}
+    .el-nav-5__opt:focus-visible{outline:2px solid #6366f1;outline-offset:2px}
+    .el-nav-5__key{margin-left:auto;font-size:12px;color:color-mix(in srgb,currentColor 34%,transparent);letter-spacing:.02em}
+  </style>
+  <script>
+    (function () {
+      var s = document.currentScript;
+      var scope = (s && (s.closest('.stage') || s.parentElement)) || document;
+      var root = scope.querySelector('.el-nav-5') || document.querySelector('.el-nav-5');
+      if (!root || root.dataset.elReady) return;
+      root.dataset.elReady = '1';
+      var trigger = root.querySelector('.el-nav-5__trigger');
+      var opts = [].slice.call(root.querySelectorAll('.el-nav-5__opt'));
+      var open = false;
+      var byHover = false;
+
+      function outside(e) {
+        if (!root.contains(e.target)) { byHover = false; setOpen(false); }
+      }
+      function onKey(e) {
+        if (e.key === 'Escape') { byHover = false; setOpen(false); trigger.focus(); }
+      }
+      function setOpen(v) {
+        open = v;
+        root.classList.toggle('el-nav-5--open', v);
+        trigger.setAttribute('aria-expanded', v ? 'true' : 'false');
+        if (v) {
+          document.addEventListener('pointerdown', outside, true);
+          document.addEventListener('keydown', onKey);
+        } else {
+          document.removeEventListener('pointerdown', outside, true);
+          document.removeEventListener('keydown', onKey);
+        }
+      }
+      trigger.addEventListener('click', function () {
+        if (open && !byHover) { setOpen(false); return; }
+        byHover = false;
+        setOpen(true);
+      });
+      trigger.addEventListener('pointerenter', function (e) {
+        if (e.pointerType === 'touch' || open) return;
+        byHover = true;
+        setOpen(true);
+      });
+      root.addEventListener('pointerleave', function (e) {
+        if (e.pointerType === 'touch') return;
+        if (open && byHover) { byHover = false; setOpen(false); }
+      });
+      opts.forEach(function (opt) {
+        opt.addEventListener('click', function () {
+          byHover = false;
+          setOpen(false);
+          trigger.focus();
+        });
+      });
+    })();
+  </script>
+</template>
+
+<template data-el data-cat="nav" data-name="导航 · 分页器" data-desc="上一页、页码、下一页，当前页实心，到边自动禁用。" data-tags="分页,页码,禁用" data-height="140" data-level="easy">
+  <div class="el-nav-6">
+    <button class="el-nav-6__step el-nav-6__step--prev" type="button" aria-label="上一页" disabled>
+      <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M9.8 3.6 5.4 8l4.4 4.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <div class="el-nav-6__pages">
+      <button class="el-nav-6__page el-nav-6__page--on" type="button" aria-current="page">1</button>
+      <button class="el-nav-6__page" type="button">2</button>
+      <button class="el-nav-6__page" type="button">3</button>
+      <span class="el-nav-6__gap" aria-hidden="true">…</span>
+      <button class="el-nav-6__page" type="button">8</button>
+    </div>
+    <button class="el-nav-6__step el-nav-6__step--next" type="button" aria-label="下一页">
+      <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M6.2 3.6 10.6 8l-4.4 4.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </div>
+  <style>
+    .el-nav-6,.el-nav-6 *{box-sizing:border-box}
+    .el-nav-6{
+      display:flex;align-items:center;justify-content:center;gap:4px;
+      width:100%;max-width:360px;color:inherit;text-align:left;
+    }
+    .el-nav-6__pages{display:flex;align-items:center;gap:4px}
+    .el-nav-6__page,.el-nav-6__step{
+      display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;
+      width:30px;height:30px;padding:0;border:1px solid transparent;border-radius:8px;
+      background:transparent;color:color-mix(in srgb,currentColor 62%,transparent);
+      font:inherit;font-size:12.5px;line-height:1;font-variant-numeric:tabular-nums;cursor:pointer;
+      transition:background .18s cubic-bezier(.2,.7,.3,1),border-color .18s cubic-bezier(.2,.7,.3,1),color .18s cubic-bezier(.2,.7,.3,1),transform .18s cubic-bezier(.2,.7,.3,1);
+    }
+    .el-nav-6__page:hover,.el-nav-6__step:not(:disabled):hover{
+      background:color-mix(in srgb,currentColor 7%,transparent);
+      border-color:color-mix(in srgb,currentColor 10%,transparent);
+      color:currentColor;
+    }
+    .el-nav-6__page--on{
+      background:#6366f1;border-color:transparent;color:#f7f8ff;font-weight:600;
+      box-shadow:0 4px 12px -6px color-mix(in srgb,#6366f1 75%,transparent);
+    }
+    .el-nav-6__page:focus-visible,.el-nav-6__step:focus-visible{outline:2px solid #6366f1;outline-offset:2px}
+    .el-nav-6__gap{display:inline-flex;align-items:center;justify-content:center;width:18px;font-size:12.5px;color:color-mix(in srgb,currentColor 34%,transparent)}
+    .el-nav-6__step svg{transition:transform .18s cubic-bezier(.2,.7,.3,1)}
+    .el-nav-6__step--prev:not(:disabled):hover svg{transform:translateX(-2px)}
+    .el-nav-6__step--next:not(:disabled):hover svg{transform:translateX(2px)}
+    .el-nav-6__step:disabled{opacity:.35;cursor:not-allowed}
+    @media (prefers-reduced-motion:reduce){
+      .el-nav-6__page,.el-nav-6__step,.el-nav-6__step svg{transition:none}
+    }
+  </style>
+  <script>
+    (function () {
+      var s = document.currentScript;
+      var scope = (s && (s.closest('.stage') || s.parentElement)) || document;
+      var root = scope.querySelector('.el-nav-6') || document.querySelector('.el-nav-6');
+      if (!root || root.dataset.elReady) return;
+      root.dataset.elReady = '1';
+      var pages = [].slice.call(root.querySelectorAll('.el-nav-6__page'));
+      var prev = root.querySelector('.el-nav-6__step--prev');
+      var next = root.querySelector('.el-nav-6__step--next');
+      var at = 0;
+      function paint() {
+        pages.forEach(function (p, i) {
+          p.classList.toggle('el-nav-6__page--on', i === at);
+          if (i === at) { p.setAttribute('aria-current', 'page'); }
+          else { p.removeAttribute('aria-current'); }
+        });
+        prev.disabled = at === 0;
+        next.disabled = at === pages.length - 1;
+      }
+      pages.forEach(function (p, i) {
+        p.addEventListener('click', function () { at = i; paint(); });
+      });
+      prev.addEventListener('click', function () { if (at > 0) { at--; paint(); } });
+      next.addEventListener('click', function () { if (at < pages.length - 1) { at++; paint(); } });
+      paint();
+    })();
+  </script>
+</template>

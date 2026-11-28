@@ -1,0 +1,822 @@
+<template data-el data-cat="scroll" data-name="滚动 · 卡片错峰淡入" data-desc="元素进入视口时，三张卡片错开 80ms 依次上移淡入，适合更新日志或步骤列表。" data-tags="进入视口,错峰,淡入" data-height="240" data-level="easy">
+  <div class="el-scroll-1">
+    <article class="el-scroll-1__card" style="--i:0">
+      <span class="el-scroll-1__dot" aria-hidden="true"></span>
+      <div class="el-scroll-1__body">
+        <p class="el-scroll-1__title">组件库同步完成</p>
+        <p class="el-scroll-1__text">38 个图标完成命名统一</p>
+      </div>
+      <span class="el-scroll-1__time">09:24</span>
+    </article>
+    <article class="el-scroll-1__card" style="--i:1">
+      <span class="el-scroll-1__dot" aria-hidden="true"></span>
+      <div class="el-scroll-1__body">
+        <p class="el-scroll-1__title">构建耗时下降</p>
+        <p class="el-scroll-1__text">冷启动 4.2s → 1.6s</p>
+      </div>
+      <span class="el-scroll-1__time">11:07</span>
+    </article>
+    <article class="el-scroll-1__card" style="--i:2">
+      <span class="el-scroll-1__dot" aria-hidden="true"></span>
+      <div class="el-scroll-1__body">
+        <p class="el-scroll-1__title">灰度放量</p>
+        <p class="el-scroll-1__text">新结算页放量到 12% 用户</p>
+      </div>
+      <span class="el-scroll-1__time">16:42</span>
+    </article>
+  </div>
+  <style>
+    .el-scroll-1 {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      color: currentColor;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    }
+    .el-scroll-1__card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 16px;
+      border-radius: 12px;
+      border: 1px solid color-mix(in srgb, currentColor 8%, transparent);
+      background: color-mix(in srgb, currentColor 4%, transparent);
+      transition: opacity 260ms cubic-bezier(.2, .7, .3, 1),
+                  transform 260ms cubic-bezier(.2, .7, .3, 1),
+                  border-color 200ms cubic-bezier(.2, .7, .3, 1);
+      transition-delay: calc(var(--i, 0) * 80ms);
+    }
+    .el-scroll-1__card:hover {
+      border-color: color-mix(in srgb, currentColor 16%, transparent);
+    }
+    .el-scroll-1__dot {
+      flex: none;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #14b8a6;
+      box-shadow: 0 0 0 3px color-mix(in srgb, #14b8a6 18%, transparent);
+    }
+    .el-scroll-1__body {
+      flex: 1;
+      min-width: 0;
+    }
+    .el-scroll-1__title {
+      margin: 0;
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.5;
+      letter-spacing: .01em;
+    }
+    .el-scroll-1__text {
+      margin: 2px 0 0;
+      font-size: 12px;
+      line-height: 1.45;
+      color: color-mix(in srgb, currentColor 58%, transparent);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .el-scroll-1__time {
+      flex: none;
+      font-size: 11px;
+      font-variant-numeric: tabular-nums;
+      color: color-mix(in srgb, currentColor 40%, transparent);
+    }
+    .el-scroll-1--armed .el-scroll-1__card {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    .el-scroll-1--armed .el-scroll-1__card--in {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .el-scroll-1--armed .el-scroll-1__card {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+    }
+  </style>
+  <script>
+    (function () {
+      var s = document.currentScript;
+      var scope = (s && (s.closest('.stage') || s.parentElement)) || document;
+      var root = scope.querySelector('.el-scroll-1') || document.querySelector('.el-scroll-1');
+      if (!root) return;
+      if (root.__elStop) root.__elStop();
+      root.__elStop = null;
+
+      var cards = [].slice.call(root.querySelectorAll('.el-scroll-1__card'));
+      var io = null;
+
+      function scrollParent(el) {
+        var n = el.parentElement;
+        while (n && n.nodeType === 1 && n !== document.body && n !== document.documentElement) {
+          var st = window.getComputedStyle(n);
+          if (/(auto|scroll|overlay)/.test(st.overflowY) && n.scrollHeight > n.clientHeight + 1) return n;
+          n = n.parentElement;
+        }
+        return null;
+      }
+      function reveal() {
+        cards.forEach(function (c) { c.classList.add('el-scroll-1__card--in'); });
+      }
+      function reset() {
+        root.classList.remove('el-scroll-1--armed');
+        cards.forEach(function (c) { c.classList.remove('el-scroll-1__card--in'); });
+        void root.offsetWidth;
+        root.classList.add('el-scroll-1--armed');
+      }
+      function stop() {
+        if (io) { io.disconnect(); io = null; }
+      }
+
+      reset();
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduce || !('IntersectionObserver' in window)) {
+        reveal();
+      } else {
+        io = new IntersectionObserver(function (entries) {
+          for (var i = 0; i < entries.length; i++) {
+            if (entries[i].isIntersecting) {
+              reveal();
+              stop();
+              break;
+            }
+          }
+        }, { root: scrollParent(root), threshold: 0.2 });
+        io.observe(root);
+      }
+      root.__elStop = stop;
+    })();
+  </script>
+</template>
+
+<template data-el data-cat="scroll" data-name="滚动 · 容器滚动进度" data-desc="容器内部滚动时，顶部 4px 进度条跟着增长，适合长文、复盘和条款阅读。" data-tags="进度条,内部滚动,阅读" data-height="260" data-level="medium">
+  <div class="el-scroll-2">
+    <div class="el-scroll-2__pane" tabindex="0" role="region" aria-label="本周复盘，可滚动">
+      <div class="el-scroll-2__rail" aria-hidden="true"><i class="el-scroll-2__fill"></i></div>
+      <div class="el-scroll-2__head">
+        <span class="el-scroll-2__label">本周复盘</span>
+        <span class="el-scroll-2__pct" data-pct>0%</span>
+      </div>
+      <div class="el-scroll-2__inner">
+        <h4 class="el-scroll-2__h">留存回到 41.3%</h4>
+        <p class="el-scroll-2__p">第七日留存比上周高 2.6 个百分点。真正的变化来自注册第二步的一句话，和视觉改版关系不大。</p>
+        <h4 class="el-scroll-2__h">试用转付费 2.7%</h4>
+        <p class="el-scroll-2__p">样本 1,842 人。企业邮箱用户的转化是个人邮箱的 3.1 倍，值得单独拆一条路径。</p>
+        <h4 class="el-scroll-2__h">首屏 1.4s</h4>
+        <p class="el-scroll-2__p">LCP 中位数比上个月快了 380ms，图片懒加载贡献了一半，剩下的是字体裁切。</p>
+        <h4 class="el-scroll-2__h">下周先做三件事</h4>
+        <p class="el-scroll-2__p">把第二步文案复制到另外两个入口；复核一次归因口径；最后再谈新功能。</p>
+      </div>
+    </div>
+  </div>
+  <style>
+    .el-scroll-2 {
+      height: 200px;
+      overflow: hidden;
+      border-radius: 14px;
+      border: 1px solid color-mix(in srgb, currentColor 9%, transparent);
+      background: color-mix(in srgb, currentColor 3%, transparent);
+      color: currentColor;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    }
+    .el-scroll-2__pane {
+      height: 100%;
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding: 0 16px 16px;
+      box-sizing: border-box;
+      scrollbar-width: thin;
+      scrollbar-color: color-mix(in srgb, currentColor 18%, transparent) transparent;
+    }
+    .el-scroll-2__pane:focus-visible {
+      outline: 2px solid #14b8a6;
+      outline-offset: -2px;
+    }
+    .el-scroll-2__pane::-webkit-scrollbar { width: 6px; }
+    .el-scroll-2__pane::-webkit-scrollbar-thumb {
+      border-radius: 3px;
+      background: color-mix(in srgb, currentColor 18%, transparent);
+    }
+    .el-scroll-2__rail {
+      position: sticky;
+      top: 0;
+      z-index: 3;
+      height: 4px;
+      margin: 0 -16px;
+      background: color-mix(in srgb, currentColor 8%, transparent);
+    }
+    .el-scroll-2__fill {
+      display: block;
+      height: 100%;
+      width: 100%;
+      border-radius: 0 2px 2px 0;
+      background: #14b8a6;
+      transform: scaleX(0);
+      transform-origin: left center;
+    }
+    .el-scroll-2__head {
+      position: sticky;
+      top: 4px;
+      z-index: 2;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin: 0 -16px 4px;
+      padding: 8px 16px;
+      background: color-mix(in srgb, currentColor 4%, transparent);
+      border-bottom: 1px solid color-mix(in srgb, currentColor 6%, transparent);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+    }
+    .el-scroll-2__label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .14em;
+      color: color-mix(in srgb, currentColor 56%, transparent);
+    }
+    .el-scroll-2__pct {
+      font-size: 11px;
+      font-variant-numeric: tabular-nums;
+      color: #14b8a6;
+    }
+    .el-scroll-2__inner { padding-top: 8px; }
+    .el-scroll-2__h {
+      margin: 12px 0 4px;
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+    .el-scroll-2__h:first-child { margin-top: 0; }
+    .el-scroll-2__p {
+      margin: 0 0 8px;
+      font-size: 12px;
+      line-height: 1.65;
+      color: color-mix(in srgb, currentColor 60%, transparent);
+    }
+  </style>
+  <script>
+    (function () {
+      var s = document.currentScript;
+      var scope = (s && (s.closest('.stage') || s.parentElement)) || document;
+      var root = scope.querySelector('.el-scroll-2') || document.querySelector('.el-scroll-2');
+      if (!root) return;
+      if (root.__elStop) root.__elStop();
+      root.__elStop = null;
+
+      var pane = root.querySelector('.el-scroll-2__pane');
+      var fill = root.querySelector('.el-scroll-2__fill');
+      var pct = root.querySelector('[data-pct]');
+      var raf = 0;
+
+      function update() {
+        var max = pane.scrollHeight - pane.clientHeight;
+        var p = max > 0 ? pane.scrollTop / max : 0;
+        p = Math.max(0, Math.min(1, p));
+        fill.style.transform = 'scaleX(' + p + ')';
+        pct.textContent = Math.round(p * 100) + '%';
+      }
+      function onScroll() {
+        if (raf) return;
+        raf = requestAnimationFrame(function () { raf = 0; update(); });
+      }
+      function stop() {
+        pane.removeEventListener('scroll', onScroll);
+        window.removeEventListener('resize', onScroll);
+        if (raf) { cancelAnimationFrame(raf); raf = 0; }
+      }
+
+      pane.scrollTop = 0;
+      pane.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onScroll, { passive: true });
+      root.__elStop = stop;
+      update();
+    })();
+  </script>
+</template>
+
+<template data-el data-cat="scroll" data-name="滚动 · 数字滚动计数" data-desc="进入视口时数字从 0 缓动到目标值，带千分位，适合访客、营收这类关键指标。" data-tags="计数,千分位,关键指标" data-height="220" data-level="easy">
+  <div class="el-scroll-3" data-target="12480">
+    <p class="el-scroll-3__label">近 30 天 · 独立访客</p>
+    <p class="el-scroll-3__num"><span data-num>12,480</span><span class="el-scroll-3__unit">人</span></p>
+    <div class="el-scroll-3__foot">
+      <span class="el-scroll-3__delta">↑ 8.6%</span>
+      <span class="el-scroll-3__note">较上一周期</span>
+    </div>
+  </div>
+  <style>
+    .el-scroll-3 {
+      padding: 24px;
+      border-radius: 14px;
+      border: 1px solid color-mix(in srgb, currentColor 9%, transparent);
+      background: color-mix(in srgb, currentColor 3%, transparent);
+      color: currentColor;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    }
+    .el-scroll-3__label {
+      margin: 0;
+      font-size: 12px;
+      letter-spacing: .04em;
+      color: color-mix(in srgb, currentColor 56%, transparent);
+    }
+    .el-scroll-3__num {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      margin: 10px 0 0;
+      font-size: 38px;
+      font-weight: 650;
+      line-height: 1.1;
+      letter-spacing: -.02em;
+      font-variant-numeric: tabular-nums;
+    }
+    .el-scroll-3__unit {
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0;
+      color: color-mix(in srgb, currentColor 50%, transparent);
+    }
+    .el-scroll-3__foot {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid color-mix(in srgb, currentColor 7%, transparent);
+    }
+    .el-scroll-3__delta {
+      font-size: 12px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: #14b8a6;
+    }
+    .el-scroll-3__note {
+      font-size: 12px;
+      color: color-mix(in srgb, currentColor 44%, transparent);
+    }
+  </style>
+  <script>
+    (function () {
+      var s = document.currentScript;
+      var scope = (s && (s.closest('.stage') || s.parentElement)) || document;
+      var root = scope.querySelector('.el-scroll-3') || document.querySelector('.el-scroll-3');
+      if (!root) return;
+      if (root.__elStop) root.__elStop();
+      root.__elStop = null;
+
+      var numEl = root.querySelector('[data-num]');
+      var target = parseInt(root.dataset.target, 10) || 0;
+      var raf = 0;
+      var io = null;
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function fmt(n) {
+        return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+      }
+      function stop() {
+        if (raf) { cancelAnimationFrame(raf); raf = 0; }
+        if (io) { io.disconnect(); io = null; }
+      }
+      function play() {
+        var start = 0;
+        function tick(now) {
+          if (!start) start = now;
+          var t = Math.min(1, (now - start) / 1200);
+          var eased = 1 - Math.pow(1 - t, 3);
+          numEl.textContent = fmt(Math.round(target * eased));
+          if (t < 1) raf = requestAnimationFrame(tick);
+          else { numEl.textContent = fmt(target); raf = 0; }
+        }
+        raf = requestAnimationFrame(tick);
+      }
+
+      numEl.textContent = '0';
+      if (reduce || !('IntersectionObserver' in window)) {
+        numEl.textContent = fmt(target);
+      } else {
+        io = new IntersectionObserver(function (entries) {
+          for (var i = 0; i < entries.length; i++) {
+            if (entries[i].isIntersecting) {
+              stop();
+              play();
+              break;
+            }
+          }
+        }, { threshold: 0.4 });
+        io.observe(root);
+      }
+      root.__elStop = stop;
+    })();
+  </script>
+</template>
+
+<template data-el data-cat="scroll" data-name="滚动 · 双层视差横幅" data-desc="页面滚动时，渐变圆与网格以不同速度错动，给横幅一点纵深，适合品牌或活动头图。" data-tags="视差,横幅,纵深" data-height="280" data-level="medium">
+  <div class="el-scroll-4">
+    <div class="el-scroll-4__grid" aria-hidden="true"></div>
+    <div class="el-scroll-4__orb" aria-hidden="true"></div>
+    <div class="el-scroll-4__content">
+      <span class="el-scroll-4__eyebrow">MESMERICO · 2026 春夏</span>
+      <h3 class="el-scroll-4__title">把复杂留给自己</h3>
+      <p class="el-scroll-4__meta">品牌手册 · 84 页</p>
+    </div>
+  </div>
+  <style>
+    .el-scroll-4 {
+      position: relative;
+      height: 220px;
+      overflow: hidden;
+      border-radius: 16px;
+      border: 1px solid color-mix(in srgb, currentColor 9%, transparent);
+      background: color-mix(in srgb, currentColor 3%, transparent);
+      color: currentColor;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    }
+    .el-scroll-4__grid {
+      position: absolute;
+      inset: -56px;
+      pointer-events: none;
+      background-image:
+        repeating-linear-gradient(to right, color-mix(in srgb, currentColor 7%, transparent) 0 1px, transparent 1px 24px),
+        repeating-linear-gradient(to bottom, color-mix(in srgb, currentColor 7%, transparent) 0 1px, transparent 1px 24px);
+      transform: translate3d(0, var(--el-scroll-4-y2, 0px), 0);
+      will-change: transform;
+    }
+    .el-scroll-4__orb {
+      position: absolute;
+      top: -90px;
+      right: -70px;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      pointer-events: none;
+      background: radial-gradient(circle at 50% 50%,
+        color-mix(in srgb, #14b8a6 46%, transparent) 0%,
+        color-mix(in srgb, #6366f1 20%, transparent) 46%,
+        transparent 72%);
+      filter: blur(4px);
+      transform: translate3d(0, var(--el-scroll-4-y1, 0px), 0);
+      will-change: transform;
+    }
+    .el-scroll-4__content {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      height: 100%;
+      padding: 24px;
+      box-sizing: border-box;
+    }
+    .el-scroll-4__eyebrow {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: .2em;
+      color: #14b8a6;
+    }
+    .el-scroll-4__title {
+      margin: 10px 0 0;
+      font-size: 20px;
+      font-weight: 600;
+      line-height: 1.35;
+      letter-spacing: .01em;
+    }
+    .el-scroll-4__meta {
+      margin: 8px 0 0;
+      font-size: 12px;
+      letter-spacing: .02em;
+      color: color-mix(in srgb, currentColor 52%, transparent);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .el-scroll-4__grid,
+      .el-scroll-4__orb { transform: none; }
+    }
+  </style>
+  <script>
+    (function () {
+      var s = document.currentScript;
+      var scope = (s && (s.closest('.stage') || s.parentElement)) || document;
+      var root = scope.querySelector('.el-scroll-4') || document.querySelector('.el-scroll-4');
+      if (!root) return;
+      if (root.__elStop) root.__elStop();
+      root.__elStop = null;
+
+      var raf = 0;
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduce) return;
+
+      function scrollParent(el) {
+        var n = el.parentElement;
+        while (n && n.nodeType === 1 && n !== document.body && n !== document.documentElement) {
+          var st = window.getComputedStyle(n);
+          if (/(auto|scroll|overlay)/.test(st.overflowY) && n.scrollHeight > n.clientHeight + 1) return n;
+          n = n.parentElement;
+        }
+        return null;
+      }
+      function measure() {
+        var r = root.getBoundingClientRect();
+        var vh = window.innerHeight || document.documentElement.clientHeight;
+        var p = (r.top + r.height / 2 - vh / 2) / Math.max(vh, 1);
+        p = Math.max(-1, Math.min(1, p));
+        root.style.setProperty('--el-scroll-4-y1', (p * -42).toFixed(1) + 'px');
+        root.style.setProperty('--el-scroll-4-y2', (p * 14).toFixed(1) + 'px');
+      }
+      function onScroll() {
+        if (raf) return;
+        raf = requestAnimationFrame(function () { raf = 0; measure(); });
+      }
+      function stop() {
+        window.removeEventListener('scroll', onScroll);
+        window.removeEventListener('resize', onScroll);
+        if (sp) sp.removeEventListener('scroll', onScroll);
+        if (raf) { cancelAnimationFrame(raf); raf = 0; }
+      }
+
+      var sp = scrollParent(root);
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onScroll, { passive: true });
+      if (sp) sp.addEventListener('scroll', onScroll, { passive: true });
+      root.__elStop = stop;
+      measure();
+    })();
+  </script>
+</template>
+
+<template data-el data-cat="scroll" data-name="滚动 · 粘性叠层卡片" data-desc="三张卡在容器里依次叠上去，底层卡片轻微缩小变淡，适合把步骤讲出层次。" data-tags="粘性,叠层,步骤" data-height="260" data-level="hard">
+  <div class="el-scroll-5">
+    <div class="el-scroll-5__pane" tabindex="0" role="region" aria-label="三步上手，可滚动">
+      <article class="el-scroll-5__card">
+        <div class="el-scroll-5__row"><span class="el-scroll-5__no">01</span><span class="el-scroll-5__tag">5 分钟</span></div>
+        <h4 class="el-scroll-5__title">接入脚本</h4>
+        <p class="el-scroll-5__text">复制 8 行代码，第一份报表当天就能跑出来。</p>
+      </article>
+      <article class="el-scroll-5__card">
+        <div class="el-scroll-5__row"><span class="el-scroll-5__no">02</span><span class="el-scroll-5__tag">1 次校准</span></div>
+        <h4 class="el-scroll-5__title">对齐口径</h4>
+        <p class="el-scroll-5__text">用内置模板校准指标，异常值会自动标黄。</p>
+      </article>
+      <article class="el-scroll-5__card">
+        <div class="el-scroll-5__row"><span class="el-scroll-5__no">03</span><span class="el-scroll-5__tag">每周一</span></div>
+        <h4 class="el-scroll-5__title">分发周报</h4>
+        <p class="el-scroll-5__text">生成只读链接，权限跟着组织架构走。</p>
+      </article>
+      <div class="el-scroll-5__tail" aria-hidden="true"></div>
+    </div>
+  </div>
+  <style>
+    .el-scroll-5 {
+      height: 200px;
+      overflow: hidden;
+      border-radius: 14px;
+      border: 1px solid color-mix(in srgb, currentColor 9%, transparent);
+      background: color-mix(in srgb, currentColor 3%, transparent);
+      color: currentColor;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    }
+    .el-scroll-5__pane {
+      height: 100%;
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding: 8px 16px 16px;
+      box-sizing: border-box;
+      scrollbar-width: thin;
+      scrollbar-color: color-mix(in srgb, currentColor 16%, transparent) transparent;
+    }
+    .el-scroll-5__pane:focus-visible {
+      outline: 2px solid #14b8a6;
+      outline-offset: -2px;
+    }
+    .el-scroll-5__pane::-webkit-scrollbar { width: 6px; }
+    .el-scroll-5__pane::-webkit-scrollbar-thumb {
+      border-radius: 3px;
+      background: color-mix(in srgb, currentColor 16%, transparent);
+    }
+    .el-scroll-5__card {
+      position: sticky;
+      margin: 0 0 8px;
+      padding: 16px;
+      border-radius: 12px;
+      border: 1px solid color-mix(in srgb, currentColor 11%, transparent);
+      background: color-mix(in srgb, currentColor 5%, transparent);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 6px 18px color-mix(in srgb, currentColor 7%, transparent);
+      transform-origin: top center;
+      transform: scale(calc(1 - 0.04 * var(--k, 0)));
+      opacity: calc(1 - 0.28 * var(--k, 0));
+      transition: transform 180ms cubic-bezier(.2, .7, .3, 1),
+                  opacity 180ms cubic-bezier(.2, .7, .3, 1);
+    }
+    .el-scroll-5__card:nth-child(1) { top: 8px; z-index: 1; }
+    .el-scroll-5__card:nth-child(2) { top: 24px; z-index: 2; }
+    .el-scroll-5__card:nth-child(3) { top: 40px; z-index: 3; }
+    .el-scroll-5__row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .el-scroll-5__no {
+      font-size: 11px;
+      font-weight: 650;
+      letter-spacing: .1em;
+      font-variant-numeric: tabular-nums;
+      color: #14b8a6;
+    }
+    .el-scroll-5__tag {
+      font-size: 11px;
+      color: color-mix(in srgb, currentColor 42%, transparent);
+    }
+    .el-scroll-5__title {
+      margin: 6px 0 0;
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+    .el-scroll-5__text {
+      margin: 4px 0 0;
+      font-size: 12px;
+      line-height: 1.55;
+      color: color-mix(in srgb, currentColor 58%, transparent);
+    }
+    .el-scroll-5__tail { height: 48px; }
+  </style>
+  <script>
+    (function () {
+      var s = document.currentScript;
+      var scope = (s && (s.closest('.stage') || s.parentElement)) || document;
+      var root = scope.querySelector('.el-scroll-5') || document.querySelector('.el-scroll-5');
+      if (!root) return;
+      if (root.__elStop) root.__elStop();
+      root.__elStop = null;
+
+      var pane = root.querySelector('.el-scroll-5__pane');
+      var cards = [].slice.call(root.querySelectorAll('.el-scroll-5__card'));
+      var raf = 0;
+
+      function update() {
+        if (!pane || cards.length < 2) return;
+        var base = pane.getBoundingClientRect().top;
+        for (var i = 0; i < cards.length - 1; i++) {
+          var next = cards[i + 1];
+          var top = parseFloat(window.getComputedStyle(next).top) || 0;
+          var gap = next.getBoundingClientRect().top - (base + top);
+          var k = 1 - gap / 56;
+          k = Math.max(0, Math.min(1, k));
+          cards[i].style.setProperty('--k', k.toFixed(3));
+        }
+      }
+      function onScroll() {
+        if (raf) return;
+        raf = requestAnimationFrame(function () { raf = 0; update(); });
+      }
+      function stop() {
+        pane.removeEventListener('scroll', onScroll);
+        window.removeEventListener('resize', onScroll);
+        if (raf) { cancelAnimationFrame(raf); raf = 0; }
+      }
+
+      pane.scrollTop = 0;
+      pane.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onScroll, { passive: true });
+      root.__elStop = stop;
+      update();
+    })();
+  </script>
+</template>
+
+<template data-el data-cat="scroll" data-name="滚动 · 中英打字机" data-desc="英文与中文交替逐字打出，停顿后重播，适合做有节奏的标题或终端演示。" data-tags="打字机,光标,中英" data-height="180" data-level="medium">
+  <div class="el-scroll-6">
+    <div class="el-scroll-6__head">
+      <span class="el-scroll-6__dot" aria-hidden="true"></span>
+      <span class="el-scroll-6__label">构建输出</span>
+      <span class="el-scroll-6__lang" data-lang>EN</span>
+    </div>
+    <p class="el-scroll-6__line">
+      <span class="el-scroll-6__text" data-text></span><span class="el-scroll-6__caret" aria-hidden="true"></span>
+    </p>
+  </div>
+  <style>
+    .el-scroll-6 {
+      padding: 16px;
+      border-radius: 14px;
+      border: 1px solid color-mix(in srgb, currentColor 9%, transparent);
+      background: color-mix(in srgb, currentColor 3%, transparent);
+      color: currentColor;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    }
+    .el-scroll-6__head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .el-scroll-6__dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #14b8a6;
+      box-shadow: 0 0 0 3px color-mix(in srgb, #14b8a6 18%, transparent);
+    }
+    .el-scroll-6__label {
+      font-size: 11px;
+      letter-spacing: .08em;
+      color: color-mix(in srgb, currentColor 46%, transparent);
+    }
+    .el-scroll-6__lang {
+      margin-left: auto;
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-size: 10px;
+      letter-spacing: .1em;
+      color: color-mix(in srgb, currentColor 52%, transparent);
+      background: color-mix(in srgb, currentColor 7%, transparent);
+    }
+    .el-scroll-6__line {
+      min-height: 46px;
+      margin: 12px 0 0;
+      font-size: 15px;
+      line-height: 1.55;
+      letter-spacing: .01em;
+      word-break: break-word;
+    }
+    .el-scroll-6__text { white-space: pre-wrap; }
+    .el-scroll-6__caret {
+      display: inline-block;
+      width: 2px;
+      height: 1.05em;
+      margin-left: 2px;
+      border-radius: 1px;
+      vertical-align: -0.16em;
+      background: #14b8a6;
+      animation: el-scroll-6-blink 1.06s steps(1, end) infinite;
+    }
+    @keyframes el-scroll-6-blink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .el-scroll-6__caret { animation: none; opacity: 1; }
+    }
+  </style>
+  <script>
+    (function () {
+      var s = document.currentScript;
+      var scope = (s && (s.closest('.stage') || s.parentElement)) || document;
+      var root = scope.querySelector('.el-scroll-6') || document.querySelector('.el-scroll-6');
+      if (!root) return;
+      if (root.__elStop) root.__elStop();
+      root.__elStop = null;
+
+      var textEl = root.querySelector('[data-text]');
+      var langEl = root.querySelector('[data-lang]');
+      var phrases = [
+        { lang: 'EN', text: 'Ship small, ship often.', hold: 1500 },
+        { lang: 'ZH', text: '小步快跑，持续交付。', hold: 1700 }
+      ];
+      var idx = 0;
+      var pos = 0;
+      var timer = 0;
+
+      function clearTimer() {
+        if (timer) { clearTimeout(timer); timer = 0; }
+      }
+      function type() {
+        var phrase = phrases[idx];
+        pos++;
+        textEl.textContent = phrase.text.slice(0, pos);
+        if (pos >= phrase.text.length) {
+          timer = setTimeout(erase, phrase.hold);
+          return;
+        }
+        timer = setTimeout(type, phrase.lang === 'ZH' ? 110 : 55);
+      }
+      function erase() {
+        if (pos > 0) {
+          pos--;
+          textEl.textContent = phrases[idx].text.slice(0, pos);
+          timer = setTimeout(erase, 24);
+        } else {
+          idx = (idx + 1) % phrases.length;
+          langEl.textContent = phrases[idx].lang;
+          timer = setTimeout(type, 280);
+        }
+      }
+      function stop() {
+        clearTimer();
+      }
+
+      clearTimer();
+      idx = 0;
+      pos = 0;
+      textEl.textContent = '';
+      langEl.textContent = phrases[0].lang;
+      root.__elStop = stop;
+      timer = setTimeout(type, 450);
+    })();
+  </script>
+</template>

@@ -1,0 +1,1110 @@
+<template data-el data-cat="charts" data-name="图表 · 纯 CSS 柱状图" data-desc="七根柱子从底部错峰长出，悬停变亮并浮出数值，适合周营收、访问量这类小报表。" data-tags="柱状图,悬停,数值" data-height="250" data-level="easy">
+  <div class="el-charts-1">
+    <div class="el-charts-1__head">
+      <p class="el-charts-1__title">本周营收<span class="el-charts-1__sub">11/22 – 11/28</span></p>
+      <p class="el-charts-1__total"><span class="el-charts-1__cur">¥</span>20,040</p>
+    </div>
+    <div class="el-charts-1__plot" role="img" aria-label="本周营收柱状图：周四最高 3,940 元，全周合计 20,040 元">
+      <div class="el-charts-1__col" style="--h:45%;--i:0">
+        <span class="el-charts-1__tip">1,840</span>
+        <span class="el-charts-1__bar"></span>
+      </div>
+      <div class="el-charts-1__col" style="--h:61%;--i:1">
+        <span class="el-charts-1__tip">2,490</span>
+        <span class="el-charts-1__bar"></span>
+      </div>
+      <div class="el-charts-1__col" style="--h:52%;--i:2">
+        <span class="el-charts-1__tip">2,120</span>
+        <span class="el-charts-1__bar"></span>
+      </div>
+      <div class="el-charts-1__col" style="--h:80%;--i:3">
+        <span class="el-charts-1__tip">3,260</span>
+        <span class="el-charts-1__bar"></span>
+      </div>
+      <div class="el-charts-1__col" style="--h:69%;--i:4">
+        <span class="el-charts-1__tip">2,810</span>
+        <span class="el-charts-1__bar"></span>
+      </div>
+      <div class="el-charts-1__col" style="--h:96%;--i:5">
+        <span class="el-charts-1__tip">3,940</span>
+        <span class="el-charts-1__bar"></span>
+      </div>
+      <div class="el-charts-1__col" style="--h:87%;--i:6">
+        <span class="el-charts-1__tip">3,580</span>
+        <span class="el-charts-1__bar"></span>
+      </div>
+    </div>
+    <div class="el-charts-1__axis" aria-hidden="true">
+      <span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span>
+    </div>
+  </div>
+  <style>
+    .el-charts-1 {
+      padding: 16px;
+      box-sizing: border-box;
+      border-radius: 14px;
+      border: 1px solid color-mix(in srgb, currentColor 9%, transparent);
+      background: color-mix(in srgb, currentColor 3%, transparent);
+      color: currentColor;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    }
+    .el-charts-1__head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .el-charts-1__title {
+      margin: 0;
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.4;
+      white-space: nowrap;
+    }
+    .el-charts-1__sub {
+      margin-left: 8px;
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: .02em;
+      color: color-mix(in srgb, currentColor 42%, transparent);
+    }
+    .el-charts-1__total {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 650;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .el-charts-1__cur {
+      margin-right: 1px;
+      font-size: 11px;
+      font-weight: 500;
+      color: color-mix(in srgb, currentColor 45%, transparent);
+    }
+    .el-charts-1__plot {
+      display: flex;
+      height: 104px;
+      padding-top: 18px;
+      margin-top: 12px;
+      box-sizing: border-box;
+    }
+    .el-charts-1__col {
+      position: relative;
+      flex: 1;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: center;
+    }
+    .el-charts-1__bar {
+      display: block;
+      width: 68%;
+      max-width: 22px;
+      height: var(--h);
+      border-radius: 4px 4px 0 0;
+      background: linear-gradient(180deg,
+        color-mix(in srgb, #14b8a6 74%, transparent),
+        color-mix(in srgb, #14b8a6 42%, transparent));
+      transition: transform 520ms cubic-bezier(.2, .7, .3, 1) calc(var(--i) * 60ms),
+                  background-color 180ms cubic-bezier(.2, .7, .3, 1);
+      transform-origin: bottom center;
+    }
+    .el-charts-1__col:hover .el-charts-1__bar {
+      background: #14b8a6;
+    }
+    .el-charts-1__tip {
+      position: absolute;
+      left: 50%;
+      bottom: calc(var(--h) + 6px);
+      z-index: 2;
+      transform: translateX(-50%);
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 11px;
+      line-height: 1.4;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      color: currentColor;
+      background: color-mix(in srgb, currentColor 10%, transparent);
+      border: 1px solid color-mix(in srgb, currentColor 8%, transparent);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 160ms cubic-bezier(.2, .7, .3, 1);
+    }
+    .el-charts-1__col:hover .el-charts-1__tip { opacity: 1; }
+    .el-charts-1__axis {
+      display: flex;
+      margin-top: 8px;
+      padding-top: 6px;
+      border-top: 1px solid color-mix(in srgb, currentColor 8%, transparent);
+    }
+    .el-charts-1__axis span {
+      flex: 1;
+      text-align: center;
+      font-size: 11px;
+      line-height: 1.4;
+      color: color-mix(in srgb, currentColor 40%, transparent);
+    }
+    .el-charts-1--armed .el-charts-1__bar {
+      transform: scaleY(0);
+      transition: none;
+    }
+    .el-charts-1--armed.el-charts-1--in .el-charts-1__bar {
+      transform: scaleY(1);
+      transition: transform 520ms cubic-bezier(.2, .7, .3, 1) calc(var(--i) * 60ms),
+                  background-color 180ms cubic-bezier(.2, .7, .3, 1);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .el-charts-1--armed .el-charts-1__bar {
+        transform: none;
+        transition: none;
+      }
+    }
+  </style>
+  <script>
+    (function () {
+      var s = document.currentScript;
+      var scope = (s && (s.closest('.stage') || s.parentElement)) || document;
+      var root = scope.querySelector('.el-charts-1') || document.querySelector('.el-charts-1');
+      if (!root) return;
+      if (root.__elStop) root.__elStop();
+      root.__elStop = null;
+
+      var io = null;
+      function stop() {
+        if (io) { io.disconnect(); io = null; }
+      }
+
+      root.classList.remove('el-charts-1--in', 'el-charts-1--armed');
+      void root.offsetWidth;
+      root.classList.add('el-charts-1--armed');
+
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduce || !('IntersectionObserver' in window)) {
+        root.classList.add('el-charts-1--in');
+      } else {
+        io = new IntersectionObserver(function (entries) {
+          for (var i = 0; i < entries.length; i++) {
+            if (entries[i].isIntersecting) {
+              root.classList.add('el-charts-1--in');
+              stop();
+              break;
+            }
+          }
+        }, { threshold: 0.35 });
+        io.observe(root);
+      }
+      root.__elStop = stop;
+    })();
+  </script>
+</template>
+
+<template data-el data-cat="charts" data-name="图表 · 环形进度" data-desc="内联 SVG 圆环从零画到 72%，中心数字同步跳到 72，适合目标完成度。" data-tags="环形,进度,目标" data-height="260" data-level="easy">
+  <div class="el-charts-2" data-target="72">
+    <div class="el-charts-2__ring">
+      <svg viewBox="0 0 120 120" aria-hidden="true">
+        <circle class="el-charts-2__track" cx="60" cy="60" r="52" fill="none" stroke-width="10"></circle>
+        <circle class="el-charts-2__value" cx="60" cy="60" r="52" fill="none" stroke-width="10" stroke-linecap="round" pathLength="100" transform="rotate(-90 60 60)"></circle>
+      </svg>
+      <div class="el-charts-2__center">
+        <span class="el-charts-2__num" data-num>72</span><span class="el-charts-2__sign">%</span>
+      </div>
+    </div>
+    <div class="el-charts-2__meta">
+      <div class="el-charts-2__row">
+        <span>本周目标</span>
+        <span class="el-charts-2__count">36 / 50 项</span>
+      </div>
+      <p class="el-charts-2__note">较上周多完成 6 项</p>
+    </div>
+  </div>
+  <style>
+    .el-charts-2 {
+      padding: 16px;
+      box-sizing: border-box;
+      border-radius: 14px;
+      border: 1px solid color-mix(in srgb, currentColor 9%, transparent);
+      background: color-mix(in srgb, currentColor 3%, transparent);
+      color: currentColor;
+      text-align: center;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    }
+    .el-charts-2__ring {
+      position: relative;
+      width: 132px;
+      height: 132px;
+      margin: 0 auto;
+    }
+    .el-charts-2__ring svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+    .el-charts-2__track {
+      stroke: color-mix(in srgb, currentColor 9%, transparent);
+    }
+    .el-charts-2__value {
+      stroke: #14b8a6;
+      stroke-dasharray: 100;
+      stroke-dashoffset: 28;
+    }
+    .el-charts-2--armed .el-charts-2__value { stroke-dashoffset: 100; }
+    .el-charts-2--armed.el-charts-2--in .el-charts-2__value {
+      stroke-dashoffset: 28;
+      transition: stroke-dashoffset 900ms cubic-bezier(.2, .7, .3, 1);
+    }
+    .el-charts-2__center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      padding-top: 50px;
+      box-sizing: border-box;
+    }
+    .el-charts-2__num {
+      font-size: 26px;
+      font-weight: 650;
+      line-height: 1;
+      letter-spacing: -.02em;
+      font-variant-numeric: tabular-nums;
+    }
+    .el-charts-2__sign {
+      font-size: 12px;
+      font-weight: 500;
+      color: color-mix(in srgb, currentColor 48%, transparent);
+    }
+    .el-charts-2__meta { margin-top: 12px; }
+    .el-charts-2__row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      font-size: 12px;
+      color: color-mix(in srgb, currentColor 55%, transparent);
+    }
+    .el-charts-2__count {
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: currentColor;
+    }
+    .el-charts-2__note {
+      margin: 6px 0 0;
+      font-size: 11px;
+      color: color-mix(in srgb, currentColor 40%, transparent);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .el-charts-2--armed.el-charts-2--in .el-charts-2__value { transition: none; }
+    }
+  </style>
+  <script>
+    (function () {
+      var s = document.currentScript;
+      var scope = (s && (s.closest('.stage') || s.parentElement)) || document;
+      var root = scope.querySelector('.el-charts-2') || document.querySelector('.el-charts-2');
+      if (!root) return;
+      if (root.__elStop) root.__elStop();
+      root.__elStop = null;
+
+      var numEl = root.querySelector('[data-num]');
+      var target = parseInt(root.dataset.target, 10) || 0;
+      var io = null;
+      var raf = 0;
+
+      function stop() {
+        if (io) { io.disconnect(); io = null; }
+        if (raf) { cancelAnimationFrame(raf); raf = 0; }
+      }
+      function count() {
+        var start = 0;
+        function tick(now) {
+          if (!start) start = now;
+          var t = Math.min(1, (now - start) / 900);
+          var eased = 1 - Math.pow(1 - t, 3);
+          numEl.textContent = String(Math.round(target * eased));
+          if (t < 1) raf = requestAnimationFrame(tick);
+          else { numEl.textContent = String(target); raf = 0; }
+        }
+        raf = requestAnimationFrame(tick);
+      }
+
+      root.classList.remove('el-charts-2--in', 'el-charts-2--armed');
+      void root.offsetWidth;
+      root.classList.add('el-charts-2--armed');
+      numEl.textContent = '0';
+
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduce || !('IntersectionObserver' in window)) {
+        root.classList.add('el-charts-2--in');
+        numEl.textContent = String(target);
+      } else {
+        io = new IntersectionObserver(function (entries) {
+          for (var i = 0; i < entries.length; i++) {
+            if (entries[i].isIntersecting) {
+              root.classList.add('el-charts-2--in');
+              stop();
+              count();
+              break;
+            }
+          }
+        }, { threshold: 0.35 });
+        io.observe(root);
+      }
+      root.__elStop = stop;
+    })();
+  </script>
+</template>
+
+<template data-el data-cat="charts" data-name="图表 · 折线趋势" data-desc="带渐变填充的折线逐段画出，悬停圆点看单周数值，适合月活、单价这类趋势。" data-tags="折线,趋势,悬停" data-height="240" data-level="medium">
+  <div class="el-charts-3">
+    <div class="el-charts-3__head">
+      <div class="el-charts-3__left">
+        <p class="el-charts-3__title">月活跃用户</p>
+        <p class="el-charts-3__sub">近 8 周 · 单位 k</p>
+      </div>
+      <div class="el-charts-3__right">
+        <span class="el-charts-3__big">8.4k</span>
+        <span class="el-charts-3__delta">+16.7%</span>
+      </div>
+    </div>
+    <div class="el-charts-3__chart" role="group" aria-label="近 8 周月活折线图，从 3.4k 上升到 8.4k">
+      <svg class="el-charts-3__svg" viewBox="0 0 322 150" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+        <defs>
+          <linearGradient id="el-charts-3-grad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#14b8a6" stop-opacity=".3"></stop>
+            <stop offset="1" stop-color="#14b8a6" stop-opacity="0"></stop>
+          </linearGradient>
+        </defs>
+        <line class="el-charts-3__grid" x1="14" y1="76" x2="308" y2="76"></line>
+        <line class="el-charts-3__grid" x1="14" y1="116" x2="308" y2="116"></line>
+        <path class="el-charts-3__area" d="M14,87.2 L56,77.6 L98,81.2 L140,59.6 L182,52.4 L224,58.4 L266,41.6 L308,27.2 L308,136 L14,136 Z" fill="url(#el-charts-3-grad)"></path>
+        <line class="el-charts-3__base" x1="14" y1="136" x2="308" y2="136"></line>
+        <polyline class="el-charts-3__line" points="14,87.2 56,77.6 98,81.2 140,59.6 182,52.4 224,58.4 266,41.6 308,27.2" fill="none" pathLength="1" stroke-linecap="round" stroke-linejoin="round"></polyline>
+      </svg>
+      <button type="button" class="el-charts-3__pt" style="left:4.35%;top:58.13%;--i:0" aria-label="第 1 周 3.4k">
+        <span class="el-charts-3__dot"></span><span class="el-charts-3__tip">3.4k</span>
+      </button>
+      <button type="button" class="el-charts-3__pt" style="left:17.39%;top:51.73%;--i:1" aria-label="第 2 周 4.2k">
+        <span class="el-charts-3__dot"></span><span class="el-charts-3__tip">4.2k</span>
+      </button>
+      <button type="button" class="el-charts-3__pt" style="left:30.43%;top:54.13%;--i:2" aria-label="第 3 周 3.9k">
+        <span class="el-charts-3__dot"></span><span class="el-charts-3__tip">3.9k</span>
+      </button>
+      <button type="button" class="el-charts-3__pt" style="left:43.48%;top:39.73%;--i:3" aria-label="第 4 周 5.7k">
+        <span class="el-charts-3__dot"></span><span class="el-charts-3__tip">5.7k</span>
+      </button>
+      <button type="button" class="el-charts-3__pt" style="left:56.52%;top:34.93%;--i:4" aria-label="第 5 周 6.3k">
+        <span class="el-charts-3__dot"></span><span class="el-charts-3__tip">6.3k</span>
+      </button>
+      <button type="button" class="el-charts-3__pt" style="left:69.57%;top:38.93%;--i:5" aria-label="第 6 周 5.8k">
+        <span class="el-charts-3__dot"></span><span class="el-charts-3__tip">5.8k</span>
+      </button>
+      <button type="button" class="el-charts-3__pt" style="left:82.61%;top:27.73%;--i:6" aria-label="第 7 周 7.2k">
+        <span class="el-charts-3__dot"></span><span class="el-charts-3__tip">7.2k</span>
+      </button>
+      <button type="button" class="el-charts-3__pt" style="left:95.65%;top:18.13%;--i:7" aria-label="第 8 周 8.4k">
+        <span class="el-charts-3__dot"></span><span class="el-charts-3__tip">8.4k</span>
+      </button>
+    </div>
+  </div>
+  <style>
+    .el-charts-3 {
+      padding: 16px;
+      box-sizing: border-box;
+      border-radius: 14px;
+      border: 1px solid color-mix(in srgb, currentColor 9%, transparent);
+      background: color-mix(in srgb, currentColor 3%, transparent);
+      color: currentColor;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    }
+    .el-charts-3__head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .el-charts-3__title {
+      margin: 0;
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+    .el-charts-3__sub {
+      margin: 2px 0 0;
+      font-size: 11px;
+      line-height: 1.4;
+      color: color-mix(in srgb, currentColor 42%, transparent);
+    }
+    .el-charts-3__right {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+    }
+    .el-charts-3__big {
+      font-size: 20px;
+      font-weight: 650;
+      line-height: 1.1;
+      letter-spacing: -.02em;
+      font-variant-numeric: tabular-nums;
+    }
+    .el-charts-3__delta {
+      font-size: 11px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: #14b8a6;
+    }
+    .el-charts-3__chart {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 322 / 150;
+      margin-top: 8px;
+    }
+    .el-charts-3__svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      overflow: visible;
+    }
+    .el-charts-3__grid,
+    .el-charts-3__base {
+      stroke: color-mix(in srgb, currentColor 7%, transparent);
+      stroke-width: 1;
+      vector-effect: non-scaling-stroke;
+    }
+    .el-charts-3__base { stroke: color-mix(in srgb, currentColor 14%, transparent); }
+    .el-charts-3__line {
+      stroke: #14b8a6;
+      stroke-width: 2;
+      stroke-dasharray: 1;
+      stroke-dashoffset: 0;
+      transition: stroke-dashoffset 1100ms cubic-bezier(.2, .7, .3, 1);
+    }
+    .el-charts-3__area {
+      opacity: 1;
+      transition: opacity 400ms cubic-bezier(.2, .7, .3, 1) 300ms;
+    }
+    .el-charts-3__pt {
+      position: absolute;
+      width: 22px;
+      height: 22px;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 0;
+      border-radius: 50%;
+      background: none;
+      color: inherit;
+      font: inherit;
+      cursor: default;
+      transform: translate(-50%, -50%);
+      opacity: 1;
+      transition: opacity 260ms cubic-bezier(.2, .7, .3, 1) calc(420ms + var(--i) * 50ms);
+    }
+    .el-charts-3__pt:focus-visible {
+      outline: 2px solid #14b8a6;
+      outline-offset: 2px;
+    }
+    .el-charts-3__dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #14b8a6;
+      box-shadow: 0 0 0 2px color-mix(in srgb, #14b8a6 22%, transparent);
+      transition: transform 160ms cubic-bezier(.2, .7, .3, 1),
+                  box-shadow 160ms cubic-bezier(.2, .7, .3, 1);
+    }
+    .el-charts-3__pt:hover .el-charts-3__dot,
+    .el-charts-3__pt:focus-visible .el-charts-3__dot {
+      transform: scale(1.06);
+      box-shadow: 0 0 0 4px color-mix(in srgb, #14b8a6 20%, transparent);
+    }
+    .el-charts-3__tip {
+      position: absolute;
+      left: 50%;
+      bottom: calc(100% + 2px);
+      transform: translateX(-50%);
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 11px;
+      line-height: 1.4;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      color: currentColor;
+      background: color-mix(in srgb, currentColor 10%, transparent);
+      border: 1px solid color-mix(in srgb, currentColor 8%, transparent);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 160ms cubic-bezier(.2, .7, .3, 1);
+    }
+    .el-charts-3__pt:hover .el-charts-3__tip,
+    .el-charts-3__pt:focus-visible .el-charts-3__tip { opacity: 1; }
+    .el-charts-3--armed .el-charts-3__line {
+      stroke-dashoffset: 1;
+      transition: none;
+    }
+    .el-charts-3--armed .el-charts-3__area {
+      opacity: 0;
+      transition: none;
+    }
+    .el-charts-3--armed .el-charts-3__pt {
+      opacity: 0;
+      transition: none;
+    }
+    .el-charts-3--armed.el-charts-3--in .el-charts-3__line {
+      stroke-dashoffset: 0;
+      transition: stroke-dashoffset 1100ms cubic-bezier(.2, .7, .3, 1);
+    }
+    .el-charts-3--armed.el-charts-3--in .el-charts-3__area {
+      opacity: 1;
+      transition: opacity 400ms cubic-bezier(.2, .7, .3, 1) 300ms;
+    }
+    .el-charts-3--armed.el-charts-3--in .el-charts-3__pt {
+      opacity: 1;
+      transition: opacity 260ms cubic-bezier(.2, .7, .3, 1) calc(420ms + var(--i) * 50ms);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .el-charts-3--armed .el-charts-3__line { stroke-dashoffset: 0; }
+      .el-charts-3--armed .el-charts-3__area { opacity: 1; }
+      .el-charts-3--armed .el-charts-3__pt { opacity: 1; }
+    }
+  </style>
+  <script>
+    (function () {
+      var s = document.currentScript;
+      var scope = (s && (s.closest('.stage') || s.parentElement)) || document;
+      var root = scope.querySelector('.el-charts-3') || document.querySelector('.el-charts-3');
+      if (!root) return;
+      if (root.__elStop) root.__elStop();
+      root.__elStop = null;
+
+      var io = null;
+      function stop() {
+        if (io) { io.disconnect(); io = null; }
+      }
+
+      root.classList.remove('el-charts-3--in', 'el-charts-3--armed');
+      void root.offsetWidth;
+      root.classList.add('el-charts-3--armed');
+
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduce || !('IntersectionObserver' in window)) {
+        root.classList.add('el-charts-3--in');
+      } else {
+        io = new IntersectionObserver(function (entries) {
+          for (var i = 0; i < entries.length; i++) {
+            if (entries[i].isIntersecting) {
+              root.classList.add('el-charts-3--in');
+              stop();
+              break;
+            }
+          }
+        }, { threshold: 0.35 });
+        io.observe(root);
+      }
+      root.__elStop = stop;
+    })();
+  </script>
+</template>
+
+<template data-el data-cat="charts" data-name="图表 · 迷你火花线" data-desc="32px 高的走势线只保留线和小圆点，塞在指标卡里不抢位置，适合放在标题旁。" data-tags="火花线,迷你,指标" data-height="140" data-level="easy">
+  <div class="el-charts-4">
+    <div class="el-charts-4__meta">
+      <p class="el-charts-4__label">加购转化率</p>
+      <p class="el-charts-4__value">3.84%<span class="el-charts-4__delta">+0.21</span></p>
+    </div>
+    <div class="el-charts-4__spark" role="img" aria-label="近 12 天加购转化率走势，整体上行">
+      <svg viewBox="0 0 120 32" preserveAspectRatio="none" aria-hidden="true">
+        <polyline class="el-charts-4__line" points="2,25 12,22 21,24 30,18 39,20 48,16 57,18 66,13 75,15 84,11 93,13 117,7" fill="none" pathLength="1" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round"></polyline>
+      </svg>
+      <span class="el-charts-4__dot" aria-hidden="true"></span>
+    </div>
+  </div>
+  <style>
+    .el-charts-4 {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      width: 100%;
+      max-width: 360px;
+      padding: 16px;
+      box-sizing: border-box;
+      border-radius: 14px;
+      border: 1px solid color-mix(in srgb, currentColor 9%, transparent);
+      background: color-mix(in srgb, currentColor 3%, transparent);
+      color: currentColor;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    }
+    .el-charts-4__meta { flex: none; }
+    .el-charts-4__label {
+      margin: 0;
+      font-size: 12px;
+      line-height: 1.4;
+      color: color-mix(in srgb, currentColor 50%, transparent);
+    }
+    .el-charts-4__value {
+      margin: 4px 0 0;
+      font-size: 17px;
+      font-weight: 650;
+      line-height: 1.2;
+      letter-spacing: -.01em;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .el-charts-4__delta {
+      margin-left: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #14b8a6;
+    }
+    .el-charts-4__spark {
+      position: relative;
+      flex: 1;
+      min-width: 0;
+      height: 32px;
+    }
+    .el-charts-4__spark svg {
+      position: absolute;
+      inset: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+    .el-charts-4__line {
+      stroke: #14b8a6;
+      stroke-width: 1.5;
+      stroke-dasharray: 1;
+      stroke-dashoffset: 0;
+      transition: stroke-dashoffset 1000ms cubic-bezier(.2, .7, .3, 1);
+    }
+    .el-charts-4__dot {
+      position: absolute;
+      left: 97.5%;
+      top: 21.88%;
+      width: 6px;
+      height: 6px;
+      margin: -3px 0 0 -3px;
+      border-radius: 50%;
+      background: #14b8a6;
+      box-shadow: 0 0 0 3px color-mix(in srgb, #14b8a6 18%, transparent);
+      transition: opacity 240ms cubic-bezier(.2, .7, .3, 1) 700ms;
+    }
+    .el-charts-4--armed .el-charts-4__line {
+      stroke-dashoffset: 1;
+      transition: none;
+    }
+    .el-charts-4--armed .el-charts-4__dot {
+      opacity: 0;
+      transition: none;
+    }
+    .el-charts-4--armed.el-charts-4--in .el-charts-4__line {
+      stroke-dashoffset: 0;
+      transition: stroke-dashoffset 1000ms cubic-bezier(.2, .7, .3, 1);
+    }
+    .el-charts-4--armed.el-charts-4--in .el-charts-4__dot {
+      opacity: 1;
+      transition: opacity 240ms cubic-bezier(.2, .7, .3, 1) 700ms;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .el-charts-4--armed .el-charts-4__line { stroke-dashoffset: 0; }
+      .el-charts-4--armed .el-charts-4__dot { opacity: 1; }
+    }
+  </style>
+  <script>
+    (function () {
+      var s = document.currentScript;
+      var scope = (s && (s.closest('.stage') || s.parentElement)) || document;
+      var root = scope.querySelector('.el-charts-4') || document.querySelector('.el-charts-4');
+      if (!root) return;
+      if (root.__elStop) root.__elStop();
+      root.__elStop = null;
+
+      var io = null;
+      function stop() {
+        if (io) { io.disconnect(); io = null; }
+      }
+
+      root.classList.remove('el-charts-4--in', 'el-charts-4--armed');
+      void root.offsetWidth;
+      root.classList.add('el-charts-4--armed');
+
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduce || !('IntersectionObserver' in window)) {
+        root.classList.add('el-charts-4--in');
+      } else {
+        io = new IntersectionObserver(function (entries) {
+          for (var i = 0; i < entries.length; i++) {
+            if (entries[i].isIntersecting) {
+              root.classList.add('el-charts-4--in');
+              stop();
+              break;
+            }
+          }
+        }, { threshold: 0.5 });
+        io.observe(root);
+      }
+      root.__elStop = stop;
+    })();
+  </script>
+</template>
+
+<template data-el data-cat="charts" data-name="图表 · 堆叠来源条" data-desc="一条 10px 进度按四个来源切段，图例带百分比，悬停某段其余变淡，适合渠道构成。" data-tags="堆叠,来源,图例" data-height="200" data-level="easy">
+  <div class="el-charts-5">
+    <div class="el-charts-5__head">
+      <p class="el-charts-5__title">会话来源</p>
+      <span class="el-charts-5__total">12,480 次</span>
+    </div>
+    <div class="el-charts-5__bar" role="img" aria-label="会话来源占比：自然搜索 42.6%，直接访问 26.4%，社交推荐 18.7%，邮件 12.3%">
+      <span class="el-charts-5__seg el-charts-5__seg--a" style="--v:42.6"></span>
+      <span class="el-charts-5__seg el-charts-5__seg--b" style="--v:26.4"></span>
+      <span class="el-charts-5__seg el-charts-5__seg--c" style="--v:18.7"></span>
+      <span class="el-charts-5__seg el-charts-5__seg--d" style="--v:12.3"></span>
+    </div>
+    <div class="el-charts-5__legend">
+      <div class="el-charts-5__item" style="--i:0">
+        <i class="el-charts-5__sw el-charts-5__sw--a" aria-hidden="true"></i>
+        <span class="el-charts-5__name">自然搜索</span>
+        <span class="el-charts-5__val">42.6%</span>
+      </div>
+      <div class="el-charts-5__item" style="--i:1">
+        <i class="el-charts-5__sw el-charts-5__sw--b" aria-hidden="true"></i>
+        <span class="el-charts-5__name">直接访问</span>
+        <span class="el-charts-5__val">26.4%</span>
+      </div>
+      <div class="el-charts-5__item" style="--i:2">
+        <i class="el-charts-5__sw el-charts-5__sw--c" aria-hidden="true"></i>
+        <span class="el-charts-5__name">社交推荐</span>
+        <span class="el-charts-5__val">18.7%</span>
+      </div>
+      <div class="el-charts-5__item" style="--i:3">
+        <i class="el-charts-5__sw el-charts-5__sw--d" aria-hidden="true"></i>
+        <span class="el-charts-5__name">邮件</span>
+        <span class="el-charts-5__val">12.3%</span>
+      </div>
+    </div>
+  </div>
+  <style>
+    .el-charts-5 {
+      padding: 16px;
+      box-sizing: border-box;
+      border-radius: 14px;
+      border: 1px solid color-mix(in srgb, currentColor 9%, transparent);
+      background: color-mix(in srgb, currentColor 3%, transparent);
+      color: currentColor;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    }
+    .el-charts-5__head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .el-charts-5__title {
+      margin: 0;
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+    .el-charts-5__total {
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+      color: color-mix(in srgb, currentColor 50%, transparent);
+    }
+    .el-charts-5__bar {
+      display: flex;
+      gap: 2px;
+      height: 10px;
+      margin-top: 12px;
+      border-radius: 6px;
+      overflow: hidden;
+      clip-path: inset(0 0 0 0);
+      transition: clip-path 800ms cubic-bezier(.2, .7, .3, 1);
+    }
+    .el-charts-5__seg {
+      flex-grow: var(--v);
+      flex-basis: 0;
+      min-width: 0;
+      border-radius: 3px;
+      transition: opacity 160ms cubic-bezier(.2, .7, .3, 1);
+    }
+    .el-charts-5__seg--a,
+    .el-charts-5__sw--a { background: #14b8a6; }
+    .el-charts-5__seg--b,
+    .el-charts-5__sw--b { background: #6366f1; }
+    .el-charts-5__seg--c,
+    .el-charts-5__sw--c { background: #f59e0b; }
+    .el-charts-5__seg--d,
+    .el-charts-5__sw--d { background: #f43f5e; }
+    .el-charts-5__bar:hover .el-charts-5__seg { opacity: .45; }
+    .el-charts-5__bar:hover .el-charts-5__seg:hover { opacity: 1; }
+    .el-charts-5__legend {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px 16px;
+      margin-top: 16px;
+    }
+    .el-charts-5__item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 260ms cubic-bezier(.2, .7, .3, 1) calc(260ms + var(--i) * 60ms),
+                  transform 260ms cubic-bezier(.2, .7, .3, 1) calc(260ms + var(--i) * 60ms);
+    }
+    .el-charts-5__sw {
+      flex: none;
+      width: 7px;
+      height: 7px;
+      border-radius: 2px;
+    }
+    .el-charts-5__name {
+      font-size: 12px;
+      line-height: 1.5;
+      color: color-mix(in srgb, currentColor 55%, transparent);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .el-charts-5__val {
+      margin-left: auto;
+      font-size: 12px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .el-charts-5--armed .el-charts-5__bar {
+      clip-path: inset(0 100% 0 0);
+      transition: none;
+    }
+    .el-charts-5--armed .el-charts-5__item {
+      opacity: 0;
+      transform: translateY(6px);
+      transition: none;
+    }
+    .el-charts-5--armed.el-charts-5--in .el-charts-5__bar {
+      clip-path: inset(0 0 0 0);
+      transition: clip-path 800ms cubic-bezier(.2, .7, .3, 1);
+    }
+    .el-charts-5--armed.el-charts-5--in .el-charts-5__item {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 260ms cubic-bezier(.2, .7, .3, 1) calc(260ms + var(--i) * 60ms),
+                  transform 260ms cubic-bezier(.2, .7, .3, 1) calc(260ms + var(--i) * 60ms);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .el-charts-5--armed .el-charts-5__bar { clip-path: inset(0 0 0 0); }
+      .el-charts-5--armed .el-charts-5__item { opacity: 1; transform: none; }
+    }
+  </style>
+  <script>
+    (function () {
+      var s = document.currentScript;
+      var scope = (s && (s.closest('.stage') || s.parentElement)) || document;
+      var root = scope.querySelector('.el-charts-5') || document.querySelector('.el-charts-5');
+      if (!root) return;
+      if (root.__elStop) root.__elStop();
+      root.__elStop = null;
+
+      var io = null;
+      function stop() {
+        if (io) { io.disconnect(); io = null; }
+      }
+
+      root.classList.remove('el-charts-5--in', 'el-charts-5--armed');
+      void root.offsetWidth;
+      root.classList.add('el-charts-5--armed');
+
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduce || !('IntersectionObserver' in window)) {
+        root.classList.add('el-charts-5--in');
+      } else {
+        io = new IntersectionObserver(function (entries) {
+          for (var i = 0; i < entries.length; i++) {
+            if (entries[i].isIntersecting) {
+              root.classList.add('el-charts-5--in');
+              stop();
+              break;
+            }
+          }
+        }, { threshold: 0.4 });
+        io.observe(root);
+      }
+      root.__elStop = stop;
+    })();
+  </script>
+</template>
+
+<template data-el data-cat="charts" data-name="图表 · 提交热力格" data-desc="七列四周的小方块，用同一色相深浅表示提交多少，悬停放大并在右上角显示数值。" data-tags="热力图,网格,悬停" data-height="280" data-level="medium">
+  <div class="el-charts-6">
+    <div class="el-charts-6__head">
+      <p class="el-charts-6__title">每日提交</p>
+      <span class="el-charts-6__out" data-out>共 519 次</span>
+    </div>
+    <div class="el-charts-6__grid" role="img" aria-label="近 4 周每日提交热力图，共 519 次，峰值 41 次">
+      <span class="el-charts-6__cell" style="--a:.29" data-v="12" data-label="第 1 周 周一"></span>
+      <span class="el-charts-6__cell" style="--a:.38" data-v="18" data-label="第 1 周 周二"></span>
+      <span class="el-charts-6__cell" style="--a:.24" data-v="9" data-label="第 1 周 周三"></span>
+      <span class="el-charts-6__cell" style="--a:.47" data-v="24" data-label="第 1 周 周四"></span>
+      <span class="el-charts-6__cell" style="--a:.57" data-v="31" data-label="第 1 周 周五"></span>
+      <span class="el-charts-6__cell" style="--a:.21" data-v="7" data-label="第 1 周 周六"></span>
+      <span class="el-charts-6__cell" style="--a:.16" data-v="3" data-label="第 1 周 周日"></span>
+
+      <span class="el-charts-6__cell" style="--a:.35" data-v="16" data-label="第 2 周 周一"></span>
+      <span class="el-charts-6__cell" style="--a:.51" data-v="27" data-label="第 2 周 周二"></span>
+      <span class="el-charts-6__cell" style="--a:.32" data-v="14" data-label="第 2 周 周三"></span>
+      <span class="el-charts-6__cell" style="--a:.63" data-v="35" data-label="第 2 周 周四"></span>
+      <span class="el-charts-6__cell" style="--a:.44" data-v="22" data-label="第 2 周 周五"></span>
+      <span class="el-charts-6__cell" style="--a:.20" data-v="6" data-label="第 2 周 周六"></span>
+      <span class="el-charts-6__cell" style="--a:.17" data-v="4" data-label="第 2 周 周日"></span>
+
+      <span class="el-charts-6__cell" style="--a:.42" data-v="21" data-label="第 3 周 周一"></span>
+      <span class="el-charts-6__cell" style="--a:.60" data-v="33" data-label="第 3 周 周二"></span>
+      <span class="el-charts-6__cell" style="--a:.39" data-v="19" data-label="第 3 周 周三"></span>
+      <span class="el-charts-6__cell" style="--a:.72" data-v="41" data-label="第 3 周 周四"></span>
+      <span class="el-charts-6__cell" style="--a:.53" data-v="28" data-label="第 3 周 周五"></span>
+      <span class="el-charts-6__cell" style="--a:.27" data-v="11" data-label="第 3 周 周六"></span>
+      <span class="el-charts-6__cell" style="--a:.19" data-v="5" data-label="第 3 周 周日"></span>
+
+      <span class="el-charts-6__cell" style="--a:.36" data-v="17" data-label="第 4 周 周一"></span>
+      <span class="el-charts-6__cell" style="--a:.48" data-v="25" data-label="第 4 周 周二"></span>
+      <span class="el-charts-6__cell" style="--a:.56" data-v="30" data-label="第 4 周 周三"></span>
+      <span class="el-charts-6__cell" style="--a:.29" data-v="12" data-label="第 4 周 周四"></span>
+      <span class="el-charts-6__cell" style="--a:.68" data-v="38" data-label="第 4 周 周五"></span>
+      <span class="el-charts-6__cell" style="--a:.24" data-v="9" data-label="第 4 周 周六"></span>
+      <span class="el-charts-6__cell" style="--a:.14" data-v="2" data-label="第 4 周 周日"></span>
+    </div>
+    <div class="el-charts-6__foot">
+      <span class="el-charts-6__range">10/26 – 11/22</span>
+      <span class="el-charts-6__scale" aria-hidden="true">少
+        <i style="--a:.14"></i><i style="--a:.3"></i><i style="--a:.5"></i><i style="--a:.7"></i>
+      多</span>
+    </div>
+  </div>
+  <style>
+    .el-charts-6 {
+      padding: 16px;
+      box-sizing: border-box;
+      border-radius: 14px;
+      border: 1px solid color-mix(in srgb, currentColor 9%, transparent);
+      background: color-mix(in srgb, currentColor 3%, transparent);
+      color: currentColor;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    }
+    .el-charts-6__head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .el-charts-6__title {
+      margin: 0;
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.4;
+      white-space: nowrap;
+    }
+    .el-charts-6__out {
+      font-size: 11px;
+      font-variant-numeric: tabular-nums;
+      color: color-mix(in srgb, currentColor 48%, transparent);
+      white-space: nowrap;
+    }
+    .el-charts-6__grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+      width: 100%;
+      max-width: 252px;
+      margin: 10px auto 0;
+    }
+    .el-charts-6__cell {
+      display: block;
+      aspect-ratio: 1;
+      border-radius: 6px;
+      background: rgba(20, 184, 166, var(--a, .2));
+      transition: transform 160ms cubic-bezier(.2, .7, .3, 1),
+                  box-shadow 160ms cubic-bezier(.2, .7, .3, 1);
+    }
+    .el-charts-6__cell:hover {
+      position: relative;
+      z-index: 2;
+      transform: scale(1.06);
+      box-shadow: 0 0 0 1px rgba(20, 184, 166, .85),
+                  0 4px 10px rgba(20, 184, 166, .22);
+    }
+    .el-charts-6__foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      max-width: 252px;
+      margin: 10px auto 0;
+    }
+    .el-charts-6__range {
+      font-size: 11px;
+      letter-spacing: .02em;
+      font-variant-numeric: tabular-nums;
+      color: color-mix(in srgb, currentColor 38%, transparent);
+    }
+    .el-charts-6__scale {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 11px;
+      color: color-mix(in srgb, currentColor 38%, transparent);
+    }
+    .el-charts-6__scale i {
+      display: block;
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+      background: rgba(20, 184, 166, var(--a, .2));
+    }
+  </style>
+  <script>
+    (function () {
+      var s = document.currentScript;
+      var scope = (s && (s.closest('.stage') || s.parentElement)) || document;
+      var root = scope.querySelector('.el-charts-6') || document.querySelector('.el-charts-6');
+      if (!root) return;
+      if (root.__elStop) root.__elStop();
+      root.__elStop = null;
+
+      var grid = root.querySelector('.el-charts-6__grid');
+      var out = root.querySelector('[data-out]');
+      var cells = [].slice.call(root.querySelectorAll('.el-charts-6__cell'));
+      var total = 0;
+
+      cells.forEach(function (c) {
+        total += parseInt(c.dataset.v, 10) || 0;
+      });
+      function reset() {
+        out.textContent = '共 ' + total + ' 次';
+        if (grid) grid.setAttribute('aria-label', '近 4 周每日提交热力图，共 ' + total + ' 次，峰值 41 次');
+      }
+      function show(cell) {
+        out.textContent = cell.dataset.label + ' · ' + cell.dataset.v + ' 次';
+      }
+      function onOver(e) {
+        var t = e.target;
+        var cell = t && t.closest ? t.closest('.el-charts-6__cell') : null;
+        if (cell) show(cell);
+      }
+      function stop() {
+        grid.removeEventListener('pointerover', onOver);
+        grid.removeEventListener('pointerleave', reset);
+      }
+
+      reset();
+      grid.addEventListener('pointerover', onOver);
+      grid.addEventListener('pointerleave', reset);
+      root.__elStop = stop;
+    })();
+  </script>
+</template>
