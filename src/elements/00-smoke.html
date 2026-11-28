@@ -1,0 +1,25 @@
+<template data-el data-cat="buttons" data-name="冒烟测试 · 主按钮" data-desc="验证注入、样式、脚本、复制全链路通不通。" data-tags="测试" data-height="140" data-level="easy">
+  <button class="el-buttons-99" type="button">点我试试</button>
+  <p class="el-buttons-99__tip" aria-live="polite">点了 0 次</p>
+  <style>
+    .el-buttons-99{
+      height:38px;padding:0 20px;border:0;border-radius:10px;cursor:pointer;
+      font:600 14px/1 inherit;color:#04211d;
+      background:linear-gradient(135deg,#5eead4,#7c9dff);
+      box-shadow:0 6px 18px color-mix(in srgb,currentColor 12%,transparent);
+      transition:transform .2s cubic-bezier(.2,.7,.3,1),box-shadow .2s cubic-bezier(.2,.7,.3,1);
+    }
+    .el-buttons-99:hover{transform:translateY(-1px)}
+    .el-buttons-99:active{transform:scale(.98)}
+    .el-buttons-99__tip{margin:10px 0 0;font-size:12px;color:color-mix(in srgb,currentColor 55%,transparent);text-align:center}
+  </style>
+  <script>
+    (function(){
+      var root = document.currentScript.closest('.stage') || document.currentScript.parentElement;
+      var btn = root.querySelector('.el-buttons-99');
+      var tip = root.querySelector('.el-buttons-99__tip');
+      var n = 0;
+      btn.addEventListener('click', function(){ n++; tip.textContent = '点了 ' + n + ' 次'; });
+    })();
+  </script>
+</template>

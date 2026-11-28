@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>网页元素库 · {{COUNT}} 个可直接复制的组件</title>
+<meta name="description" content="八个方向、{{COUNT}} 个网页元素，每个都能一键复制走，粘到任何页面里就能用。">
+<style>{{CSS}}</style>
+<script>
+  /* 先定主题，避免刷新白闪 */
+  (function () {
+    try {
+      var t = localStorage.getItem('el-lib-theme');
+      if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+<div class="bg-glow"></div>
+<div class="bg-grid"></div>
+<div class="progress"><i></i></div>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-dot"></span>
+    <span>网页元素库</span>
+    <small>{{VERSION}}</small>
+  </div>
+  <div class="spacer"></div>
+  <label class="search">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="search" type="search" placeholder="搜元素，比如 按钮、图表…" autocomplete="off" aria-label="搜索元素">
+    <kbd>/</kbd>
+  </label>
+  <button class="icon-btn" id="themeBtn" type="button" title="切换深浅色" aria-label="切换深浅色">
+    <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 0 1 11.2 3a7 7 0 1 0 9.8 9.8Z"/></svg>
+    <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+  </button>
+</header>
+
+<main>
+  <section class="hero">
+    <p class="eyebrow">Element Library · {{VERSION}}</p>
+    <h1>网页好看的秘密，<br>是<em>每个小零件</em>都打磨过。</h1>
+    <p>{{COUNT}} 个元素，分八类摆在这里。点开就能看效果，喜欢就点「复制代码」，粘到你自己的页面里立刻能用——不用装任何东西，不联网也照样显示。</p>
+    <div class="pills">
+      <span class="pill"><span class="dot"></span><b id="statCount">{{COUNT}}</b> 个元素</span>
+      <span class="pill"><b id="statCat">8</b> 个分类</span>
+      <span class="pill">更新于 <b>{{DATE}}</b></span>
+      <span class="pill">零依赖 · 单文件</span>
+    </div>
+  </section>
+
+  <div class="howto">
+    <div class="step"><b>1</b><span>往下翻，或者用顶部搜索框找 —— <i>比如搜「图表」「开关」</i></span></div>
+    <div class="step"><b>2</b><span>把鼠标移到元素上，<i>真点一下</i>，看它的反馈对不对味</span></div>
+    <div class="step"><b>3</b><span>点「复制代码」，粘进你的 HTML <i>任意位置</i>，样式自动跟着走</span></div>
+  </div>
+
+  <div class="layout">
+    <aside class="rail" id="rail"></aside>
+    <div class="content">
+      <nav class="chips" id="chips" aria-label="分类快速跳转"></nav>
+      <div id="content"></div>
+      <div class="empty" id="empty">没搜到这个元素。换个词试试，或者点右上角把搜索清空。</div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <span>网页元素库 {{VERSION}} · {{COUNT}} 个元素 · 2026-11-28</span>
+  <span>全部零外部依赖，断网可打开 · 配色跟随深/浅色自动适配</span>
+</footer>
+
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+{{ELEMENTS}}
+
+<script>{{JS}}</script>
+</body>
+</html>
