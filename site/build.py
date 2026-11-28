@@ -587,6 +587,27 @@ def main():
 """
     open(os.path.join(OUT, 'for-agents.md'), 'w', encoding='utf-8').write(agents)
 
+    # ---------- 3.8 旧地址跳转 + 404 页 ----------
+    redirects = """/gallery/ai-org.html        /gallery/ai-org-v1.1.html     301
+/gallery/order-sop.html     /gallery/order-sop-v1.1.html  301
+/gallery/ai-org             /gallery/ai-org-v1.1.html     301
+/gallery/order-sop          /gallery/order-sop-v1.1.html  301
+"""
+    open(os.path.join(OUT, '_redirects'), 'w', encoding='utf-8').write(redirects)
+
+    nf = """<!DOCTYPE html><html lang="zh-CN" data-theme="dark"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>页面不在了 · %s</title>
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#080b12;color:#e8ecf4;
+font:400 15px/1.75 -apple-system,BlinkMacSystemFont,"PingFang SC",system-ui,sans-serif;text-align:center;padding:24px}
+a{color:#5eead4;text-decoration:none;border-bottom:1px solid rgba(94,234,212,.4)}
+h1{font-size:28px;margin:0 0 10px;font-weight:650}p{color:#a8b2c6;margin:0 0 22px}
+.box{max-width:460px;padding:32px 28px;border:1px solid rgba(255,255,255,.09);border-radius:16px;
+background:rgba(255,255,255,.045)}</style></head><body><div class="box">
+<h1>这个地址没有页面</h1><p>可能链接旧了，或者名字打错了。</p>
+<p><a href="/">回元素库</a> ｜ <a href="/gallery/">看图库</a> ｜ <a href="/skills/">看技能</a></p>
+</div></body></html>""" % SITE_NAME
+    open(os.path.join(OUT, '404.html'), 'w', encoding='utf-8').write(nf)
+
     # ---------- 4. manifest ----------
     files = []
     for dirpath, _, names in os.walk(OUT):
