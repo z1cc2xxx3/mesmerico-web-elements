@@ -1,0 +1,224 @@
+<template data-el data-cat="theme" data-name="主题 · 日月切换" data-desc="做深浅两套皮肤时，用它演示按钮和演示区怎么一起换装。" data-tags="切换,昼夜,按钮" data-height="200" data-level="easy">
+  <div class="el-theme-1" data-night="0">
+    <button type="button" class="el-theme-1__btn" aria-pressed="false" aria-label="切换到深色演示">
+      <svg class="el-theme-1__ico el-theme-1__ico--sun" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <circle cx="12" cy="12" r="4.1" fill="currentColor"/>
+        <g stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+          <path d="M12 2.8v2.2"/>
+          <path d="M12 19v2.2"/>
+          <path d="M2.8 12h2.2"/>
+          <path d="M19 12h2.2"/>
+          <path d="M5.5 5.5l1.6 1.6"/>
+          <path d="M16.9 16.9l1.6 1.6"/>
+          <path d="M18.5 5.5l-1.6 1.6"/>
+          <path d="M7.1 16.9l-1.6 1.6"/>
+        </g>
+      </svg>
+      <svg class="el-theme-1__ico el-theme-1__ico--moon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M20.2 14.6A8.6 8.6 0 0 1 9.4 3.8a8.6 8.6 0 1 0 10.8 10.8Z" fill="currentColor"/>
+      </svg>
+    </button>
+    <div class="el-theme-1__stage">
+      <p class="el-theme-1__cap">演示区</p>
+      <p class="el-theme-1__line">只有这块会跟着按钮换底色。</p>
+      <div class="el-theme-1__bar"><span class="el-theme-1__fill"></span></div>
+    </div>
+  </div>
+  <style>
+    .el-theme-1{--el-theme-1-accent:#6366f1;width:100%;max-width:100%;box-sizing:border-box;display:flex;flex-direction:column;align-items:flex-start;gap:14px;font-family:ui-sans-serif,system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+    .el-theme-1__btn{position:relative;width:48px;height:48px;padding:0;border-radius:50%;border:1px solid color-mix(in srgb,currentColor 18%,transparent);background:color-mix(in srgb,currentColor 7%,transparent);color:inherit;display:grid;place-items:center;cursor:pointer;transition:background-color .22s cubic-bezier(.2,.7,.3,1),border-color .22s cubic-bezier(.2,.7,.3,1),color .22s cubic-bezier(.2,.7,.3,1)}
+    .el-theme-1__btn:hover{background:color-mix(in srgb,currentColor 11%,transparent)}
+    .el-theme-1__btn:focus-visible{outline:2px solid var(--el-theme-1-accent);outline-offset:2px}
+    .el-theme-1__ico{position:absolute;inset:0;margin:auto;width:22px;height:22px;transition:transform .24s cubic-bezier(.2,.7,.3,1),opacity .2s cubic-bezier(.2,.7,.3,1)}
+    .el-theme-1__ico--sun{opacity:1;transform:rotate(0deg) scale(1)}
+    .el-theme-1__ico--moon{opacity:0;transform:rotate(-40deg) scale(.55)}
+    .el-theme-1__stage{width:100%;box-sizing:border-box;padding:16px;border-radius:14px;border:1px solid color-mix(in srgb,#141922 10%,transparent);background:#f5f7fa;color:#141922;transition:background-color .24s cubic-bezier(.2,.7,.3,1),color .24s cubic-bezier(.2,.7,.3,1),border-color .24s cubic-bezier(.2,.7,.3,1)}
+    .el-theme-1__cap{margin:0;font-size:12px;letter-spacing:.08em;opacity:.55}
+    .el-theme-1__line{margin:6px 0 12px;font-size:13px;line-height:1.5}
+    .el-theme-1__bar{height:6px;border-radius:999px;background:color-mix(in srgb,currentColor 12%,transparent);overflow:hidden}
+    .el-theme-1__fill{display:block;width:62%;height:100%;border-radius:inherit;background:var(--el-theme-1-accent)}
+    .el-theme-1[data-night="1"] .el-theme-1__btn{background:#101a2c;border-color:color-mix(in srgb,#93a7ff 32%,transparent);color:#dce6ff}
+    .el-theme-1[data-night="1"] .el-theme-1__ico--sun{opacity:0;transform:rotate(42deg) scale(.7)}
+    .el-theme-1[data-night="1"] .el-theme-1__ico--moon{opacity:1;transform:rotate(0deg) scale(1)}
+    .el-theme-1[data-night="1"] .el-theme-1__stage{background:#0d121b;color:#e9eef8;border-color:color-mix(in srgb,#e9eef8 14%,transparent)}
+  </style>
+  <script>
+    (function () {
+      var s = document.currentScript;
+      var scope = (s && s.closest && s.closest('template')) || (s && s.parentElement) || document;
+      var root = scope.querySelector('.el-theme-1');
+      if (!root || root.getAttribute('data-el-init') === '1') return;
+      root.setAttribute('data-el-init', '1');
+
+      var btn = root.querySelector('.el-theme-1__btn');
+      if (!btn) return;
+
+      function paint(night) {
+        root.setAttribute('data-night', night ? '1' : '0');
+        btn.setAttribute('aria-pressed', night ? 'true' : 'false');
+        btn.setAttribute('aria-label', night ? '切换到浅色演示' : '切换到深色演示');
+      }
+
+      btn.addEventListener('click', function () {
+        paint(root.getAttribute('data-night') !== '1');
+      });
+    })();
+  </script>
+</template>
+
+<template data-el data-cat="theme" data-name="主题 · 双主题对照" data-desc="调色之前先看一眼，同一张卡在浅色和深色下会不会糊在一起。" data-tags="对照,深浅,卡片" data-height="200" data-level="easy">
+  <div class="el-theme-2">
+    <div class="el-theme-2__col">
+      <span class="el-theme-2__cap">浅色</span>
+      <div class="el-theme-2__card" data-tone="light">
+        <div class="el-theme-2__head">
+          <span class="el-theme-2__dot" aria-hidden="true"></span>
+          <span class="el-theme-2__name">收件箱</span>
+        </div>
+        <p class="el-theme-2__meta">3 条未读消息</p>
+        <div class="el-theme-2__meter" aria-hidden="true"><span class="el-theme-2__fill"></span></div>
+        <p class="el-theme-2__foot"><span>今日</span><span class="el-theme-2__pct">62%</span></p>
+      </div>
+    </div>
+    <div class="el-theme-2__col">
+      <span class="el-theme-2__cap">深色</span>
+      <div class="el-theme-2__card" data-tone="dark">
+        <div class="el-theme-2__head">
+          <span class="el-theme-2__dot" aria-hidden="true"></span>
+          <span class="el-theme-2__name">收件箱</span>
+        </div>
+        <p class="el-theme-2__meta">3 条未读消息</p>
+        <div class="el-theme-2__meter" aria-hidden="true"><span class="el-theme-2__fill"></span></div>
+        <p class="el-theme-2__foot"><span>今日</span><span class="el-theme-2__pct">62%</span></p>
+      </div>
+    </div>
+  </div>
+  <style>
+    .el-theme-2{width:100%;max-width:100%;box-sizing:border-box;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;font-family:ui-sans-serif,system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+    .el-theme-2__col{min-width:0;display:flex;flex-direction:column;gap:6px}
+    .el-theme-2__cap{font-size:12px;letter-spacing:.06em;color:color-mix(in srgb,currentColor 55%,transparent)}
+    .el-theme-2__card{box-sizing:border-box;min-width:0;padding:12px;border-radius:14px;display:flex;flex-direction:column;gap:8px;border:1px solid var(--el-theme-2-line);background:var(--el-theme-2-bg);color:var(--el-theme-2-fg);transition:transform .2s cubic-bezier(.2,.7,.3,1),box-shadow .2s cubic-bezier(.2,.7,.3,1)}
+    .el-theme-2__card[data-tone="light"]{--el-theme-2-bg:#f5f7fa;--el-theme-2-fg:#141922;--el-theme-2-line:color-mix(in srgb,#141922 10%,transparent);box-shadow:0 1px 2px color-mix(in srgb,#141922 6%,transparent)}
+    .el-theme-2__card[data-tone="dark"]{--el-theme-2-bg:#0d121b;--el-theme-2-fg:#e9eef8;--el-theme-2-line:color-mix(in srgb,#e9eef8 12%,transparent);box-shadow:0 1px 2px color-mix(in srgb,#080b11 24%,transparent)}
+    .el-theme-2:hover .el-theme-2__card{transform:translateY(-2px);box-shadow:0 4px 10px color-mix(in srgb,currentColor 12%,transparent)}
+    .el-theme-2__head{display:flex;align-items:center;gap:6px;min-width:0}
+    .el-theme-2__dot{width:6px;height:6px;border-radius:50%;flex:0 0 6px;background:#6366f1}
+    .el-theme-2__name{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .el-theme-2__meta{margin:0;font-size:12px;line-height:1.45;color:color-mix(in srgb,currentColor 64%,transparent);overflow-wrap:anywhere}
+    .el-theme-2__meter{height:5px;border-radius:999px;background:color-mix(in srgb,currentColor 14%,transparent);overflow:hidden}
+    .el-theme-2__fill{display:block;width:62%;height:100%;border-radius:inherit;background:#6366f1}
+    .el-theme-2__foot{margin:0;display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:12px;color:color-mix(in srgb,currentColor 58%,transparent)}
+    .el-theme-2__pct{font-variant-numeric:tabular-nums;font-weight:600;color:color-mix(in srgb,currentColor 84%,transparent)}
+  </style>
+</template>
+
+<template data-el data-cat="theme" data-name="主题 · 三态开关" data-desc="要给用户「跟随系统 / 浅色 / 深色」三档选择时，这块分分钟能用。" data-tags="分段,三态,滑块" data-height="200" data-level="medium">
+  <div class="el-theme-3" data-mode="system">
+    <div class="el-theme-3__seg" role="radiogroup" aria-label="主题模式">
+      <span class="el-theme-3__thumb" aria-hidden="true"></span>
+      <button type="button" class="el-theme-3__opt" role="radio" aria-checked="true" data-mode="system">跟随系统</button>
+      <button type="button" class="el-theme-3__opt" role="radio" aria-checked="false" data-mode="light">浅色</button>
+      <button type="button" class="el-theme-3__opt" role="radio" aria-checked="false" data-mode="dark">深色</button>
+    </div>
+    <div class="el-theme-3__panel">
+      <div class="el-theme-3__prow">
+        <span class="el-theme-3__dot" aria-hidden="true"></span>
+        <span class="el-theme-3__ptext">当前模式：跟随系统</span>
+      </div>
+      <div class="el-theme-3__pbar" aria-hidden="true"><span></span></div>
+    </div>
+  </div>
+  <style>
+    .el-theme-3{--el-theme-3-accent:#6366f1;width:100%;max-width:100%;box-sizing:border-box;display:flex;flex-direction:column;gap:12px;font-family:ui-sans-serif,system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+    .el-theme-3__seg{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:4px;border-radius:12px;background:color-mix(in srgb,currentColor 6%,transparent);border:1px solid color-mix(in srgb,currentColor 12%,transparent)}
+    .el-theme-3__thumb{position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 16px) / 3);border-radius:9px;background:color-mix(in srgb,currentColor 13%,transparent);box-shadow:0 1px 2px color-mix(in srgb,currentColor 14%,transparent);pointer-events:none;transition:transform .24s cubic-bezier(.2,.7,.3,1),background-color .24s cubic-bezier(.2,.7,.3,1)}
+    .el-theme-3[data-mode="light"] .el-theme-3__thumb{transform:translateX(calc(100% + 4px))}
+    .el-theme-3[data-mode="dark"] .el-theme-3__thumb{transform:translateX(calc(200% + 8px))}
+    .el-theme-3__opt{position:relative;z-index:1;padding:7px 0;border:0;border-radius:9px;background:transparent;color:color-mix(in srgb,currentColor 55%,transparent);font:500 12px/1.3 inherit;cursor:pointer;transition:color .2s cubic-bezier(.2,.7,.3,1)}
+    .el-theme-3__opt[aria-checked="true"]{color:currentColor;font-weight:600}
+    .el-theme-3__opt:focus-visible{outline:2px solid var(--el-theme-3-accent);outline-offset:-2px}
+    .el-theme-3__panel{box-sizing:border-box;padding:14px 16px;border-radius:14px;border:1px solid var(--el-theme-3-pline,color-mix(in srgb,currentColor 12%,transparent));background:var(--el-theme-3-pbg,color-mix(in srgb,currentColor 5%,transparent));transition:background-color .24s cubic-bezier(.2,.7,.3,1),color .24s cubic-bezier(.2,.7,.3,1),border-color .24s cubic-bezier(.2,.7,.3,1)}
+    .el-theme-3[data-mode="light"] .el-theme-3__panel{background:#f5f7fa;color:#141922;border-color:color-mix(in srgb,#141922 10%,transparent)}
+    .el-theme-3[data-mode="dark"] .el-theme-3__panel{background:#0d121b;color:#e9eef8;border-color:color-mix(in srgb,#e9eef8 14%,transparent)}
+    .el-theme-3__prow{display:flex;align-items:center;gap:8px;min-width:0}
+    .el-theme-3__dot{width:8px;height:8px;border-radius:50%;flex:0 0 8px;background:var(--el-theme-3-accent)}
+    .el-theme-3__ptext{font-size:13px;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .el-theme-3__pbar{margin-top:10px;height:5px;border-radius:999px;background:color-mix(in srgb,currentColor 14%,transparent);overflow:hidden}
+    .el-theme-3__pbar span{display:block;width:46%;height:100%;border-radius:inherit;background:var(--el-theme-3-accent)}
+  </style>
+  <script>
+    (function () {
+      var s = document.currentScript;
+      var scope = (s && s.closest && s.closest('template')) || (s && s.parentElement) || document;
+      var root = scope.querySelector('.el-theme-3');
+      if (!root || root.getAttribute('data-el-init') === '1') return;
+      root.setAttribute('data-el-init', '1');
+
+      var opts = root.querySelectorAll('.el-theme-3__opt');
+      var seg = root.querySelector('.el-theme-3__seg');
+      var ptext = root.querySelector('.el-theme-3__ptext');
+      var label = { system: '跟随系统', light: '浅色', dark: '深色' };
+
+      function paint(mode) {
+        if (!label[mode]) return;
+        root.setAttribute('data-mode', mode);
+        for (var i = 0; i < opts.length; i++) {
+          opts[i].setAttribute('aria-checked', opts[i].getAttribute('data-mode') === mode ? 'true' : 'false');
+        }
+        if (ptext) ptext.textContent = '当前模式：' + label[mode];
+      }
+
+      for (var i = 0; i < opts.length; i++) {
+        opts[i].addEventListener('click', function () {
+          paint(this.getAttribute('data-mode'));
+        });
+      }
+
+      if (seg) {
+        seg.addEventListener('keydown', function (e) {
+          var step = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : (e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 0);
+          if (!step) return;
+          e.preventDefault();
+          var at = 0;
+          for (var j = 0; j < opts.length; j++) {
+            if (opts[j].getAttribute('aria-checked') === 'true') at = j;
+          }
+          var next = (at + step + opts.length) % opts.length;
+          paint(opts[next].getAttribute('data-mode'));
+          opts[next].focus();
+        });
+      }
+    })();
+  </script>
+</template>
+
+<template data-el data-cat="theme" data-name="主题 · 局部深色块" data-desc="页面主体保持浅色，只在卡片里挖一块暗区来强调关键数字。" data-tags="深色区,强调,卡片" data-height="240" data-level="easy">
+  <div class="el-theme-4">
+    <div class="el-theme-4__card">
+      <div class="el-theme-4__top">
+        <p class="el-theme-4__title">本月额度</p>
+        <span class="el-theme-4__chip">团队版</span>
+      </div>
+      <p class="el-theme-4__desc">外框跟着页面主题走，暗块永远是暗的。</p>
+      <div class="el-theme-4__dark">
+        <p class="el-theme-4__label">已用流量</p>
+        <p class="el-theme-4__num">82<span>%</span></p>
+        <div class="el-theme-4__track"><span class="el-theme-4__fill"></span></div>
+      </div>
+    </div>
+  </div>
+  <style>
+    .el-theme-4{--el-theme-4-accent:#14b8a6;width:100%;max-width:100%;box-sizing:border-box;font-family:ui-sans-serif,system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+    .el-theme-4__card{box-sizing:border-box;padding:16px;border-radius:16px;border:1px solid color-mix(in srgb,currentColor 12%,transparent);background:color-mix(in srgb,currentColor 4%,transparent);box-shadow:0 1px 2px color-mix(in srgb,currentColor 8%,transparent)}
+    .el-theme-4__top{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
+    .el-theme-4__title{margin:0;font-size:14px;font-weight:600;line-height:1.4}
+    .el-theme-4__chip{flex:0 0 auto;font-size:12px;line-height:1.6;padding:0 8px;border-radius:999px;background:color-mix(in srgb,currentColor 8%,transparent);color:color-mix(in srgb,currentColor 66%,transparent);white-space:nowrap}
+    .el-theme-4__desc{margin:6px 0 12px;font-size:12.5px;line-height:1.5;color:color-mix(in srgb,currentColor 60%,transparent)}
+    .el-theme-4__dark{box-sizing:border-box;padding:14px 16px;border-radius:12px;background:#0b1017;color:#e7eef9;box-shadow:inset 0 1px 0 color-mix(in srgb,#dfe8f7 16%,transparent)}
+    .el-theme-4__label{margin:0;font-size:12px;letter-spacing:.06em;opacity:.58}
+    .el-theme-4__num{margin:4px 0 10px;font-size:30px;font-weight:600;line-height:1.05;font-variant-numeric:tabular-nums}
+    .el-theme-4__num span{margin-left:2px;font-size:15px;font-weight:500;opacity:.6}
+    .el-theme-4__track{height:6px;border-radius:999px;background:color-mix(in srgb,currentColor 16%,transparent);overflow:hidden}
+    .el-theme-4__fill{display:block;width:82%;height:100%;border-radius:inherit;background:var(--el-theme-4-accent)}
+  </style>
+</template>

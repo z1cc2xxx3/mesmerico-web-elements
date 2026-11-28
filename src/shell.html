@@ -41,22 +41,28 @@
 
 <main>
   <section class="hero">
-    <p class="eyebrow">Element Library · {{VERSION}}</p>
-    <h1>网页好看的秘密，<br>是<em>每个小零件</em>都打磨过。</h1>
-    <p>{{COUNT}} 个元素，分八类摆在这里。点开就能看效果，喜欢就点「复制代码」，粘到你自己的页面里立刻能用——不用装任何东西，不联网也照样显示。</p>
-    <div class="pills">
-      <span class="pill"><span class="dot"></span><b id="statCount">{{COUNT}}</b> 个元素</span>
-      <span class="pill"><b id="statCat">8</b> 个分类</span>
-      <span class="pill">更新于 <b>{{DATE}}</b></span>
-      <span class="pill">零依赖 · 单文件</span>
+    <div class="hero-copy">
+      <p class="eyebrow">Element Library · {{VERSION}}</p>
+      <h1>网页好看的秘密，<br>是<em>每个小零件</em>都打磨过。</h1>
+      <p>{{COUNT}} 个元素，分八类摆在这里。点开就能看效果，喜欢就点「复制代码」，粘到你自己的页面里立刻能用——不用装任何东西，不联网也照样显示。</p>
+      <div class="pills">
+        <span class="pill"><span class="dot"></span><b id="statCount">{{COUNT}}</b> 个元素</span>
+        <span class="pill"><b id="statCat">8</b> 个分类</span>
+        <span class="pill">更新于 <b>{{DATE}}</b></span>
+        <span class="pill">零依赖 · 单文件</span>
+      </div>
     </div>
-  </section>
 
-  <div class="howto">
-    <div class="step"><b>1</b><span>往下翻，或者用顶部搜索框找 —— <i>比如搜「图表」「开关」</i></span></div>
-    <div class="step"><b>2</b><span>把鼠标移到元素上，<i>真点一下</i>，看它的反馈对不对味</span></div>
-    <div class="step"><b>3</b><span>点「复制代码」，粘进你的 HTML <i>任意位置</i>，样式自动跟着走</span></div>
-  </div>
+    <aside class="howto-card">
+      <p class="howto-title">三步用起来</p>
+      <ol class="howto-list">
+        <li><b>1</b><span>往下翻，或者用顶部搜索框找 —— <i>比如搜「图表」「开关」</i></span></li>
+        <li><b>2</b><span>把鼠标移到元素上，<i>真点一下</i>，看它的反馈对不对味</span></li>
+        <li><b>3</b><span>点「复制代码」，粘进你的 HTML <i>任意位置</i>，样式自动跟着走</span></li>
+      </ol>
+      <p class="howto-foot">包含样式与脚本 · 深色浅色自动适配</p>
+    </aside>
+  </section>
 
   <div class="layout">
     <aside class="rail" id="rail"></aside>

@@ -1,0 +1,573 @@
+<template data-el data-cat="buttons" data-name="按钮 · 渐变主按钮" data-desc="页面上最重要的那一下操作用它，悬停微浮、按下回弹。" data-tags="渐变,悬停,主操作" data-height="140" data-level="easy">
+  <div class="el-buttons-1">
+    <button class="el-buttons-1__btn" type="button">开始使用</button>
+  </div>
+  <style>
+    .el-buttons-1 {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    }
+    .el-buttons-1__btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 132px;
+      height: 40px;
+      padding: 0 20px;
+      border: 0;
+      border-radius: 12px;
+      font: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: .01em;
+      color: #f7f8ff;
+      background-image: linear-gradient(180deg, #6f6cf6, #4f46e5);
+      box-shadow: inset 0 1px 0 color-mix(in srgb, #e0e1ff 45%, transparent),
+                  0 6px 14px -6px color-mix(in srgb, #4f46e5 65%, transparent);
+      cursor: pointer;
+      transition: transform 180ms cubic-bezier(.2, .7, .3, 1),
+                  box-shadow 180ms cubic-bezier(.2, .7, .3, 1);
+    }
+    .el-buttons-1__btn::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: linear-gradient(180deg, color-mix(in srgb, #e6e7ff 22%, transparent), transparent 58%);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 180ms cubic-bezier(.2, .7, .3, 1);
+    }
+    .el-buttons-1__btn:hover {
+      transform: translateY(-1px);
+      box-shadow: inset 0 1px 0 color-mix(in srgb, #e0e1ff 60%, transparent),
+                  0 12px 22px -10px color-mix(in srgb, #4f46e5 80%, transparent);
+    }
+    .el-buttons-1__btn:hover::after { opacity: 1; }
+    .el-buttons-1__btn:active {
+      transform: translateY(0) scale(.98);
+      box-shadow: inset 0 1px 0 color-mix(in srgb, #e0e1ff 30%, transparent),
+                  0 3px 8px -6px color-mix(in srgb, #4f46e5 70%, transparent);
+      transition-duration: 90ms;
+    }
+    .el-buttons-1__btn:focus-visible {
+      outline: 2px solid #8b8ff9;
+      outline-offset: 2px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .el-buttons-1__btn:hover,
+      .el-buttons-1__btn:active { transform: none; }
+    }
+  </style>
+</template>
+
+<template data-el data-cat="buttons" data-name="按钮 · 描边填充" data-desc="次要操作用它，悬停时底色从下往上灌满，选中感很强。" data-tags="描边,填充,悬停" data-height="140" data-level="easy">
+  <div class="el-buttons-2">
+    <button class="el-buttons-2__btn" type="button">查看详情</button>
+  </div>
+  <style>
+    .el-buttons-2 {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    }
+    .el-buttons-2__btn {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 132px;
+      height: 40px;
+      padding: 0 20px;
+      border: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+      border-radius: 12px;
+      background: transparent;
+      color: currentColor;
+      font: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: color 200ms cubic-bezier(.2, .7, .3, 1) 40ms,
+                  border-color 200ms cubic-bezier(.2, .7, .3, 1);
+    }
+    .el-buttons-2__btn::before {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      z-index: -1;
+      background: linear-gradient(180deg, #6f6cf6, #4f46e5);
+      transform: translateY(102%);
+      transition: transform 220ms cubic-bezier(.2, .7, .3, 1);
+    }
+    .el-buttons-2__btn:hover,
+    .el-buttons-2__btn:focus-visible {
+      color: #f7f8ff;
+      border-color: color-mix(in srgb, #6366f1 70%, transparent);
+    }
+    .el-buttons-2__btn:hover::before,
+    .el-buttons-2__btn:focus-visible::before { transform: translateY(0); }
+    .el-buttons-2__btn:active { transform: scale(.985); }
+    .el-buttons-2__btn:focus-visible {
+      outline: 2px solid #8b8ff9;
+      outline-offset: 2px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .el-buttons-2__btn::before { transition-duration: 1ms; }
+    }
+  </style>
+</template>
+
+<template data-el data-cat="buttons" data-name="按钮 · 箭头图标" data-desc="「继续看下去」这类引导用它，悬停时箭头先动、文字不动。" data-tags="图标,箭头,引导" data-height="140" data-level="easy">
+  <div class="el-buttons-3">
+    <button class="el-buttons-3__btn" type="button">
+      浏览组件
+      <svg class="el-buttons-3__arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+        <path d="M3 8h9.2M8.6 4.4 12.2 8 8.6 11.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+  </div>
+  <style>
+    .el-buttons-3 {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    }
+    .el-buttons-3__btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 40px;
+      padding: 0 16px;
+      border: 1px solid color-mix(in srgb, currentColor 14%, transparent);
+      border-radius: 12px;
+      background: color-mix(in srgb, currentColor 4%, transparent);
+      color: currentColor;
+      font: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 200ms cubic-bezier(.2, .7, .3, 1),
+                  border-color 200ms cubic-bezier(.2, .7, .3, 1),
+                  transform 200ms cubic-bezier(.2, .7, .3, 1);
+    }
+    .el-buttons-3__btn:hover {
+      transform: translateY(-1px);
+      background: color-mix(in srgb, currentColor 8%, transparent);
+      border-color: color-mix(in srgb, currentColor 26%, transparent);
+    }
+    .el-buttons-3__arrow {
+      display: block;
+      flex: 0 0 auto;
+      transition: transform 200ms cubic-bezier(.2, .7, .3, 1);
+    }
+    .el-buttons-3__btn:hover .el-buttons-3__arrow { transform: translateX(2px) scale(1.06); }
+    .el-buttons-3__btn:active { transform: translateY(0) scale(.985); }
+    .el-buttons-3__btn:focus-visible {
+      outline: 2px solid #8b8ff9;
+      outline-offset: 2px;
+    }
+  </style>
+</template>
+
+<template data-el data-cat="buttons" data-name="按钮 · 玻璃质感" data-desc="压在图片或彩色块上的按钮用它，毛玻璃底不会抢背景。" data-tags="玻璃,模糊,半透明" data-height="200" data-level="medium">
+  <div class="el-buttons-4">
+    <button class="el-buttons-4__btn" type="button">玻璃质感</button>
+  </div>
+  <style>
+    .el-buttons-4 {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 120px;
+      border: 1px solid color-mix(in srgb, currentColor 10%, transparent);
+      border-radius: 16px;
+      background:
+        radial-gradient(120% 150% at 20% 0%, color-mix(in srgb, #6366f1 28%, transparent), transparent 62%),
+        color-mix(in srgb, currentColor 6%, transparent);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    }
+    .el-buttons-4__btn {
+      height: 40px;
+      padding: 0 20px;
+      border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+      border-radius: 12px;
+      background: color-mix(in srgb, currentColor 10%, transparent);
+      color: currentColor;
+      font: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: .01em;
+      cursor: pointer;
+      -webkit-backdrop-filter: blur(10px) saturate(1.4);
+      backdrop-filter: blur(10px) saturate(1.4);
+      box-shadow: inset 0 1px 0 color-mix(in srgb, #e8e9ff 38%, transparent),
+                  0 8px 20px -12px color-mix(in srgb, #1b1f3b 55%, transparent);
+      transition: background-color 220ms cubic-bezier(.2, .7, .3, 1),
+                  border-color 220ms cubic-bezier(.2, .7, .3, 1),
+                  box-shadow 220ms cubic-bezier(.2, .7, .3, 1),
+                  -webkit-backdrop-filter 220ms linear,
+                  backdrop-filter 220ms linear;
+    }
+    .el-buttons-4__btn:hover {
+      background: color-mix(in srgb, currentColor 16%, transparent);
+      border-color: color-mix(in srgb, currentColor 30%, transparent);
+      box-shadow: inset 0 1px 0 color-mix(in srgb, #e8e9ff 55%, transparent),
+                  0 10px 24px -12px color-mix(in srgb, #1b1f3b 65%, transparent);
+      -webkit-backdrop-filter: blur(14px) saturate(1.6);
+      backdrop-filter: blur(14px) saturate(1.6);
+    }
+    .el-buttons-4__btn:active { transform: scale(.985); }
+    .el-buttons-4__btn:focus-visible {
+      outline: 2px solid #8b8ff9;
+      outline-offset: 2px;
+    }
+  </style>
+</template>
+
+<template data-el data-cat="buttons" data-name="按钮 · 提交中" data-desc="表单提交用它，转圈、对勾、复原一条线走完，点不坏。" data-tags="加载,反馈,提交" data-height="140" data-level="medium">
+  <div class="el-buttons-5">
+    <button class="el-buttons-5__btn" type="button" aria-busy="false">
+      <span class="el-buttons-5__icon" aria-hidden="true">
+        <span class="el-buttons-5__spin"></span>
+        <svg class="el-buttons-5__check" viewBox="0 0 16 16" fill="none">
+          <path d="M3.6 8.4 6.6 11.2 12.4 5.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </span>
+      <span class="el-buttons-5__label">提交订单</span>
+    </button>
+  </div>
+  <style>
+    .el-buttons-5 {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    }
+    .el-buttons-5__btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 148px;
+      height: 40px;
+      padding: 0 16px;
+      border: 0;
+      border-radius: 12px;
+      color: #f7f8ff;
+      background-color: #4f46e5;
+      font: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      box-shadow: inset 0 1px 0 color-mix(in srgb, #e0e1ff 40%, transparent);
+      cursor: pointer;
+      transition: background-color 220ms cubic-bezier(.2, .7, .3, 1),
+                  color 220ms cubic-bezier(.2, .7, .3, 1);
+    }
+    .el-buttons-5__btn.is-busy { cursor: progress; }
+    .el-buttons-5__btn.is-done {
+      background-color: #14b8a6;
+      color: #04211d;
+    }
+    .el-buttons-5__icon {
+      position: relative;
+      display: block;
+      flex: 0 0 auto;
+      width: 0;
+      height: 16px;
+      margin-right: 0;
+      overflow: hidden;
+      opacity: 0;
+      transition: width 200ms cubic-bezier(.2, .7, .3, 1),
+                  margin-right 200ms cubic-bezier(.2, .7, .3, 1),
+                  opacity 160ms cubic-bezier(.2, .7, .3, 1);
+    }
+    .el-buttons-5__btn.is-busy .el-buttons-5__icon,
+    .el-buttons-5__btn.is-done .el-buttons-5__icon {
+      width: 16px;
+      margin-right: 8px;
+      opacity: 1;
+    }
+    .el-buttons-5__spin,
+    .el-buttons-5__check {
+      position: absolute;
+      inset: 0;
+      margin: auto;
+      width: 16px;
+      height: 16px;
+    }
+    .el-buttons-5__spin {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 2px solid color-mix(in srgb, currentColor 26%, transparent);
+      border-top-color: currentColor;
+      opacity: 0;
+      transition: opacity 140ms linear;
+    }
+    .el-buttons-5__btn.is-busy .el-buttons-5__spin {
+      opacity: 1;
+      animation: el-buttons-5-spin 800ms linear infinite;
+    }
+    .el-buttons-5__check { opacity: 0; }
+    .el-buttons-5__check path {
+      stroke-dasharray: 20;
+      stroke-dashoffset: 20;
+    }
+    .el-buttons-5__btn.is-done .el-buttons-5__check { opacity: 1; }
+    .el-buttons-5__btn.is-done .el-buttons-5__check path {
+      stroke-dashoffset: 0;
+      transition: stroke-dashoffset 240ms cubic-bezier(.2, .7, .3, 1) 80ms;
+    }
+    .el-buttons-5__btn.is-busy .el-buttons-5__check path { stroke-dashoffset: 20; }
+    .el-buttons-5__label { white-space: nowrap; }
+    .el-buttons-5__btn:focus-visible {
+      outline: 2px solid #8b8ff9;
+      outline-offset: 2px;
+    }
+    @keyframes el-buttons-5-spin {
+      to { transform: rotate(360deg); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .el-buttons-5__btn.is-busy .el-buttons-5__spin { animation-duration: 2s; }
+    }
+  </style>
+  <script>
+    (function () {
+      var cur = document.currentScript;
+      var el = null;
+      if (cur) {
+        var n = cur.previousElementSibling;
+        while (n) {
+          if (n.classList && n.classList.contains('el-buttons-5')) { el = n; break; }
+          n = n.previousElementSibling;
+        }
+        if (!el) {
+          var scope = cur.closest('template') || cur.parentElement;
+          if (scope) { el = scope.querySelector('.el-buttons-5'); }
+        }
+      }
+      if (!el || el.dataset.elBound === '1') { return; }
+      el.dataset.elBound = '1';
+
+      var btn = el.querySelector('.el-buttons-5__btn');
+      var label = el.querySelector('.el-buttons-5__label');
+      if (!btn || !label) { return; }
+
+      btn.addEventListener('click', function () {
+        if (btn.classList.contains('is-busy') || btn.classList.contains('is-done')) { return; }
+        btn.classList.add('is-busy');
+        btn.setAttribute('aria-busy', 'true');
+        label.textContent = '处理中';
+        window.setTimeout(function () {
+          btn.classList.remove('is-busy');
+          btn.classList.add('is-done');
+          btn.setAttribute('aria-busy', 'false');
+          label.textContent = '已完成';
+          window.setTimeout(function () {
+            btn.classList.remove('is-done');
+            label.textContent = '提交订单';
+          }, 1000);
+        }, 1600);
+      });
+    })();
+  </script>
+</template>
+
+<template data-el data-cat="buttons" data-name="按钮 · 涟漪点击" data-desc="移动端或强调点击位置时用它，波纹从手指落点扩散。" data-tags="涟漪,点击,反馈" data-height="140" data-level="medium">
+  <div class="el-buttons-6">
+    <button class="el-buttons-6__btn" type="button">点击我</button>
+  </div>
+  <style>
+    .el-buttons-6 {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    }
+    .el-buttons-6__btn {
+      position: relative;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 132px;
+      height: 40px;
+      padding: 0 20px;
+      border: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+      border-radius: 12px;
+      background: color-mix(in srgb, currentColor 5%, transparent);
+      color: currentColor;
+      font: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 200ms cubic-bezier(.2, .7, .3, 1),
+                  border-color 200ms cubic-bezier(.2, .7, .3, 1);
+    }
+    .el-buttons-6__btn:hover {
+      background: color-mix(in srgb, currentColor 9%, transparent);
+      border-color: color-mix(in srgb, currentColor 26%, transparent);
+    }
+    .el-buttons-6__btn:focus-visible {
+      outline: 2px solid #8b8ff9;
+      outline-offset: 2px;
+    }
+    .el-buttons-6__ripple {
+      position: absolute;
+      border-radius: 50%;
+      background: color-mix(in srgb, #6366f1 34%, transparent);
+      pointer-events: none;
+      animation: el-buttons-6-ripple 520ms cubic-bezier(.2, .7, .3, 1) forwards;
+    }
+    @keyframes el-buttons-6-ripple {
+      0% { transform: scale(.12); opacity: .55; }
+      100% { transform: scale(1); opacity: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .el-buttons-6__ripple { animation-duration: 240ms; }
+    }
+  </style>
+  <script>
+    (function () {
+      var cur = document.currentScript;
+      var el = null;
+      if (cur) {
+        var n = cur.previousElementSibling;
+        while (n) {
+          if (n.classList && n.classList.contains('el-buttons-6')) { el = n; break; }
+          n = n.previousElementSibling;
+        }
+        if (!el) {
+          var scope = cur.closest('template') || cur.parentElement;
+          if (scope) { el = scope.querySelector('.el-buttons-6'); }
+        }
+      }
+      if (!el || el.dataset.elBound === '1') { return; }
+      el.dataset.elBound = '1';
+
+      var btn = el.querySelector('.el-buttons-6__btn');
+      if (!btn) { return; }
+
+      function ripple(x, y) {
+        var r = btn.getBoundingClientRect();
+        var size = Math.round(Math.max(r.width, r.height) * 2.2);
+        var dot = document.createElement('span');
+        dot.className = 'el-buttons-6__ripple';
+        dot.style.width = size + 'px';
+        dot.style.height = size + 'px';
+        dot.style.left = (x - r.left - size / 2) + 'px';
+        dot.style.top = (y - r.top - size / 2) + 'px';
+        btn.appendChild(dot);
+        dot.addEventListener('animationend', function () {
+          if (dot.parentNode) { dot.parentNode.removeChild(dot); }
+        });
+      }
+
+      btn.addEventListener('pointerdown', function (e) {
+        if (e.button !== 0) { return; }
+        ripple(e.clientX, e.clientY);
+      });
+
+      btn.addEventListener('click', function (e) {
+        if (e.detail !== 0) { return; }
+        var r = btn.getBoundingClientRect();
+        ripple(r.left + r.width / 2, r.top + r.height / 2);
+      });
+    })();
+  </script>
+</template>
+
+<template data-el data-cat="buttons" data-name="按钮 · 磁性跟随" data-desc="落地页的主行动按钮用它，鼠标一靠近就轻轻靠过来。" data-tags="磁性,跟随,指针" data-height="180" data-level="hard">
+  <div class="el-buttons-7">
+    <button class="el-buttons-7__btn" type="button">靠近我</button>
+  </div>
+  <style>
+    .el-buttons-7 {
+      display: grid;
+      place-items: center;
+      min-height: 96px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    }
+    .el-buttons-7__btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 132px;
+      height: 40px;
+      padding: 0 20px;
+      border: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+      border-radius: 12px;
+      background: color-mix(in srgb, currentColor 5%, transparent);
+      color: currentColor;
+      font: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      will-change: transform;
+      transition: transform 260ms cubic-bezier(.2, .7, .3, 1),
+                  background-color 200ms cubic-bezier(.2, .7, .3, 1),
+                  border-color 200ms cubic-bezier(.2, .7, .3, 1);
+    }
+    .el-buttons-7__btn:hover {
+      background: color-mix(in srgb, currentColor 9%, transparent);
+      border-color: color-mix(in srgb, currentColor 28%, transparent);
+    }
+    .el-buttons-7__btn:focus-visible {
+      outline: 2px solid #8b8ff9;
+      outline-offset: 2px;
+    }
+  </style>
+  <script>
+    (function () {
+      var cur = document.currentScript;
+      var el = null;
+      if (cur) {
+        var n = cur.previousElementSibling;
+        while (n) {
+          if (n.classList && n.classList.contains('el-buttons-7')) { el = n; break; }
+          n = n.previousElementSibling;
+        }
+        if (!el) {
+          var scope = cur.closest('template') || cur.parentElement;
+          if (scope) { el = scope.querySelector('.el-buttons-7'); }
+        }
+      }
+      if (!el || el.dataset.elBound === '1') { return; }
+      el.dataset.elBound = '1';
+
+      var btn = el.querySelector('.el-buttons-7__btn');
+      if (!btn) { return; }
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { return; }
+
+      var MAX = 4;
+
+      function clamp(v) {
+        return Math.max(-MAX, Math.min(MAX, v));
+      }
+
+      el.addEventListener('pointerenter', function () {
+        btn.style.transition = 'transform 90ms linear';
+      });
+
+      el.addEventListener('pointermove', function (e) {
+        var r = el.getBoundingClientRect();
+        var dx = e.clientX - (r.left + r.width / 2);
+        var dy = e.clientY - (r.top + r.height / 2);
+        btn.style.transform = 'translate3d(' + clamp(dx * 0.07).toFixed(2) + 'px,' + clamp(dy * 0.07).toFixed(2) + 'px,0)';
+      });
+
+      el.addEventListener('pointerleave', function () {
+        btn.style.transition = '';
+        btn.style.transform = '';
+      });
+    })();
+  </script>
+</template>

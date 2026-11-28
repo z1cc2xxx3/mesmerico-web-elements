@@ -90,7 +90,11 @@ html[data-theme="light"] .icon-btn .moon{display:none}
 main{position:relative;z-index:1;max-width:1360px;margin:0 auto;padding:0 32px}
 
 /* 首屏 */
-.hero{padding:64px 0 40px}
+.hero{
+  display:grid;grid-template-columns:minmax(0,1fr) 364px;gap:56px;align-items:center;
+  padding:64px 0 48px;
+}
+.hero-copy{min-width:0}
 .eyebrow{font:600 11px/1.5 var(--mono);letter-spacing:.22em;color:var(--accent);text-transform:uppercase;margin:0 0 16px}
 .hero h1{
   margin:0;font-size:clamp(30px,4.6vw,52px);line-height:1.12;letter-spacing:-.02em;font-weight:650;
@@ -105,15 +109,28 @@ main{position:relative;z-index:1;max-width:1360px;margin:0 auto;padding:0 32px}
 .pill b{color:var(--text);font-weight:600}
 .pill .dot{width:6px;height:6px;border-radius:50%;background:var(--good)}
 
-/* 三步用法 */
-.howto{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 56px}
-.step{
-  display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:12px;
+/* 三步用法卡 */
+.howto-card{
+  position:relative;padding:20px;border-radius:16px;overflow:hidden;
   border:1px solid var(--card-brd);background:var(--card);
+  box-shadow:0 20px 60px rgba(0,0,0,.25);
 }
-.step b{display:grid;place-items:center;width:22px;height:22px;flex:0 0 22px;border-radius:7px;font:600 11.5px/1 var(--mono);background:color-mix(in srgb,var(--accent) 16%,transparent);color:var(--accent)}
-.step span{font-size:13px;color:var(--text2);line-height:1.55}
-.step span i{font-style:normal;color:var(--text);font-weight:500}
+html[data-theme="light"] .howto-card{box-shadow:0 20px 50px rgba(16,24,40,.08)}
+.howto-card::before{
+  content:"";position:absolute;left:0;right:0;top:0;height:1px;
+  background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--accent) 65%,transparent),transparent);
+}
+.howto-title{margin:0 0 14px;font:600 10.5px/1.4 var(--mono);letter-spacing:.16em;color:var(--text3);text-transform:uppercase}
+.howto-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.howto-list li{display:flex;gap:11px;align-items:flex-start}
+.howto-list b{
+  display:grid;place-items:center;width:20px;height:20px;flex:0 0 20px;border-radius:6px;margin-top:1px;
+  font:600 11px/1 var(--mono);color:var(--accent);
+  background:color-mix(in srgb,var(--accent) 16%,transparent);
+}
+.howto-list span{font-size:12.8px;line-height:1.55;color:var(--text2)}
+.howto-list span i{font-style:normal;color:var(--text);font-weight:500}
+.howto-foot{margin:16px 0 0;padding-top:12px;border-top:1px solid var(--card-brd);font-size:11.5px;color:var(--text3)}
 
 /* 两栏布局 */
 .layout{display:grid;grid-template-columns:200px minmax(0,1fr);gap:32px;padding-bottom:80px}
@@ -237,10 +254,11 @@ footer{position:relative;z-index:1;max-width:1360px;margin:0 auto;padding:32px;b
   main{padding:0 20px}
   .topbar{padding:0 20px}
 }
+@media(max-width:1024px){
+  .hero{grid-template-columns:1fr;gap:28px;padding:44px 0 32px}
+}
 @media(max-width:1000px){
   .grid{grid-template-columns:1fr}
-  .howto{grid-template-columns:1fr}
-  .hero{padding:44px 0 32px}
 }
 @media(max-width:768px){
   .preview{padding:16px;min-height:min(var(--ph,160px),200px)}

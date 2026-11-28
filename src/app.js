@@ -14,6 +14,10 @@
   ];
   var LEVEL = { easy: '易', medium: '中', hard: '难' };
 
+  function shortName0(it) {
+    return it.name.indexOf('·') > -1 ? it.name.split('·').slice(1).join('·').trim() : it.name;
+  }
+
   var tpls = [].slice.call(document.querySelectorAll('template[data-el]'));
   var items = tpls.map(function (t, i) {
     var d = t.dataset;
@@ -138,7 +142,7 @@
     var grid = el('div', 'grid');
     items.filter(function (it) { return it.cat === c.key; }).forEach(function (it) {
       var card = el('article', 'card');
-      card.dataset.q = (it.name + ' ' + it.desc + ' ' + it.tags.join(' ')).toLowerCase();
+      card.dataset.q = (it.name + ' ' + shortName0(it) + ' ' + it.desc + ' ' + it.tags.join(' ')).toLowerCase();
 
       var pv = el('div', 'preview');
       pv.style.setProperty('--ph', it.h + 'px');
@@ -148,7 +152,10 @@
 
       var meta = el('div', 'meta');
       var txt = el('div', 'meta-txt');
-      txt.appendChild(el('h3', null, it.name));
+      var shortName = it.name.indexOf('·') > -1
+        ? it.name.split('·').slice(1).join('·').trim()
+        : it.name;
+      txt.appendChild(el('h3', null, shortName));
       if (it.desc) txt.appendChild(el('p', null, it.desc));
       var tags = el('div', 'tags');
       if (it.level) tags.appendChild(el('span', 'tag lv-' + it.level, LEVEL[it.level] || ''));
