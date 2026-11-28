@@ -1,0 +1,22 @@
+name: 构建体检
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 构建并体检（构建 + 0 外链 + 结构自检）
+        run: python3 build.py --check
+
+      - name: 统计元素数量
+        run: |
+          n=$(grep -c '<template data-el' src/elements/*.html | awk -F: '{s+=$2} END {print s}')
+          echo "元素总数：$n"
+          test "$n" -ge 54 || (echo "元素数少于 54，可能误删了" && exit 1)
