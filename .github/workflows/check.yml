@@ -12,11 +12,29 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: 构建并体检（构建 + 0 外链 + 结构自检）
+      - name: 元素库：构建 + 体检（零外链 / 结构自检）
+        working-directory: elements
         run: python3 build.py --check
 
-      - name: 统计元素数量
+      - name: 元素库：元素数量下限
+        working-directory: elements
         run: |
           n=$(grep -c '<template data-el' src/elements/*.html | awk -F: '{s+=$2} END {print s}')
           echo "元素总数：$n"
           test "$n" -ge 54 || (echo "元素数少于 54，可能误删了" && exit 1)
+
+      - name: 元素库：真构建一次
+        working-directory: elements
+        run: ./build.sh
+
+      - name: 站点：合成通过（图库源不在仓库里，自动跳过）
+        working-directory: site
+        run: python3 build.py
+
+      - name: 站点：产物自检
+        working-directory: site
+        run: |
+          test -f _site/index.html
+          test -f _site/skills/web-report/SKILL.md
+          grep -q "kit.mesmerico.com" _site/manifest.json && echo "清单里的域名正确"
+          echo "产物文件数：$(find _site -type f | wc -l)"
