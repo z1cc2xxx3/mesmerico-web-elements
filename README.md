@@ -82,4 +82,24 @@
 
 ---
 
+## 在线预览
+
+- 线上版（能点、能演示）：**https://kit.mesmerico.com**
+- 图和其他技能：https://kit.mesmerico.com/skills/ ｜ https://kit.mesmerico.com/gallery/
+
+## 这个仓库怎么用（给一起改的人）
+
+```bash
+git clone <本仓库地址> && cd 网页元素库-54个可复制组件-v1.1
+./build.sh            # 构建单文件到 dist/
+python3 tools/check.py # 体检：空白 / 溢出 / 类名撞车
+open dist/*.html      # 看一眼
+```
+
+加元素的步骤、分支命名、提交前必须过哪几关，都在 [协作约定-v1.1.md](协作约定-v1.1.md)。
+推送后 GitHub Actions 会自动跑一遍 `build.py --check`，不过就到不了 main。
+
+
+---
+
 作者：晨曦 + DSH · 版本 v1.1 · 2026-11-28
