@@ -438,7 +438,12 @@ def main():
             raw = open(src, encoding='utf-8', errors='ignore').read()
             m = re.search(r'<title>([^<]+)</title>', raw)
             title = (m.group(1).strip() if m else fn[:-5])
-            desc = '投递目录自动发布'
+            # 可选：同名 .desc 文件写一句人话说明；没有就用中性文案
+            desc_path = src + '.desc'
+            if os.path.exists(desc_path):
+                desc = open(desc_path, encoding='utf-8').read().strip().split('\n')[0]
+            else:
+                desc = '由 Archify 生成的可交互图，点开可逐级查看'
             shutil.copyfile(src, os.path.join(gdir, dst_name))
             published.append((dst_name, title, desc, os.path.getsize(src)))
 
