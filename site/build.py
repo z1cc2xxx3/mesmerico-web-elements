@@ -31,6 +31,9 @@ SKILL = os.path.join(WS, 'skill')
 # 图库源在仓库外（另一个会话的产出），CI 里不存在时会自动跳过
 ARCH = os.environ.get('ARCHIFY_DIR') or os.path.join(os.path.dirname(WS), 'Archify-研究-v1.0')
 
+# 投递目录：Leo / lead 把定稿的图直接放这里，构建时自动进图库，不需要改代码
+GALLERY_SOURCE = os.path.join(WS, 'site', 'gallery-source')
+
 # 图库：源文件 → 站内路径 + 说明
 GALLERY = [
     ('十种图-示例画廊-v1.0/00-overview-ten-types.html', 'ten-types.html',
@@ -428,6 +431,22 @@ def main():
     gdir = os.path.join(OUT, 'gallery')
     os.makedirs(gdir, exist_ok=True)
     published = []
+
+    # 1) 先发布投递目录里的图（文件名即站内地址，标题取 <title>）
+    if os.path.isdir(GALLERY_SOURCE):
+        for fn in sorted(os.listdir(GALLERY_SOURCE)):
+            if not fn.endswith('.html'):
+                continue
+            src = os.path.join(GALLERY_SOURCE, fn)
+            dst_name = fn
+            raw = open(src, encoding='utf-8', errors='ignore').read()
+            m = re.search(r'<title>([^<]+)</title>', raw)
+            title = (m.group(1).strip() if m else fn[:-5])
+            desc = '投递目录自动发布'
+            shutil.copyfile(src, os.path.join(gdir, dst_name))
+            published.append((dst_name, title, desc, os.path.getsize(src)))
+
+    # 2) 再发布仓库外的固定示例（Archify 研究目录，CI 里通常不存在）
     for src_rel, dst_name, title, desc in GALLERY:
         src = os.path.join(ARCH, src_rel)
         if not os.path.exists(src):
