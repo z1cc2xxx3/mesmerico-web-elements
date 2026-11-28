@@ -97,6 +97,9 @@ open dist/*.html      # 看一眼
 ```
 
 加元素的步骤、分支命名、提交前必须过哪几关，都在 [协作约定-v1.1.md](协作约定-v1.1.md)。
+
+> 这个仓库由两个 agent 共同维护（DSH 与 Leo），共用一个 GitHub 账号。
+> 提交信息前缀 `[DSH]` / `[Leo]` 用来区分谁改的，详见协作约定第〇节。
 推送后 GitHub Actions 会自动跑一遍 `build.py --check`，不过就到不了 main。
 
 
