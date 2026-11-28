@@ -1,0 +1,631 @@
+<template data-el data-cat="motion" data-name="动效 · 跑马灯" data-desc="一排合作方 logo 匀速横向循环，鼠标移上去就停并提亮，适合放在页脚上方做信任背书。" data-tags="跑马灯,循环,悬停暂停" data-height="200" data-level="easy">
+  <div class="el-motion-3">
+    <p class="el-motion-3__cap"><span class="el-motion-3__mark" aria-hidden="true"></span>他们都在用</p>
+    <div class="el-motion-3__window">
+      <div class="el-motion-3__track">
+        <div class="el-motion-3__row">
+          <span class="el-motion-3__logo">
+            <svg class="el-motion-3__ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="7"/><circle cx="10" cy="10" r="2.4" fill="currentColor" stroke="none"/></svg>
+            <span class="el-motion-3__name">Aurora</span>
+          </span>
+          <span class="el-motion-3__logo">
+            <svg class="el-motion-3__ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 3.6 16.9 15.4H3.1Z"/></svg>
+            <span class="el-motion-3__name">Nimbus</span>
+          </span>
+          <span class="el-motion-3__logo">
+            <svg class="el-motion-3__ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 3 16.2 6.5v7L10 17 3.8 13.5v-7Z"/><path d="M10 7.4v5.2"/></svg>
+            <span class="el-motion-3__name">回路</span>
+          </span>
+          <span class="el-motion-3__logo">
+            <svg class="el-motion-3__ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 3.2 16.8 10 10 16.8 3.2 10Z"/><circle cx="10" cy="10" r="1.7" fill="currentColor" stroke="none"/></svg>
+            <span class="el-motion-3__name">Kite</span>
+          </span>
+          <span class="el-motion-3__logo">
+            <svg class="el-motion-3__ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.6 6.8h12.8"/><path d="M3.6 10h8.4"/><path d="M3.6 13.2h12.8"/></svg>
+            <span class="el-motion-3__name">Northwind</span>
+          </span>
+          <span class="el-motion-3__logo">
+            <svg class="el-motion-3__ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.4 14a6.6 6.6 0 0 1 13.2 0"/><path d="M10 14v3.2"/></svg>
+            <span class="el-motion-3__name">青禾</span>
+          </span>
+          <span class="el-motion-3__logo">
+            <svg class="el-motion-3__ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11.6 3 5.2 11h3.6L8.4 17l6.4-8h-3.6Z"/></svg>
+            <span class="el-motion-3__name">Vertex</span>
+          </span>
+          <span class="el-motion-3__logo">
+            <svg class="el-motion-3__ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="7.3" cy="10" r="4.5"/><circle cx="12.7" cy="10" r="4.5"/></svg>
+            <span class="el-motion-3__name">Mono</span>
+          </span>
+        </div>
+        <div class="el-motion-3__row el-motion-3__row--ghost" aria-hidden="true">
+          <span class="el-motion-3__logo">
+            <svg class="el-motion-3__ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="7"/><circle cx="10" cy="10" r="2.4" fill="currentColor" stroke="none"/></svg>
+            <span class="el-motion-3__name">Aurora</span>
+          </span>
+          <span class="el-motion-3__logo">
+            <svg class="el-motion-3__ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 3.6 16.9 15.4H3.1Z"/></svg>
+            <span class="el-motion-3__name">Nimbus</span>
+          </span>
+          <span class="el-motion-3__logo">
+            <svg class="el-motion-3__ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 3 16.2 6.5v7L10 17 3.8 13.5v-7Z"/><path d="M10 7.4v5.2"/></svg>
+            <span class="el-motion-3__name">回路</span>
+          </span>
+          <span class="el-motion-3__logo">
+            <svg class="el-motion-3__ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 3.2 16.8 10 10 16.8 3.2 10Z"/><circle cx="10" cy="10" r="1.7" fill="currentColor" stroke="none"/></svg>
+            <span class="el-motion-3__name">Kite</span>
+          </span>
+          <span class="el-motion-3__logo">
+            <svg class="el-motion-3__ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.6 6.8h12.8"/><path d="M3.6 10h8.4"/><path d="M3.6 13.2h12.8"/></svg>
+            <span class="el-motion-3__name">Northwind</span>
+          </span>
+          <span class="el-motion-3__logo">
+            <svg class="el-motion-3__ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.4 14a6.6 6.6 0 0 1 13.2 0"/><path d="M10 14v3.2"/></svg>
+            <span class="el-motion-3__name">青禾</span>
+          </span>
+          <span class="el-motion-3__logo">
+            <svg class="el-motion-3__ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11.6 3 5.2 11h3.6L8.4 17l6.4-8h-3.6Z"/></svg>
+            <span class="el-motion-3__name">Vertex</span>
+          </span>
+          <span class="el-motion-3__logo">
+            <svg class="el-motion-3__ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="7.3" cy="10" r="4.5"/><circle cx="12.7" cy="10" r="4.5"/></svg>
+            <span class="el-motion-3__name">Mono</span>
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <style>    .el-motion-3 {
+      box-sizing: border-box;
+      width: 100%;
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 16px 0 18px;
+      border-radius: 14px;
+      border: 1px solid color-mix(in srgb, currentColor 7%, transparent);
+      background: color-mix(in srgb, currentColor 3%, transparent);
+      color: currentColor;
+      text-align: left;
+      overflow: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    }
+    .el-motion-3__cap {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin: 0 0 12px;
+      padding: 0 20px;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1;
+      letter-spacing: .12em;
+      color: color-mix(in srgb, currentColor 55%, transparent);
+    }
+    .el-motion-3__mark {
+      flex: none;
+      width: 14px;
+      height: 2px;
+      border-radius: 1px;
+      background: #14b8a6;
+    }
+    .el-motion-3__window {
+      position: relative;
+      overflow: hidden;
+      padding: 14px 0;
+      -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%);
+      mask-image: linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%);
+    }
+    .el-motion-3__track {
+      display: flex;
+      width: max-content;
+      will-change: transform;
+      animation: el-motion-3-marquee 24s linear infinite;
+    }
+    .el-motion-3__row {
+      display: flex;
+      flex: none;
+    }
+    .el-motion-3__logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex: none;
+      margin-right: 32px;
+      opacity: .58;
+      transition: opacity 220ms cubic-bezier(.2, .7, .3, 1);
+    }
+    .el-motion-3__ico {
+      flex: none;
+      width: 24px;
+      height: 24px;
+    }
+    .el-motion-3__name {
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1;
+      letter-spacing: .01em;
+      white-space: nowrap;
+    }
+    .el-motion-3__window:hover .el-motion-3__track {
+      animation-play-state: paused;
+    }
+    .el-motion-3__window:hover .el-motion-3__logo {
+      opacity: .94;
+    }
+    @keyframes el-motion-3-marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .el-motion-3__track { animation: none; }
+      .el-motion-3__row--ghost { display: none; }
+      .el-motion-3__window {
+        overflow-x: auto;
+        overflow-y: hidden;
+        scrollbar-width: thin;
+        -webkit-overflow-scrolling: touch;
+      }
+      .el-motion-3__window::-webkit-scrollbar { height: 3px; }
+      .el-motion-3__window::-webkit-scrollbar-thumb {
+        background: color-mix(in srgb, currentColor 22%, transparent);
+        border-radius: 3px;
+      }
+      .el-motion-3__logo { opacity: .8; }
+    }</style>
+</template>
+
+<template data-el data-cat="motion" data-name="动效 · 滚轮横向" data-desc="鼠标滚轮在这块上变成横向平移，到底自动把滚动交还页面；拖拽和箭头也能用。" data-tags="横向滚动,滚轮,拖拽" data-height="300" data-level="hard" data-scroll-x="x">
+  <div class="el-motion-4">
+    <div class="el-motion-4__top">
+      <p class="el-motion-4__cap">材质样本</p>
+      <p class="el-motion-4__tip">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 7 3 12l5 5"/><path d="M16 7l5 5-5 5"/></svg>滚轮或拖拽
+      </p>
+    </div>
+    <div class="el-motion-4__frame">
+      <div class="el-motion-4__rail" tabindex="0" role="group" aria-label="横向画廊，可用滚轮、拖拽或方向键浏览">
+        <article class="el-motion-4__card" style="--g1:#b8703f;--g2:#7a4423">
+          <div class="el-motion-4__cover">
+            <svg class="el-motion-4__glyph" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7.2"/></svg>
+            <span class="el-motion-4__no">01</span>
+          </div>
+          <div class="el-motion-4__info">
+            <p class="el-motion-4__title">雾面砂岩</p>
+            <p class="el-motion-4__sub">哑光，触感细腻</p>
+          </div>
+        </article>
+        <article class="el-motion-4__card" style="--g1:#3f5bd8;--g2:#1c2f7a">
+          <div class="el-motion-4__cover">
+            <svg class="el-motion-4__glyph" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4.2" y="4.2" width="13.6" height="13.6" rx="3.2"/></svg>
+            <span class="el-motion-4__no">02</span>
+          </div>
+          <div class="el-motion-4__info">
+            <p class="el-motion-4__title">深海玻璃</p>
+            <p class="el-motion-4__sub">折射一层冷光</p>
+          </div>
+        </article>
+        <article class="el-motion-4__card" style="--g1:#149aad;--g2:#0a5e6b">
+          <div class="el-motion-4__cover">
+            <svg class="el-motion-4__glyph" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11 3.6 19.2 18.4H2.8Z"/></svg>
+            <span class="el-motion-4__no">03</span>
+          </div>
+          <div class="el-motion-4__info">
+            <p class="el-motion-4__title">月白瓷</p>
+            <p class="el-motion-4__sub">薄透，边缘泛蓝</p>
+          </div>
+        </article>
+        <article class="el-motion-4__card" style="--g1:#414d63;--g2:#1b2231">
+          <div class="el-motion-4__cover">
+            <svg class="el-motion-4__glyph" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11 3.8v14.4M3.8 11h14.4"/></svg>
+            <span class="el-motion-4__no">04</span>
+          </div>
+          <div class="el-motion-4__info">
+            <p class="el-motion-4__title">石墨黑</p>
+            <p class="el-motion-4__sub">低反光，稳</p>
+          </div>
+        </article>
+        <article class="el-motion-4__card" style="--g1:#2e7a5c;--g2:#174a38">
+          <div class="el-motion-4__cover">
+            <svg class="el-motion-4__glyph" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.6 14.2c2.8-6.4 5.6-6.4 8.4 0s5.6 6.4 8.4 0"/></svg>
+            <span class="el-motion-4__no">05</span>
+          </div>
+          <div class="el-motion-4__info">
+            <p class="el-motion-4__title">苔原绿</p>
+            <p class="el-motion-4__sub">柔和的灰调</p>
+          </div>
+        </article>
+        <article class="el-motion-4__card" style="--g1:#b03a4a;--g2:#6f2230">
+          <div class="el-motion-4__cover">
+            <svg class="el-motion-4__glyph" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="7" cy="7" r="1.5" fill="currentColor" stroke="none"/><circle cx="15" cy="7" r="1.5" fill="currentColor" stroke="none"/><circle cx="7" cy="15" r="1.5" fill="currentColor" stroke="none"/><circle cx="15" cy="15" r="1.5" fill="currentColor" stroke="none"/></svg>
+            <span class="el-motion-4__no">06</span>
+          </div>
+          <div class="el-motion-4__info">
+            <p class="el-motion-4__title">陶土砖红</p>
+            <p class="el-motion-4__sub">温暖的颗粒感</p>
+          </div>
+        </article>
+      </div>
+      <button class="el-motion-4__nav el-motion-4__nav--prev" type="button" data-prev aria-label="上一张">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m14 6-6 6 6 6"/></svg>
+      </button>
+      <button class="el-motion-4__nav el-motion-4__nav--next" type="button" data-next aria-label="下一张">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m10 6 6 6-6 6"/></svg>
+      </button>
+    </div>
+    <div class="el-motion-4__dots">
+      <button class="el-motion-4__dot" type="button" aria-label="第 1 张" aria-current="true"></button>
+      <button class="el-motion-4__dot" type="button" aria-label="第 2 张"></button>
+      <button class="el-motion-4__dot" type="button" aria-label="第 3 张"></button>
+      <button class="el-motion-4__dot" type="button" aria-label="第 4 张"></button>
+      <button class="el-motion-4__dot" type="button" aria-label="第 5 张"></button>
+      <button class="el-motion-4__dot" type="button" aria-label="第 6 张"></button>
+    </div>
+  </div>
+  <style>    .el-motion-4 {
+      box-sizing: border-box;
+      width: 100%;
+      max-width: 520px;
+      margin: 0 auto;
+      color: currentColor;
+      text-align: left;
+      container-type: inline-size;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    }
+    .el-motion-4__top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+    .el-motion-4__cap {
+      margin: 0;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.3;
+      letter-spacing: .02em;
+      white-space: nowrap;
+    }
+    .el-motion-4__tip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin: 0;
+      font-size: 12px;
+      line-height: 1.3;
+      color: color-mix(in srgb, currentColor 48%, transparent);
+      white-space: nowrap;
+    }
+    .el-motion-4__tip svg {
+      flex: none;
+      width: 12px;
+      height: 12px;
+    }
+    .el-motion-4__frame {
+      position: relative;
+    }
+    .el-motion-4__rail {
+      display: flex;
+      gap: 12px;
+      padding: 4px 0 2px;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      cursor: grab;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .el-motion-4__rail::-webkit-scrollbar { display: none; }
+    .el-motion-4__rail[data-drag] { cursor: grabbing; }
+    .el-motion-4__rail[data-drag] .el-motion-4__card { pointer-events: none; }
+    .el-motion-4__rail:focus-visible {
+      outline: 2px solid #6366f1;
+      outline-offset: 3px;
+      border-radius: 14px;
+    }
+    .el-motion-4__card {
+      box-sizing: border-box;
+      flex: 0 0 200px;
+      width: 200px;
+      border-radius: 13px;
+      overflow: hidden;
+      border: 1px solid color-mix(in srgb, currentColor 10%, transparent);
+      background: color-mix(in srgb, currentColor 4%, transparent);
+      transition: transform 200ms cubic-bezier(.2, .7, .3, 1),
+                  border-color 200ms cubic-bezier(.2, .7, .3, 1);
+    }
+    .el-motion-4__card:hover {
+      transform: translateY(-2px);
+      border-color: color-mix(in srgb, currentColor 20%, transparent);
+    }
+    .el-motion-4__cover {
+      box-sizing: border-box;
+      position: relative;
+      height: 92px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: flex-end;
+      padding: 10px 12px;
+      background-image:
+        radial-gradient(120% 100% at 18% 0%, rgba(255, 255, 255, .22), transparent 62%),
+        linear-gradient(148deg, var(--g1), var(--g2));
+    }
+    .el-motion-4__glyph {
+      position: absolute;
+      left: 12px;
+      top: 11px;
+      width: 22px;
+      height: 22px;
+      color: rgba(255, 255, 255, .78);
+    }
+    .el-motion-4__no {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 26px;
+      font-weight: 600;
+      line-height: 1;
+      letter-spacing: .01em;
+      color: rgba(255, 255, 255, .92);
+      font-variant-numeric: tabular-nums;
+    }
+    .el-motion-4__info {
+      padding: 9px 12px 10px;
+    }
+    .el-motion-4__title {
+      margin: 0;
+      font-size: 13.5px;
+      font-weight: 600;
+      line-height: 1.3;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .el-motion-4__sub {
+      margin: 3px 0 0;
+      font-size: 12px;
+      line-height: 1.4;
+      color: color-mix(in srgb, currentColor 52%, transparent);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .el-motion-4__nav {
+      position: absolute;
+      top: 70px;
+      transform: translateY(-50%);
+      z-index: 2;
+      width: 28px;
+      height: 28px;
+      padding: 0;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, .24);
+      background: rgba(255, 255, 255, .16);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+      color: rgba(255, 255, 255, .95);
+      cursor: pointer;
+      transition: background-color 200ms cubic-bezier(.2, .7, .3, 1),
+                  border-color 200ms cubic-bezier(.2, .7, .3, 1),
+                  opacity 200ms cubic-bezier(.2, .7, .3, 1);
+    }
+    .el-motion-4__nav:hover {
+      background: rgba(255, 255, 255, .28);
+      border-color: rgba(255, 255, 255, .42);
+    }
+    .el-motion-4__nav:focus-visible {
+      outline: 2px solid #6366f1;
+      outline-offset: 2px;
+    }
+    .el-motion-4__nav[disabled] {
+      opacity: 0;
+      cursor: default;
+      pointer-events: none;
+    }
+    .el-motion-4__nav svg {
+      width: 14px;
+      height: 14px;
+    }
+    .el-motion-4__nav--prev { left: 5px; }
+    .el-motion-4__nav--next { right: 5px; }
+    .el-motion-4__dots {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      margin-top: 6px;
+    }
+    .el-motion-4__dot {
+      position: relative;
+      width: 20px;
+      height: 20px;
+      padding: 0;
+      border: 0;
+      border-radius: 5px;
+      background: none;
+      cursor: pointer;
+    }
+    .el-motion-4__dot::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 6px;
+      height: 6px;
+      border-radius: 3px;
+      background: color-mix(in srgb, currentColor 20%, transparent);
+      transition: width 220ms cubic-bezier(.2, .7, .3, 1),
+                  background-color 220ms cubic-bezier(.2, .7, .3, 1);
+    }
+    .el-motion-4__dot:hover::after {
+      background: color-mix(in srgb, currentColor 38%, transparent);
+    }
+    .el-motion-4__dot[aria-current="true"]::after {
+      width: 18px;
+      background: #14b8a6;
+    }
+    .el-motion-4__dot:focus-visible {
+      outline: 2px solid #6366f1;
+      outline-offset: 1px;
+    }
+    @container (max-width: 340px) {
+      .el-motion-4__nav { width: 24px; height: 24px; }
+      .el-motion-4__nav--prev { left: 3px; }
+      .el-motion-4__nav--next { right: 3px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .el-motion-4__card,
+      .el-motion-4__dot::after { transition: none; }
+    }</style>
+  <script>    (function () {
+      var s = document.currentScript;
+      var scope = (s && (s.closest('.stage') || s.parentElement)) || document;
+      var root = scope.querySelector('.el-motion-4') || document.querySelector('.el-motion-4');
+      if (!root || root.dataset.ready === '1') return;
+      root.dataset.ready = '1';
+
+      var frame = root.querySelector('.el-motion-4__frame');
+      var rail = root.querySelector('.el-motion-4__rail');
+      var cards = [].slice.call(root.querySelectorAll('.el-motion-4__card'));
+      var dots = [].slice.call(root.querySelectorAll('.el-motion-4__dot'));
+      var prevBtn = root.querySelector('[data-prev]');
+      var nextBtn = root.querySelector('[data-next]');
+      if (!frame || !rail || !cards.length) return;
+
+      var reduce = false;
+      try {
+        reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+      } catch (e) {}
+
+      var raf = 0;
+      var cur = 0;
+      var target = 0;
+      var dragging = false;
+      var dragX = 0;
+      var dragLeft = 0;
+
+      function maxScroll() {
+        return Math.max(0, rail.scrollWidth - rail.clientWidth);
+      }
+      function clamp(v, lo, hi) {
+        return v < lo ? lo : v > hi ? hi : v;
+      }
+      function cardStep() {
+        if (cards.length > 1) {
+          var d = cards[1].offsetLeft - cards[0].offsetLeft;
+          if (d > 0) return d;
+        }
+        return cards[0].offsetWidth + 12;
+      }
+
+      /* 指示点按滚动进度分布，保证两端一定点得亮 */
+      function sync() {
+        var max = maxScroll();
+        var i = max > 1 ? Math.round(rail.scrollLeft / max * (cards.length - 1)) : 0;
+        for (var k = 0; k < dots.length; k++) {
+          if (k === i) dots[k].setAttribute('aria-current', 'true');
+          else dots[k].removeAttribute('aria-current');
+        }
+        if (prevBtn) prevBtn.disabled = rail.scrollLeft <= 1;
+        if (nextBtn) nextBtn.disabled = rail.scrollLeft >= max - 1;
+      }
+
+      function tick() {
+        var diff = target - cur;
+        if (Math.abs(diff) < 0.8 || reduce) {
+          cur = target;
+          rail.scrollLeft = cur;
+          raf = 0;
+          sync();
+          return;
+        }
+        cur += diff * 0.18;
+        rail.scrollLeft = cur;
+        raf = requestAnimationFrame(tick);
+      }
+      function glide() {
+        if (!raf) raf = requestAnimationFrame(tick);
+      }
+      function stopGlide() {
+        if (raf) { cancelAnimationFrame(raf); raf = 0; }
+      }
+
+      rail.addEventListener('scroll', function () {
+        if (!raf) { cur = target = rail.scrollLeft; }
+        sync();
+      }, { passive: true });
+
+      /* 滚轮 → 横向；到头就把事件还给页面 */
+      frame.addEventListener('wheel', function (e) {
+        var dy = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+        if (!dy) return;
+        var max = maxScroll();
+        if (max <= 1) return;
+        var unit = e.deltaMode === 1 ? 18 : (e.deltaMode === 2 ? rail.clientWidth : 1);
+        var d = dy * unit;
+        var forward = d > 0;
+        if ((forward && target >= max - 1) || (!forward && target <= 1)) return;
+        e.preventDefault();
+        target = clamp(target + d * 0.9, 0, max);
+        glide();
+      }, { passive: false });
+
+      /* 鼠标拖拽（触屏交给原生滚动） */
+      rail.addEventListener('pointerdown', function (e) {
+        if (e.pointerType !== 'mouse' || e.button !== 0) return;
+        dragging = true;
+        stopGlide();
+        dragX = e.clientX;
+        dragLeft = rail.scrollLeft;
+        cur = target = rail.scrollLeft;
+        rail.dataset.drag = '1';
+        try { rail.setPointerCapture(e.pointerId); } catch (err) {}
+      });
+      rail.addEventListener('pointermove', function (e) {
+        if (!dragging) return;
+        e.preventDefault();
+        rail.scrollLeft = dragLeft - (e.clientX - dragX);
+      });
+      function endDrag(e) {
+        if (!dragging) return;
+        dragging = false;
+        delete rail.dataset.drag;
+        cur = target = rail.scrollLeft;
+        sync();
+        try { rail.releasePointerCapture(e.pointerId); } catch (err) {}
+      }
+      rail.addEventListener('pointerup', endDrag);
+      rail.addEventListener('pointercancel', endDrag);
+
+      function nudge(dir) {
+        var base = raf ? target : rail.scrollLeft;
+        target = clamp(base + dir * cardStep(), 0, maxScroll());
+        cur = rail.scrollLeft;
+        glide();
+      }
+      if (prevBtn) prevBtn.addEventListener('click', function () { nudge(-1); });
+      if (nextBtn) nextBtn.addEventListener('click', function () { nudge(1); });
+
+      dots.forEach(function (dot, i) {
+        dot.addEventListener('click', function () {
+          var n = cards.length - 1;
+          target = n > 0 ? maxScroll() * i / n : 0;
+          cur = rail.scrollLeft;
+          glide();
+        });
+      });
+
+      if (typeof ResizeObserver === 'function') {
+        var ro = new ResizeObserver(function () {
+          target = clamp(target, 0, maxScroll());
+          cur = rail.scrollLeft;
+          sync();
+        });
+        ro.observe(rail);
+      }
+
+      cur = target = rail.scrollLeft;
+      sync();
+    })();</script>
+</template>

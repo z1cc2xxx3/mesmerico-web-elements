@@ -10,7 +10,8 @@
     { key: 'forms',   no: '05', name: '表单输入与开关', desc: '输入、开关、滑块，反馈要即时且明确。' },
     { key: 'nav',     no: '06', name: '导航 · 页头 · 标签页', desc: '告诉人「你在哪、还能去哪」。' },
     { key: 'theme',   no: '07', name: '深色 / 浅色主题', desc: '一套代码两套皮肤，切换要记住选择。' },
-    { key: 'mobile',  no: '08', name: '手机端适配细节', desc: '窄屏不是等比缩小，是重新排一遍。' }
+    { key: 'mobile',  no: '08', name: '手机端适配细节', desc: '窄屏不是等比缩小，是重新排一遍。' },
+    { key: 'motion',  no: '09', name: '页面动效', desc: '进场、滚动、悬停——页面的节奏感就在这几下。' }
   ];
   var LEVEL = { easy: '易', medium: '中', hard: '难' };
 
@@ -121,7 +122,8 @@
 
   /* ---------- 侧栏 ---------- */
   var rail = document.getElementById('rail');
-  var railTitle = el('p', 'rail-title', '八类元素');
+  var CN = ['零', '一', '二', '三', '四', '五', '六', '七', '八', '九', '十'];
+  var railTitle = el('p', 'rail-title', (CN[liveCats.length] || liveCats.length) + '类元素');
   rail.appendChild(railTitle);
   var chips = document.getElementById('chips');
 
@@ -163,6 +165,7 @@
     var grid = el('div', 'grid');
     items.filter(function (it) { return it.cat === c.key; }).forEach(function (it) {
       var card = el('article', 'card');
+      if (it.tpl.dataset.scrollX) card.dataset.scrollX = it.tpl.dataset.scrollX;
       card.dataset.q = (it.name + ' ' + shortName0(it) + ' ' + it.desc + ' ' + it.tags.join(' ')).toLowerCase();
 
       var pv = el('div', 'preview');

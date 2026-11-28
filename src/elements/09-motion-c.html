@@ -1,0 +1,641 @@
+<template data-el data-cat="motion" data-name="动效 · 遮罩展开" data-desc="列表里点「展开」，遮罩从被点的卡片中心扩散铺满整块，把这条案例的细节临时摊开。" data-tags="遮罩,扩散,详情" data-height="300" data-level="hard">
+  <div class="el-motion-5">
+    <article class="el-motion-5__row">
+      <div class="el-motion-5__txt">
+        <h4 class="el-motion-5__title">退款单核销</h4>
+        <p class="el-motion-5__sum">财务每天手工对账 40 分钟</p>
+      </div>
+      <button class="el-motion-5__open" type="button" aria-haspopup="dialog" aria-expanded="false" data-no="案例 01" data-head="核销压到 3 分钟" data-body="单据和流水要逐条人工对齐。|自动匹配掉 95%，只处理对不上的。|月结从 3 天缩到半天。">展开</button>
+    </article>
+    <article class="el-motion-5__row">
+      <div class="el-motion-5__txt">
+        <h4 class="el-motion-5__title">新人上手</h4>
+        <p class="el-motion-5__sum">同一个问题一周被问 20 次</p>
+      </div>
+      <button class="el-motion-5__open" type="button" aria-haspopup="dialog" aria-expanded="false" data-no="案例 02" data-head="上手周期砍一半" data-body="新人每天问 4 次同类问题。|流程拆成 12 张卡片放进工作台。|第三周起独立接需求。">展开</button>
+    </article>
+    <div class="el-motion-5__veil" role="dialog" aria-label="案例详情" aria-hidden="true">
+      <div class="el-motion-5__sheet">
+        <p class="el-motion-5__kicker"></p>
+        <h3 class="el-motion-5__head"></h3>
+        <div class="el-motion-5__body"></div>
+        <button class="el-motion-5__close" type="button" aria-label="关闭案例详情">关闭</button>
+      </div>
+    </div>
+  </div>
+  <style>
+    .el-motion-5 {
+      position: relative;
+      width: 100%;
+      max-width: 520px;
+      margin: 0 auto;
+      min-height: 216px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      color: currentColor;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      text-align: left;
+    }
+    .el-motion-5__row {
+      flex: 1 1 0;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 12px 14px 16px;
+      border-radius: 12px;
+      border: 1px solid color-mix(in srgb, currentColor 10%, transparent);
+      background: color-mix(in srgb, currentColor 4%, transparent);
+      transition: border-color 180ms cubic-bezier(.2, .7, .3, 1),
+                  background-color 180ms cubic-bezier(.2, .7, .3, 1);
+    }
+    .el-motion-5__row:hover {
+      border-color: color-mix(in srgb, currentColor 18%, transparent);
+      background: color-mix(in srgb, currentColor 6%, transparent);
+    }
+    .el-motion-5__txt {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+    .el-motion-5__title {
+      margin: 0;
+      font-size: 13.5px;
+      font-weight: 600;
+      line-height: 1.35;
+      letter-spacing: .01em;
+    }
+    .el-motion-5__sum {
+      margin: 4px 0 0;
+      font-size: 12px;
+      line-height: 1.5;
+      color: color-mix(in srgb, currentColor 56%, transparent);
+    }
+    .el-motion-5__open {
+      flex: none;
+      height: 30px;
+      padding: 0 12px;
+      border-radius: 8px;
+      border: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+      background: color-mix(in srgb, currentColor 5%, transparent);
+      color: inherit;
+      font: inherit;
+      font-size: 12px;
+      font-weight: 550;
+      cursor: pointer;
+      transition: border-color 180ms cubic-bezier(.2, .7, .3, 1),
+                  background-color 180ms cubic-bezier(.2, .7, .3, 1);
+    }
+    .el-motion-5__open:hover {
+      border-color: color-mix(in srgb, #14b8a6 55%, transparent);
+      background: color-mix(in srgb, #14b8a6 10%, transparent);
+    }
+    .el-motion-5__open:focus-visible,
+    .el-motion-5__close:focus-visible {
+      outline: 2px solid #14b8a6;
+      outline-offset: 2px;
+    }
+    .el-motion-5__veil {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      border-radius: 12px;
+      border: 1px solid color-mix(in srgb, currentColor 13%, transparent);
+      background: color-mix(in srgb, currentColor 8%, transparent);
+      -webkit-backdrop-filter: blur(7px) saturate(1.15);
+      backdrop-filter: blur(7px) saturate(1.15);
+      overflow: hidden;
+      clip-path: circle(0px at var(--cx, 50%) var(--cy, 50%));
+      visibility: hidden;
+      pointer-events: none;
+      transition: clip-path 260ms cubic-bezier(.2, .7, .3, 1),
+                  visibility 0s linear 260ms;
+    }
+    .el-motion-5__veil.is-open {
+      visibility: visible;
+      pointer-events: auto;
+      clip-path: circle(var(--r, 520px) at var(--cx, 50%) var(--cy, 50%));
+      transition: clip-path 320ms cubic-bezier(.2, .7, .3, 1),
+                  visibility 0s linear 0s;
+    }
+    .el-motion-5__sheet {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 14px 16px;
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity 120ms cubic-bezier(.2, .7, .3, 1),
+                  transform 120ms cubic-bezier(.2, .7, .3, 1);
+    }
+    .el-motion-5__veil.is-open .el-motion-5__sheet {
+      opacity: 1;
+      transform: translateY(0);
+      transition-duration: 200ms;
+      transition-delay: 120ms;
+    }
+    .el-motion-5__kicker {
+      margin: 0;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: .12em;
+      color: #14b8a6;
+      font-variant-numeric: tabular-nums;
+    }
+    .el-motion-5__head {
+      margin: 6px 0 0;
+      font-size: 15px;
+      font-weight: 650;
+      line-height: 1.35;
+      letter-spacing: .01em;
+    }
+    .el-motion-5__body {
+      margin: 8px 0 0;
+      font-size: 12px;
+      line-height: 1.6;
+      color: color-mix(in srgb, currentColor 62%, transparent);
+    }
+    .el-motion-5__body span {
+      position: relative;
+      display: block;
+      padding-left: 10px;
+    }
+    .el-motion-5__body span + span {
+      margin-top: 3px;
+    }
+    .el-motion-5__body span::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .62em;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: color-mix(in srgb, #14b8a6 70%, transparent);
+    }
+    .el-motion-5__close {
+      margin-top: auto;
+      flex: none;
+      height: 28px;
+      padding: 0 12px;
+      border-radius: 8px;
+      border: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+      background: color-mix(in srgb, currentColor 5%, transparent);
+      color: inherit;
+      font: inherit;
+      font-size: 12px;
+      font-weight: 550;
+      cursor: pointer;
+      transition: border-color 180ms cubic-bezier(.2, .7, .3, 1),
+                  background-color 180ms cubic-bezier(.2, .7, .3, 1);
+    }
+    .el-motion-5__close:hover {
+      border-color: color-mix(in srgb, currentColor 28%, transparent);
+      background: color-mix(in srgb, currentColor 9%, transparent);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .el-motion-5__veil,
+      .el-motion-5__veil.is-open,
+      .el-motion-5__sheet,
+      .el-motion-5__veil.is-open .el-motion-5__sheet {
+        transition-duration: 1ms;
+        transition-delay: 0ms;
+      }
+    }
+  </style>
+  <script>
+    (function () {
+      var s = document.currentScript;
+      var host = (s && s.parentElement) || document;
+      var root = host.querySelector('.el-motion-5') || document.querySelector('.el-motion-5');
+      if (!root || root.dataset.motionInit === '1') return;
+      root.dataset.motionInit = '1';
+
+      var veil = root.querySelector('.el-motion-5__veil');
+      var sheet = root.querySelector('.el-motion-5__sheet');
+      var kicker = root.querySelector('.el-motion-5__kicker');
+      var head = root.querySelector('.el-motion-5__head');
+      var body = root.querySelector('.el-motion-5__body');
+      var closeBtn = root.querySelector('.el-motion-5__close');
+      var openers = [].slice.call(root.querySelectorAll('.el-motion-5__open'));
+      var opener = null;
+      var isOpen = false;
+
+      function fill(btn) {
+        kicker.textContent = btn.dataset.no || '';
+        head.textContent = btn.dataset.head || '';
+        body.textContent = '';
+        (btn.dataset.body || '').split('|').forEach(function (line) {
+          var p = document.createElement('span');
+          p.textContent = line;
+          body.appendChild(p);
+        });
+      }
+
+      function show(btn) {
+        if (isOpen) return;
+        var box = root.getBoundingClientRect();
+        var card = (btn.closest('.el-motion-5__row') || btn).getBoundingClientRect();
+        var cx = card.left - box.left + card.width / 2;
+        var cy = card.top - box.top + card.height / 2;
+        var dx = Math.max(cx, box.width - cx);
+        var dy = Math.max(cy, box.height - cy);
+        var r = Math.ceil(Math.sqrt(dx * dx + dy * dy)) + 2;
+
+        veil.style.setProperty('--cx', cx.toFixed(1) + 'px');
+        veil.style.setProperty('--cy', cy.toFixed(1) + 'px');
+        veil.style.setProperty('--r', r + 'px');
+        fill(btn);
+
+        void veil.offsetWidth;
+        veil.classList.add('is-open');
+        veil.setAttribute('aria-hidden', 'false');
+        btn.setAttribute('aria-expanded', 'true');
+        isOpen = true;
+        opener = btn;
+        closeBtn.focus({ preventScroll: true });
+      }
+
+      function hide() {
+        if (!isOpen) return;
+        isOpen = false;
+        veil.classList.remove('is-open');
+        veil.setAttribute('aria-hidden', 'true');
+        if (opener) {
+          opener.setAttribute('aria-expanded', 'false');
+          opener.focus({ preventScroll: true });
+        }
+      }
+
+      openers.forEach(function (btn) {
+        btn.addEventListener('click', function () { show(btn); });
+      });
+      function onVeilKey(e) {
+        if (e.key !== 'Tab' || !isOpen) return;
+        /* 遮罩下只剩关闭按钮一个可聚焦点，Tab 不外逃 */
+        e.preventDefault();
+        closeBtn.focus({ preventScroll: true });
+      }
+      function onDocKey(e) {
+        if (e.key === 'Escape' && isOpen) hide();
+      }
+
+      closeBtn.addEventListener('click', hide);
+      veil.addEventListener('click', function (e) {
+        if (e.target === veil || e.target === sheet) hide();
+      });
+      veil.addEventListener('keydown', onVeilKey);
+      document.addEventListener('keydown', onDocKey);
+    })();
+  </script>
+</template>
+
+<template data-el data-cat="motion" data-name="动效 · 滚动叙事" data-desc="往下滚，三段故事依次推进，右侧图形跟着收拢变完整，适合讲一个短过程。" data-tags="滚动叙事,进度点,图形" data-height="340" data-level="hard" data-scroll-x="y">
+  <div class="el-motion-6">
+    <div class="el-motion-6__box">
+      <div class="el-motion-6__pane" tabindex="0" role="region" aria-label="三步故事，可上下滚动">
+        <div class="el-motion-6__hint" aria-hidden="true">
+          <span class="el-motion-6__arrow"></span>往下滚
+        </div>
+        <div class="el-motion-6__track">
+          <div class="el-motion-6__scenes">
+            <section class="el-motion-6__scene is-on" data-i="0">
+              <p class="el-motion-6__no">01</p>
+              <h4 class="el-motion-6__title">发现问题</h4>
+              <p class="el-motion-6__text">客服一周转来 60 条同类问题。</p>
+            </section>
+            <section class="el-motion-6__scene" data-i="1">
+              <p class="el-motion-6__no">02</p>
+              <h4 class="el-motion-6__title">给出方案</h4>
+              <p class="el-motion-6__text">答案做成一页卡片，随手能搜。</p>
+            </section>
+            <section class="el-motion-6__scene" data-i="2">
+              <p class="el-motion-6__no">03</p>
+              <h4 class="el-motion-6__title">看到结果</h4>
+              <p class="el-motion-6__text">重复提问降到每周 8 条。</p>
+            </section>
+          </div>
+          <div class="el-motion-6__fig" data-step="0" aria-hidden="true">
+            <svg class="el-motion-6__svg" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+              <g class="el-motion-6__g" data-g="0">
+                <path class="el-motion-6__broken" d="M30 44 L50 36" />
+                <path class="el-motion-6__broken" d="M64 34 L82 30" />
+                <path class="el-motion-6__broken" d="M38 62 L52 68" />
+                <path class="el-motion-6__broken" d="M72 58 L86 52" />
+                <circle class="el-motion-6__pt" cx="46" cy="52" r="2.4" />
+                <circle class="el-motion-6__pt" cx="76" cy="44" r="2.4" />
+                <circle class="el-motion-6__pt" cx="58" cy="74" r="2.4" />
+              </g>
+              <g class="el-motion-6__g" data-g="1">
+                <circle class="el-motion-6__ring" cx="60" cy="60" r="24" />
+                <path class="el-motion-6__arc" d="M22 78 A44 44 0 0 1 44 26" />
+                <circle class="el-motion-6__core" cx="60" cy="60" r="3" />
+              </g>
+              <g class="el-motion-6__g" data-g="2">
+                <polygon class="el-motion-6__star" points="60,26 68.2,48.7 92.3,49.5 73.3,64.3 80,87.5 60,74 40,87.5 46.7,64.3 27.7,49.5 51.8,48.7" />
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+      <div class="el-motion-6__dots" aria-hidden="true">
+        <span class="el-motion-6__dot is-on"></span>
+        <span class="el-motion-6__dot"></span>
+        <span class="el-motion-6__dot"></span>
+      </div>
+    </div>
+  </div>
+  <style>
+    .el-motion-6 {
+      position: relative;
+      width: 100%;
+      max-width: 520px;
+      margin: 0 auto;
+      color: currentColor;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      text-align: left;
+    }
+    .el-motion-6__box {
+      position: relative;
+      height: 280px;
+      border-radius: 14px;
+      border: 1px solid color-mix(in srgb, currentColor 9%, transparent);
+      background: color-mix(in srgb, currentColor 3%, transparent);
+      overflow: hidden;
+    }
+    .el-motion-6__pane {
+      height: 100%;
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding: 0 16px;
+      box-sizing: border-box;
+      scrollbar-width: thin;
+      scrollbar-color: color-mix(in srgb, currentColor 16%, transparent) transparent;
+    }
+    .el-motion-6__pane:focus-visible {
+      outline: 2px solid #14b8a6;
+      outline-offset: -2px;
+      border-radius: 14px;
+    }
+    .el-motion-6__pane::-webkit-scrollbar {
+      width: 6px;
+    }
+    .el-motion-6__pane::-webkit-scrollbar-thumb {
+      border-radius: 3px;
+      background: color-mix(in srgb, currentColor 16%, transparent);
+    }
+    .el-motion-6__hint {
+      position: sticky;
+      top: 8px;
+      z-index: 4;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      width: max-content;
+      margin: 8px 0 2px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      letter-spacing: .04em;
+      color: color-mix(in srgb, currentColor 62%, transparent);
+      background: color-mix(in srgb, currentColor 7%, transparent);
+      border: 1px solid color-mix(in srgb, currentColor 9%, transparent);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+      transition: opacity 220ms cubic-bezier(.2, .7, .3, 1);
+    }
+    .el-motion-6__hint.is-off {
+      opacity: 0;
+    }
+    .el-motion-6__arrow {
+      width: 6px;
+      height: 6px;
+      border-right: 1.5px solid currentColor;
+      border-bottom: 1.5px solid currentColor;
+      transform: rotate(45deg) translateY(-1px);
+    }
+    .el-motion-6__track {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) clamp(84px, 30%, 112px);
+      gap: 12px;
+      align-items: start;
+      padding: 6px 0 64px;
+    }
+    .el-motion-6__scenes {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+    .el-motion-6__scene {
+      min-height: 220px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 4px;
+      padding-right: 4px;
+      opacity: .45;
+      transition: opacity 300ms cubic-bezier(.2, .7, .3, 1);
+    }
+    .el-motion-6__scene.is-on {
+      opacity: 1;
+    }
+    .el-motion-6__no {
+      margin: 0;
+      font-size: 11px;
+      font-weight: 650;
+      letter-spacing: .12em;
+      color: #14b8a6;
+      font-variant-numeric: tabular-nums;
+    }
+    .el-motion-6__title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.4;
+      letter-spacing: .01em;
+    }
+    .el-motion-6__text {
+      margin: 2px 0 0;
+      font-size: 12px;
+      line-height: 1.6;
+      color: color-mix(in srgb, currentColor 60%, transparent);
+    }
+    .el-motion-6__fig {
+      position: sticky;
+      top: 40px;
+      align-self: start;
+      z-index: 1;
+      height: 112px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 12px;
+      border: 1px solid color-mix(in srgb, currentColor 8%, transparent);
+      background: color-mix(in srgb, currentColor 3%, transparent);
+      transition: border-color 300ms cubic-bezier(.2, .7, .3, 1);
+    }
+    .el-motion-6__svg {
+      width: 92%;
+      height: auto;
+      display: block;
+    }
+    .el-motion-6__g {
+      opacity: 0;
+      transform: scale(.9);
+      transform-box: view-box;
+      transform-origin: 60px 60px;
+      transition: opacity 300ms cubic-bezier(.2, .7, .3, 1),
+                  transform 300ms cubic-bezier(.2, .7, .3, 1);
+    }
+    .el-motion-6__fig[data-step="0"] .el-motion-6__g[data-g="0"],
+    .el-motion-6__fig[data-step="1"] .el-motion-6__g[data-g="1"],
+    .el-motion-6__fig[data-step="2"] .el-motion-6__g[data-g="2"] {
+      opacity: 1;
+      transform: scale(1);
+    }
+    .el-motion-6__broken {
+      fill: none;
+      stroke: color-mix(in srgb, currentColor 62%, transparent);
+      stroke-width: 1.6;
+      stroke-linecap: round;
+    }
+    .el-motion-6__pt {
+      fill: #14b8a6;
+      opacity: .8;
+    }
+    .el-motion-6__ring {
+      fill: none;
+      stroke: #14b8a6;
+      stroke-width: 1.6;
+      opacity: .9;
+    }
+    .el-motion-6__arc {
+      fill: none;
+      stroke: color-mix(in srgb, currentColor 34%, transparent);
+      stroke-width: 1.4;
+      stroke-linecap: round;
+      stroke-dasharray: 2 5;
+    }
+    .el-motion-6__core {
+      fill: #14b8a6;
+      opacity: .55;
+    }
+    .el-motion-6__star {
+      fill: color-mix(in srgb, #14b8a6 16%, transparent);
+      stroke: #14b8a6;
+      stroke-width: 1.6;
+      stroke-linejoin: round;
+    }
+    .el-motion-6__dots {
+      position: absolute;
+      left: 50%;
+      bottom: 8px;
+      transform: translateX(-50%);
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      border: 1px solid color-mix(in srgb, currentColor 9%, transparent);
+      background: color-mix(in srgb, currentColor 8%, transparent);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+      pointer-events: none;
+    }
+    .el-motion-6__dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: color-mix(in srgb, currentColor 26%, transparent);
+      transition: width 220ms cubic-bezier(.2, .7, .3, 1),
+                  border-radius 220ms cubic-bezier(.2, .7, .3, 1),
+                  background-color 220ms cubic-bezier(.2, .7, .3, 1);
+    }
+    .el-motion-6__dot.is-on {
+      width: 14px;
+      border-radius: 3px;
+      background: #14b8a6;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .el-motion-6__scene,
+      .el-motion-6__g,
+      .el-motion-6__dot,
+      .el-motion-6__hint {
+        transition-duration: 1ms;
+      }
+    }
+  </style>
+  <script>
+    (function () {
+      var s = document.currentScript;
+      var host = (s && s.parentElement) || document;
+      var root = host.querySelector('.el-motion-6') || document.querySelector('.el-motion-6');
+      if (!root || root.dataset.motionInit === '1') return;
+      root.dataset.motionInit = '1';
+
+      var pane = root.querySelector('.el-motion-6__pane');
+      var hint = root.querySelector('.el-motion-6__hint');
+      var fig = root.querySelector('.el-motion-6__fig');
+      var scenes = [].slice.call(root.querySelectorAll('.el-motion-6__scene'));
+      var dots = [].slice.call(root.querySelectorAll('.el-motion-6__dot'));
+      if (!pane || !scenes.length) return;
+
+      var active = 0;
+      var ticking = false;
+
+      function setActive(i) {
+        if (i === active) return;
+        active = i;
+        scenes.forEach(function (sc, j) {
+          sc.classList.toggle('is-on', j === i);
+        });
+        dots.forEach(function (d, j) {
+          d.classList.toggle('is-on', j === i);
+        });
+        if (fig) fig.dataset.step = String(i);
+      }
+
+      /* 取离容器中线最近的一段 */
+      function pick() {
+        ticking = false;
+        var box = pane.getBoundingClientRect();
+        var mid = box.top + box.height / 2;
+        var best = 0;
+        var bestD = Infinity;
+        scenes.forEach(function (sc, i) {
+          var r = sc.getBoundingClientRect();
+          var d = Math.abs(r.top + r.height / 2 - mid);
+          if (d < bestD) { bestD = d; best = i; }
+        });
+        setActive(best);
+      }
+
+      var io = null;
+      if ('IntersectionObserver' in window) {
+        io = new IntersectionObserver(function () {
+          if (!ticking) {
+            ticking = true;
+            requestAnimationFrame(pick);
+          }
+        }, { root: pane, rootMargin: '-40% 0px -40% 0px', threshold: 0 });
+        scenes.forEach(function (sc) { io.observe(sc); });
+      } else {
+        pane.addEventListener('scroll', pick, { passive: true });
+        pick();
+      }
+
+      function onScroll() {
+        hint.classList.toggle('is-off', pane.scrollTop > 18);
+      }
+      pane.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+
+      pane.scrollTop = 0;
+      setActive(0);
+      requestAnimationFrame(pick);
+    })();
+  </script>
+</template>

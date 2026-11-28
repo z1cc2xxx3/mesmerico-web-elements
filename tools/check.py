@@ -39,13 +39,14 @@ PROBE = r"""
       var stage = card.querySelector('.stage');
       var pv = card.querySelector('.preview');
       if (!stage || !stage.children.length) { rep.empty.push(name); return; }
+      var scrollable = card.dataset.scrollX || '';
       var pvr = pv.getBoundingClientRect();
       var inner = pvr.width - 48;            /* 左右各 24 padding */
-      if (stage.scrollWidth > inner + 6) {
+      if (!scrollable && stage.scrollWidth > inner + 6) {
         rep.overflow.push(name + ' 宽 ' + Math.round(stage.scrollWidth) + ' > ' + Math.round(inner));
       }
       var need = stage.scrollHeight + 48;
-      if (need > pvr.height + 8) {
+      if (!scrollable && need > pvr.height + 8) {
         rep.tall.push(name + ' 高 ' + Math.round(need) + ' > ' + Math.round(pvr.height));
       }
       var fr = stage.getBoundingClientRect();
