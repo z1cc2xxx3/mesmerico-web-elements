@@ -4,7 +4,7 @@
 把「网页元素库」和「单文件报告页技能包」合成为一个可部署的静态站。
 
 产出 _site/：
-  index.html                     元素库（交互版，54 个元素）
+  index.html                     元素库（交互版，64 个元素）
   skills/index.html              技能总览
   skills/web-report/index.html   SKILL.md 渲染页
   skills/web-report/SKILL.md     原始 markdown（给 AI 直接抓）
@@ -528,7 +528,7 @@ def main():
 
 ## 元素库
 
-- [元素库页面](/index.html)：9 类 {count} 个可复制的网页元素，含动效演示、深色/浅色切换。给人看。
+- [元素库页面](/index.html)：11 类 {count} 个可复制的网页元素，含动效演示、深色/浅色切换。给人看。
 - 版本：{libver}
 
 ## 报告页技能（单文件报告页）
@@ -536,7 +536,7 @@ def main():
 - [SKILL.md](/skills/web-report/SKILL.md)：技能入口。五条硬规则、配色表、页面结构、工作流。**AI 用这个文件就够开工。**
 - [设计规范](/skills/web-report/references/设计规范-v2.1.md)：变量、背景、卡片、表格、断点，可直接抄的 CSS
 - [页面结构](/skills/web-report/references/页面结构-v2.1.md)：骨架顺序、每节怎么写、九种动效的取舍
-- [组件清单](/skills/web-report/references/组件清单-v2.1.md)：54 个元素索引 + 8 段可直接粘的完整代码
+- [组件清单](/skills/web-report/references/组件清单-v2.1.md)：54 个元素索引 + 8 段可直接粘的完整代码（索引停留在 v1.1 快照）
 - [自检清单](/skills/web-report/references/自检清单-v2.1.md)：19 条交付前自检 + 9 个翻车点
 - 版本：{skillver}
 
@@ -566,7 +566,7 @@ def main():
 ## 这个站是什么
 
 一个静态站，两样东西：
-1. `/index.html` —— 54 个可复制的网页元素（含动效演示）
+1. `/index.html` —— 64 个可复制的网页元素（含动效演示）
 2. `/skills/web-report/` —— 「单文件报告页」技能：把材料做成一页能直接发给人看的报告网页
 
 ## 做页面之前，按这个顺序抓

@@ -17,10 +17,10 @@ SRC = os.path.join(ROOT, 'src')
 EL_DIR = os.path.join(SRC, 'elements')
 DIST = os.path.join(ROOT, 'dist')
 
-VERSION = 'v1.1'
+VERSION = 'v1.2'
 OUT_NAME = '网页元素库-%s个可复制组件-%s.html'
 
-CATS = ['buttons', 'cards', 'scroll', 'charts', 'forms', 'nav', 'theme', 'mobile', 'motion']
+CATS = ['buttons', 'cards', 'scroll', 'charts', 'forms', 'nav', 'theme', 'mobile', 'motion', 'cursor', 'reveal']
 
 
 def read(path):

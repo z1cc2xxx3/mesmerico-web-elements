@@ -11,7 +11,9 @@
     { key: 'nav',     no: '06', name: '导航 · 页头 · 标签页', desc: '告诉人「你在哪、还能去哪」。' },
     { key: 'theme',   no: '07', name: '深色 / 浅色主题', desc: '一套代码两套皮肤，切换要记住选择。' },
     { key: 'mobile',  no: '08', name: '手机端适配细节', desc: '窄屏不是等比缩小，是重新排一遍。' },
-    { key: 'motion',  no: '09', name: '页面动效', desc: '进场、滚动、悬停——页面的节奏感就在这几下。' }
+    { key: 'motion',  no: '09', name: '页面动效', desc: '进场、滚动、悬停——页面的节奏感就在这几下。' },
+    { key: 'cursor',  no: '10', name: '光标与鼠标反馈', desc: '把鼠标本身变成设计的一部分：跟随、拖尾、聚光、推开背景。' },
+    { key: 'reveal',  no: '11', name: '卡片揭示与浮层', desc: '鼠标经过时卡片怎么「让开」，点开时怎么「飞出去」。' }
   ];
   var LEVEL = { easy: '易', medium: '中', hard: '难' };
 
@@ -122,7 +124,7 @@
 
   /* ---------- 侧栏 ---------- */
   var rail = document.getElementById('rail');
-  var CN = ['零', '一', '二', '三', '四', '五', '六', '七', '八', '九', '十'];
+  var CN = ['零', '一', '二', '三', '四', '五', '六', '七', '八', '九', '十', '十一', '十二'];
   var railTitle = el('p', 'rail-title', (CN[liveCats.length] || liveCats.length) + '类元素');
   rail.appendChild(railTitle);
   var chips = document.getElementById('chips');
