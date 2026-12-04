@@ -1,0 +1,674 @@
+<template data-el data-cat="cursor" data-name="点阵推开背景" data-desc="淡点阵背景，鼠标靠近的点被推开并变亮，离开后弹回；暗色页面质感很好" data-tags="点阵,canvas,磁场,背景,鼠标" data-height="320" data-level="hard">
+  <div class="el-cursor-3">
+    <canvas class="el-cursor-3__canvas" aria-hidden="true"></canvas>
+    <p class="el-cursor-3__cap"><span class="el-cursor-3__mark" aria-hidden="true"></span>把鼠标移进来</p>
+  </div>
+  <style>
+    .el-cursor-3 {
+      box-sizing: border-box;
+      position: relative;
+      width: 100%;
+      max-width: 560px;
+      height: 244px;
+      margin: 0 auto;
+      overflow: hidden;
+      border: 1px solid color-mix(in srgb, currentColor 9%, transparent);
+      border-radius: 14px;
+      color: currentColor;
+      background:
+        radial-gradient(120% 150% at 50% 0%, color-mix(in srgb, #6366f1 13%, transparent), transparent 68%),
+        color-mix(in srgb, currentColor 3%, transparent);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      touch-action: pan-y;
+    }
+    .el-cursor-3__canvas {
+      position: absolute;
+      inset: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+    .el-cursor-3__cap {
+      position: absolute;
+      left: 14px;
+      top: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin: 0;
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1;
+      letter-spacing: .08em;
+      color: color-mix(in srgb, currentColor 44%, transparent);
+      pointer-events: none;
+    }
+    .el-cursor-3__mark {
+      width: 12px;
+      height: 2px;
+      border-radius: 1px;
+      background: color-mix(in srgb, #6366f1 72%, transparent);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .el-cursor-3__cap { color: color-mix(in srgb, currentColor 54%, transparent); }
+    }
+  </style>
+  <script>
+    (function () {
+      var cur = document.currentScript;
+      var root = null;
+      if (cur) {
+        var n = cur.previousElementSibling;
+        while (n) {
+          if (n.classList && n.classList.contains('el-cursor-3')) { root = n; break; }
+          n = n.previousElementSibling;
+        }
+        if (!root && cur.parentElement) { root = cur.parentElement.querySelector('.el-cursor-3'); }
+        if (!root) {
+          var tpl = cur.closest('template');
+          if (tpl && tpl.content) { root = tpl.content.querySelector('.el-cursor-3'); }
+        }
+      }
+      if (!root || root.dataset.ready === '1') { return; }
+      root.dataset.ready = '1';
+
+      var canvas = root.querySelector('.el-cursor-3__canvas');
+      if (!canvas || typeof canvas.getContext !== 'function') { return; }
+      var ctx = canvas.getContext('2d');
+      if (!ctx) { return; }
+
+      var reduce = false;
+      try {
+        reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+      } catch (e) {}
+
+      var W = 320;
+      var H = 244;
+      var dpr = 1;
+      var dots = [];
+      var ink = [228, 232, 246];
+      var point = { x: 0, y: 0, on: false };
+      var raf = 0;
+      var ticks = 0;
+      var R = 104;
+
+      /* 从继承来的 currentColor 取 rgb，深浅主题各拿各的 */
+      function readInk() {
+        var raw = '';
+        try { raw = window.getComputedStyle(root).color || ''; } catch (e) { return; }
+        if (!raw) { return; }
+        var m = raw.match(/-?\d*\.?\d+/g);
+        if (!m || m.length < 3) { return; }
+        var r = parseFloat(m[0]);
+        var g = parseFloat(m[1]);
+        var b = parseFloat(m[2]);
+        if (raw.slice(0, 5) === 'color') { r *= 255; g *= 255; b *= 255; }
+        ink = [
+          Math.max(0, Math.min(255, Math.round(r))),
+          Math.max(0, Math.min(255, Math.round(g))),
+          Math.max(0, Math.min(255, Math.round(b)))
+        ];
+      }
+
+      function build() {
+        var rect = canvas.getBoundingClientRect();
+        W = Math.round(rect.width) || Math.round(root.getBoundingClientRect().width) || 320;
+        H = Math.round(rect.height) || 244;
+        dpr = Math.min(2, window.devicePixelRatio || 1);
+        canvas.width = Math.max(1, Math.round(W * dpr));
+        canvas.height = Math.max(1, Math.round(H * dpr));
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        var gap = Math.max(15, Math.min(26, W / 26));
+        var cols = Math.max(4, Math.floor((W - 26) / gap) + 1);
+        var rows = Math.max(3, Math.floor((H - 26) / gap) + 1);
+        var startX = (W - (cols - 1) * gap) / 2;
+        var startY = (H - (rows - 1) * gap) / 2;
+        dots = [];
+        for (var r = 0; r < rows; r++) {
+          for (var c = 0; c < cols; c++) {
+            dots.push({
+              bx: startX + c * gap,
+              by: startY + r * gap,
+              ox: 0,
+              oy: 0,
+              vx: 0,
+              vy: 0,
+              b: 0
+            });
+          }
+        }
+        if (!point.on) {
+          point.x = W / 2;
+          point.y = H / 2;
+        }
+      }
+
+      function step() {
+        for (var i = 0; i < dots.length; i++) {
+          var p = dots[i];
+          var tb = 0;
+          if (point.on) {
+            var dx = p.bx + p.ox - point.x;
+            var dy = p.by + p.oy - point.y;
+            var d = Math.sqrt(dx * dx + dy * dy);
+            if (d < R) {
+              var k = 1 - d / R;
+              var f = k * k * 30;
+              if (d > 0.4) {
+                p.vx += (dx / d) * f * 0.22;
+                p.vy += (dy / d) * f * 0.22;
+              }
+              tb = k;
+            }
+          }
+          /* 弹簧回位 + 阻尼，离开后自己弹回去 */
+          p.vx -= p.ox * 0.15;
+          p.vy -= p.oy * 0.15;
+          p.vx *= 0.87;
+          p.vy *= 0.87;
+          p.ox += p.vx;
+          p.oy += p.vy;
+          p.b += (tb - p.b) * 0.15;
+        }
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, W, H);
+        var base = 'rgba(' + ink[0] + ',' + ink[1] + ',' + ink[2] + ',';
+        for (var i = 0; i < dots.length; i++) {
+          var p = dots[i];
+          var a = 0.13 + p.b * 0.62;
+          var rad = 1.05 + p.b * 1.5;
+          ctx.beginPath();
+          ctx.arc(p.bx + p.ox, p.by + p.oy, rad, 0, 6.283185);
+          ctx.fillStyle = base + a.toFixed(3) + ')';
+          ctx.fill();
+        }
+      }
+
+      function moving() {
+        if (point.on) { return true; }
+        for (var i = 0; i < dots.length; i++) {
+          var p = dots[i];
+          if (p.ox > 0.06 || p.ox < -0.06 || p.oy > 0.06 || p.oy < -0.06) { return true; }
+          if (p.b > 0.005) { return true; }
+        }
+        return false;
+      }
+
+      function tick() {
+        raf = 0;
+        step();
+        draw();
+        ticks++;
+        if (ticks % 45 === 0) { readInk(); }
+        if (moving()) { raf = window.requestAnimationFrame(tick); }
+      }
+
+      function kick() {
+        if (!raf) { raf = window.requestAnimationFrame(tick); }
+      }
+
+      function refresh() {
+        readInk();
+        build();
+        draw();
+      }
+
+      refresh();
+
+      if (window.MutationObserver) {
+        var mo = new MutationObserver(function () {
+          readInk();
+          draw();
+        });
+        mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+      }
+
+      if (reduce) { draw(); return; }
+
+      if (typeof ResizeObserver === 'function') {
+        var ro = new ResizeObserver(function () {
+          var r = canvas.getBoundingClientRect();
+          if (Math.round(r.width) === W && Math.round(r.height) === H) { return; }
+          refresh();
+          kick();
+        });
+        ro.observe(canvas);
+      } else {
+        window.addEventListener('resize', function () { refresh(); kick(); });
+      }
+
+      root.addEventListener('pointerenter', function (e) {
+        readInk();
+        var r = root.getBoundingClientRect();
+        point.x = e.clientX - r.left;
+        point.y = e.clientY - r.top;
+        point.on = true;
+        kick();
+      });
+
+      root.addEventListener('pointermove', function (e) {
+        var r = root.getBoundingClientRect();
+        point.x = e.clientX - r.left;
+        point.y = e.clientY - r.top;
+        point.on = true;
+        kick();
+      });
+
+      root.addEventListener('pointerleave', function () {
+        point.on = false;
+        kick();
+      });
+    })();
+  </script>
+</template>
+
+<template data-el data-cat="cursor" data-name="光标拖尾" data-desc="鼠标划过留下渐隐的光尾，停下后自动收回；适合深色 Hero 区" data-tags="拖尾,trail,光标,荧光" data-height="320" data-level="medium">
+  <div class="el-cursor-4">
+    <div class="el-cursor-4__stage">
+      <span class="el-cursor-4__dot" style="--i:0" aria-hidden="true"></span>
+      <span class="el-cursor-4__dot" style="--i:1" aria-hidden="true"></span>
+      <span class="el-cursor-4__dot" style="--i:2" aria-hidden="true"></span>
+      <span class="el-cursor-4__dot" style="--i:3" aria-hidden="true"></span>
+      <span class="el-cursor-4__dot" style="--i:4" aria-hidden="true"></span>
+      <span class="el-cursor-4__dot" style="--i:5" aria-hidden="true"></span>
+      <span class="el-cursor-4__dot" style="--i:6" aria-hidden="true"></span>
+      <span class="el-cursor-4__dot" style="--i:7" aria-hidden="true"></span>
+      <span class="el-cursor-4__dot" style="--i:8" aria-hidden="true"></span>
+      <span class="el-cursor-4__dot" style="--i:9" aria-hidden="true"></span>
+      <p class="el-cursor-4__cap">移进来，光尾跟着走</p>
+    </div>
+  </div>
+  <style>
+    .el-cursor-4 {
+      box-sizing: border-box;
+      width: 100%;
+      max-width: 560px;
+      margin: 0 auto;
+      color: currentColor;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    }
+    .el-cursor-4__stage {
+      position: relative;
+      height: 216px;
+      overflow: hidden;
+      border: 1px solid color-mix(in srgb, currentColor 9%, transparent);
+      border-radius: 14px;
+      background:
+        radial-gradient(90% 120% at 50% 110%, color-mix(in srgb, #6366f1 14%, transparent), transparent 68%),
+        color-mix(in srgb, currentColor 3%, transparent);
+      touch-action: pan-y;
+      cursor: crosshair;
+    }
+    .el-cursor-4__dot {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      display: block;
+      width: calc(20px - var(--i) * 1.4px);
+      height: calc(20px - var(--i) * 1.4px);
+      border-radius: 50%;
+      background: radial-gradient(
+        circle at 38% 34%,
+        color-mix(in srgb, #cfd2ff 88%, transparent),
+        color-mix(in srgb, #6366f1 72%, currentColor) 58%,
+        color-mix(in srgb, #6366f1 16%, transparent) 100%
+      );
+      box-shadow: 0 0 calc(22px - var(--i) * 1.6px) color-mix(in srgb, #6366f1 42%, transparent);
+      opacity: calc((.88 - var(--i) * .068) * var(--life, 1));
+      transform: translate(-50%, -50%) translateX(calc(var(--i) * 15px));
+      will-change: transform, opacity;
+      pointer-events: none;
+    }
+    .el-cursor-4__cap {
+      position: absolute;
+      left: 14px;
+      bottom: 12px;
+      margin: 0;
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1;
+      letter-spacing: .08em;
+      color: color-mix(in srgb, currentColor 40%, transparent);
+      pointer-events: none;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .el-cursor-4__dot { opacity: calc(.78 - var(--i) * .062); }
+      .el-cursor-4__cap { color: color-mix(in srgb, currentColor 52%, transparent); }
+    }
+  </style>
+  <script>
+    (function () {
+      var cur = document.currentScript;
+      var root = null;
+      if (cur) {
+        var n = cur.previousElementSibling;
+        while (n) {
+          if (n.classList && n.classList.contains('el-cursor-4')) { root = n; break; }
+          n = n.previousElementSibling;
+        }
+        if (!root && cur.parentElement) { root = cur.parentElement.querySelector('.el-cursor-4'); }
+        if (!root) {
+          var tpl = cur.closest('template');
+          if (tpl && tpl.content) { root = tpl.content.querySelector('.el-cursor-4'); }
+        }
+      }
+      if (!root || root.dataset.ready === '1') { return; }
+      root.dataset.ready = '1';
+
+      var stage = root.querySelector('.el-cursor-4__stage');
+      var dots = [].slice.call(root.querySelectorAll('.el-cursor-4__dot'));
+      if (!stage || !dots.length) { return; }
+
+      var reduce = false;
+      try {
+        reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+      } catch (e) {}
+      if (reduce) { return; }
+
+      var now = (window.performance && typeof window.performance.now === 'function')
+        ? function () { return window.performance.now(); }
+        : function () { return Date.now(); };
+
+      var W = 320;
+      var H = 216;
+      var pos = [];
+      var tx = 0;
+      var ty = 0;
+      var life = 1;
+      var stamp = 0;
+      var raf = 0;
+
+      function measure() {
+        var r = stage.getBoundingClientRect();
+        if (r.width > 4) { W = r.width; }
+        if (r.height > 4) { H = r.height; }
+        var cx = W / 2;
+        var cy = H / 2;
+        pos = [];
+        for (var i = 0; i < dots.length; i++) { pos.push({ x: cx, y: cy }); }
+        tx = cx;
+        ty = cy;
+        stage.style.setProperty('--life', '1');
+      }
+
+      function tick(ts) {
+        raf = 0;
+        var t = (typeof ts === 'number' && ts) ? ts : now();
+        var idle = t - stamp;
+        var i;
+
+        /* 头追指针，后面每个追前一个，延迟自然递增 */
+        pos[0].x += (tx - pos[0].x) * 0.3;
+        pos[0].y += (ty - pos[0].y) * 0.3;
+        for (i = 1; i < pos.length; i++) {
+          pos[i].x += (pos[i - 1].x - pos[i].x) * 0.34;
+          pos[i].y += (pos[i - 1].y - pos[i].y) * 0.34;
+        }
+
+        if (idle > 300) {
+          life -= 0.06;
+          if (life < 0) { life = 0; }
+          var cx = W / 2;
+          var cy = H / 2;
+          for (i = 0; i < pos.length; i++) {
+            pos[i].x += (cx - pos[i].x) * 0.14;
+            pos[i].y += (cy - pos[i].y) * 0.14;
+          }
+        } else if (life < 1) {
+          life += (1 - life) * 0.25;
+        }
+
+        stage.style.setProperty('--life', life.toFixed(3));
+        for (i = 0; i < pos.length; i++) {
+          dots[i].style.transform = 'translate(-50%,-50%) translate(' +
+            pos[i].x.toFixed(1) + 'px,' + pos[i].y.toFixed(1) + 'px)';
+        }
+
+        if (idle <= 300 || life > 0.02) {
+          raf = window.requestAnimationFrame(tick);
+        }
+      }
+
+      function onMove(e) {
+        var r = stage.getBoundingClientRect();
+        tx = e.clientX - r.left;
+        ty = e.clientY - r.top;
+        stamp = now();
+        if (!raf) { raf = window.requestAnimationFrame(tick); }
+      }
+
+      measure();
+
+      stage.addEventListener('pointermove', onMove);
+      stage.addEventListener('pointerenter', onMove);
+      stage.addEventListener('pointerdown', onMove);
+
+      if (typeof ResizeObserver === 'function') {
+        var ro = new ResizeObserver(function () {
+          var r = stage.getBoundingClientRect();
+          if (Math.round(r.width) === Math.round(W) && Math.round(r.height) === Math.round(H)) { return; }
+          measure();
+        });
+        ro.observe(stage);
+      } else {
+        window.addEventListener('resize', measure);
+      }
+    })();
+  </script>
+</template>
+
+<template data-el data-cat="cursor" data-name="光标聚光灯" data-desc="鼠标在卡面上移动时，靠近的一圈亮起柔光，光圈里浮出细点，边框跟着亮" data-tags="聚光灯,spotlight,光斑,卡片" data-height="320" data-level="medium">
+  <div class="el-cursor-5">
+    <div class="el-cursor-5__head">
+      <p class="el-cursor-5__cap">面料样本</p>
+      <p class="el-cursor-5__hint">光斑跟着手走</p>
+    </div>
+    <div class="el-cursor-5__row">
+      <article class="el-cursor-5__card" style="--tone:#c0703f">
+        <span class="el-cursor-5__glow" aria-hidden="true"></span>
+        <span class="el-cursor-5__chip" aria-hidden="true"></span>
+        <p class="el-cursor-5__name">陶土</p>
+        <p class="el-cursor-5__sub">哑光颗粒</p>
+      </article>
+      <article class="el-cursor-5__card" style="--tone:#5a86c8">
+        <span class="el-cursor-5__glow" aria-hidden="true"></span>
+        <span class="el-cursor-5__chip" aria-hidden="true"></span>
+        <p class="el-cursor-5__name">雪蓝</p>
+        <p class="el-cursor-5__sub">冷雾折光</p>
+      </article>
+      <article class="el-cursor-5__card" style="--tone:#3a4666">
+        <span class="el-cursor-5__glow" aria-hidden="true"></span>
+        <span class="el-cursor-5__chip" aria-hidden="true"></span>
+        <p class="el-cursor-5__name">夜航</p>
+        <p class="el-cursor-5__sub">深水低反</p>
+      </article>
+    </div>
+  </div>
+  <style>
+    .el-cursor-5 {
+      box-sizing: border-box;
+      width: 100%;
+      max-width: 560px;
+      margin: 0 auto;
+      color: currentColor;
+      container-type: inline-size;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    }
+    .el-cursor-5__head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .el-cursor-5__cap {
+      margin: 0;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.3;
+      letter-spacing: .02em;
+      white-space: nowrap;
+    }
+    .el-cursor-5__hint {
+      margin: 0;
+      font-size: 12px;
+      line-height: 1.3;
+      color: color-mix(in srgb, currentColor 46%, transparent);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .el-cursor-5__row {
+      display: flex;
+      gap: 10px;
+    }
+    .el-cursor-5__card {
+      --mx: 50%;
+      --my: 44%;
+      --on: .62;
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      flex: 1 1 0;
+      min-width: 0;
+      min-height: 176px;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      gap: 3px;
+      padding: 12px;
+      border: 1px solid color-mix(in srgb, currentColor 11%, transparent);
+      border-radius: 13px;
+      background: color-mix(in srgb, currentColor 4%, transparent);
+      transition: border-color 240ms cubic-bezier(.2, .7, .3, 1),
+                  transform 240ms cubic-bezier(.2, .7, .3, 1);
+    }
+    .el-cursor-5__card:hover,
+    .el-cursor-5__card:focus-within {
+      --on: 1;
+      border-color: color-mix(in srgb, var(--tone) 62%, transparent);
+      transform: translateY(-2px);
+    }
+    .el-cursor-5__glow {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      display: block;
+      opacity: var(--on);
+      background-image:
+        radial-gradient(circle at var(--mx) var(--my),
+          color-mix(in srgb, var(--tone) 82%, transparent) 0%,
+          color-mix(in srgb, var(--tone) 32%, transparent) 30%,
+          transparent 54%),
+        radial-gradient(circle at var(--mx) var(--my),
+          color-mix(in srgb, currentColor 62%, transparent) 0.8px,
+          transparent 1.6px);
+      background-size: auto, 8px 8px;
+      background-repeat: no-repeat, repeat;
+      -webkit-mask-image: radial-gradient(circle at var(--mx) var(--my),
+        currentColor 0, color-mix(in srgb, currentColor 58%, transparent) 30%, transparent 52%);
+      mask-image: radial-gradient(circle at var(--mx) var(--my),
+        currentColor 0, color-mix(in srgb, currentColor 58%, transparent) 30%, transparent 52%);
+      transition: opacity 260ms cubic-bezier(.2, .7, .3, 1);
+      pointer-events: none;
+    }
+    .el-cursor-5__chip {
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      top: 12px;
+      height: 64px;
+      display: block;
+      border-radius: 9px;
+      background: linear-gradient(152deg,
+        color-mix(in srgb, var(--tone) 82%, currentColor),
+        color-mix(in srgb, var(--tone) 42%, transparent));
+      box-shadow: inset 0 1px 0 color-mix(in srgb, currentColor 24%, transparent);
+      pointer-events: none;
+    }
+    .el-cursor-5__name {
+      position: relative;
+      z-index: 1;
+      margin: 0;
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.25;
+      letter-spacing: .01em;
+    }
+    .el-cursor-5__sub {
+      position: relative;
+      z-index: 1;
+      margin: 0;
+      font-size: 11px;
+      line-height: 1.3;
+      letter-spacing: .02em;
+      color: color-mix(in srgb, currentColor 52%, transparent);
+    }
+    @container (max-width: 300px) {
+      .el-cursor-5__card {
+        min-height: 148px;
+        padding: 10px;
+      }
+      .el-cursor-5__chip {
+        left: 10px;
+        right: 10px;
+        top: 10px;
+        height: 46px;
+      }
+      .el-cursor-5__name { font-size: 13px; }
+      .el-cursor-5__sub { font-size: 10.5px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .el-cursor-5__card,
+      .el-cursor-5__glow { transition: none; }
+    }
+  </style>
+  <script>
+    (function () {
+      var cur = document.currentScript;
+      var root = null;
+      if (cur) {
+        var n = cur.previousElementSibling;
+        while (n) {
+          if (n.classList && n.classList.contains('el-cursor-5')) { root = n; break; }
+          n = n.previousElementSibling;
+        }
+        if (!root && cur.parentElement) { root = cur.parentElement.querySelector('.el-cursor-5'); }
+        if (!root) {
+          var tpl = cur.closest('template');
+          if (tpl && tpl.content) { root = tpl.content.querySelector('.el-cursor-5'); }
+        }
+      }
+      if (!root || root.dataset.ready === '1') { return; }
+      root.dataset.ready = '1';
+
+      var cards = [].slice.call(root.querySelectorAll('.el-cursor-5__card'));
+      if (!cards.length) { return; }
+
+      var reduce = false;
+      try {
+        reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+      } catch (e) {}
+      if (reduce) { return; }
+
+      cards.forEach(function (card) {
+        card.addEventListener('pointermove', function (e) {
+          var r = card.getBoundingClientRect();
+          if (!r.width || !r.height) { return; }
+          var x = (e.clientX - r.left) / r.width * 100;
+          var y = (e.clientY - r.top) / r.height * 100;
+          card.style.setProperty('--mx', x.toFixed(2) + '%');
+          card.style.setProperty('--my', y.toFixed(2) + '%');
+        });
+        card.addEventListener('pointerleave', function () {
+          card.style.setProperty('--mx', '50%');
+          card.style.setProperty('--my', '44%');
+        });
+      });
+    })();
+  </script>
+</template>

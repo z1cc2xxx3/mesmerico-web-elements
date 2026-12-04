@@ -1,4 +1,4 @@
-<template data-el data-cat="nav" data-name="导航 · 顶栏下划线" data-desc="一行放完品牌、链接和按钮，链接下划线从中间展开。" data-tags="顶栏,链接,下划线" data-height="160" data-level="easy">
+<template data-el data-cat="nav" data-name="导航 · 顶栏下划线" data-desc="一行放完品牌、链接和按钮；下划线从左长出，移开时往右收走，不是原路倒放。" data-tags="顶栏,链接,下划线" data-height="160" data-level="easy">
   <div class="el-nav-1">
     <span class="el-nav-1__brand">
       <svg class="el-nav-1__mark" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false">
@@ -38,11 +38,17 @@
     }
     .el-nav-1__link::after{
       content:"";position:absolute;left:0;right:0;bottom:-3px;height:1.5px;border-radius:2px;
-      background:#6366f1;transform:scaleX(0);transform-origin:center;
+      background:#6366f1;transform:scaleX(0);
+      /* 移开时向右收走：默认原点在右侧 */
+      transform-origin:right center;
       transition:transform .2s cubic-bezier(.2,.7,.3,1);
     }
     .el-nav-1__link:hover,.el-nav-1__link:focus-visible,.el-nav-1__link--on{color:currentColor}
-    .el-nav-1__link:hover::after,.el-nav-1__link:focus-visible::after,.el-nav-1__link--on::after{transform:scaleX(1)}
+    /* 进入时从左长出：原点切到左侧，于是展开方向是从左往右；
+       移开时原点回右侧，缩回方向就是从右往左，而不是原路倒放 */
+    .el-nav-1__link:hover::after,.el-nav-1__link:focus-visible::after,.el-nav-1__link--on::after{
+      transform:scaleX(1);transform-origin:left center;
+    }
     .el-nav-1__link:focus-visible{outline:2px solid #6366f1;outline-offset:2px;border-radius:4px}
     .el-nav-1__cta{
       flex:0 0 auto;height:32px;padding:0 12px;border:0;border-radius:10px;cursor:pointer;

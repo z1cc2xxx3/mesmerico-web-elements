@@ -1,0 +1,427 @@
+<template data-el data-cat="reveal" data-name="图集轮播" data-desc="四张图左右翻，箭头和小圆点都能切换，拖动也能滑；商品详情页标配" data-tags="轮播,carousel,拖拽,圆点" data-height="320" data-level="medium">
+  <div class="el-reveal-4">
+    <div class="el-reveal-4__bar">
+      <span class="el-reveal-4__ttl">商品图集</span>
+      <span class="el-reveal-4__idx"><b class="el-reveal-4__cur">01</b><span class="el-reveal-4__slash"> / </span>04</span>
+    </div>
+    <div class="el-reveal-4__view" tabindex="0" role="group" aria-roledescription="carousel" aria-label="商品图集：可按住拖动，也可用左右方向键切换">
+      <div class="el-reveal-4__track">
+        <figure class="el-reveal-4__slide" data-art="whole">
+          <span class="el-reveal-4__art" aria-hidden="true"></span>
+          <figcaption class="el-reveal-4__cap">整机</figcaption>
+        </figure>
+        <figure class="el-reveal-4__slide" data-art="top">
+          <span class="el-reveal-4__art" aria-hidden="true"></span>
+          <figcaption class="el-reveal-4__cap">俯视</figcaption>
+        </figure>
+        <figure class="el-reveal-4__slide" data-art="knob">
+          <span class="el-reveal-4__art" aria-hidden="true"></span>
+          <figcaption class="el-reveal-4__cap">旋钮</figcaption>
+        </figure>
+        <figure class="el-reveal-4__slide" data-art="side">
+          <span class="el-reveal-4__art" aria-hidden="true"></span>
+          <figcaption class="el-reveal-4__cap">侧面</figcaption>
+        </figure>
+      </div>
+      <button class="el-reveal-4__nav el-reveal-4__nav--prev" type="button" aria-label="上一张">
+        <svg class="el-reveal-4__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M14.4 5.8 8.2 12l6.2 6.2"/>
+        </svg>
+      </button>
+      <button class="el-reveal-4__nav el-reveal-4__nav--next" type="button" aria-label="下一张">
+        <svg class="el-reveal-4__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9.6 5.8 15.8 12l-6.2 6.2"/>
+        </svg>
+      </button>
+    </div>
+    <div class="el-reveal-4__dots" role="group" aria-label="跳到指定画面">
+      <button class="el-reveal-4__dot" type="button" aria-label="第 1 张：整机" aria-current="true"></button>
+      <button class="el-reveal-4__dot" type="button" aria-label="第 2 张：俯视"></button>
+      <button class="el-reveal-4__dot" type="button" aria-label="第 3 张：旋钮"></button>
+      <button class="el-reveal-4__dot" type="button" aria-label="第 4 张：侧面"></button>
+    </div>
+  </div>
+  <style>
+    .el-reveal-4{width:100%;max-width:520px;box-sizing:border-box;color:currentColor;font-family:ui-sans-serif,system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;text-align:left}
+    .el-reveal-4__bar{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 8px}
+    .el-reveal-4__ttl{font-size:13px;font-weight:600;line-height:1.4;letter-spacing:.01em}
+    .el-reveal-4__idx{font-size:12px;line-height:1.4;font-variant-numeric:tabular-nums;color:color-mix(in srgb,currentColor 48%,transparent)}
+    .el-reveal-4__idx b{font-weight:600;color:#6366f1}
+    .el-reveal-4__view{position:relative;box-sizing:border-box;overflow:hidden;border-radius:14px;border:1px solid color-mix(in srgb,currentColor 11%,transparent);background:color-mix(in srgb,currentColor 3%,transparent);cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+    .el-reveal-4__view:focus-visible{outline:2px solid #6366f1;outline-offset:2px}
+    .el-reveal-4__view.is-drag{cursor:grabbing}
+    .el-reveal-4__track{display:flex;will-change:transform;transition:transform 260ms cubic-bezier(.2,.7,.3,1)}
+    .el-reveal-4__view.is-drag .el-reveal-4__track{transition:none}
+    .el-reveal-4__slide{flex:0 0 100%;min-width:0;box-sizing:border-box;margin:0;padding:10px 10px 0;display:flex;flex-direction:column}
+    .el-reveal-4__art{position:relative;display:block;height:150px;border-radius:10px;overflow:hidden;border:1px solid color-mix(in srgb,currentColor 8%,transparent);background:radial-gradient(120% 92% at 18% 0%,color-mix(in srgb,#6366f1 13%,transparent),transparent 62%),linear-gradient(180deg,color-mix(in srgb,currentColor 5%,transparent),color-mix(in srgb,currentColor 2%,transparent))}
+    .el-reveal-4__slide[data-art="whole"] .el-reveal-4__art::before{content:"";position:absolute;left:50%;top:20px;width:92px;height:72px;margin-left:-46px;border-radius:10px;border:1px solid color-mix(in srgb,#6366f1 40%,transparent);background:linear-gradient(165deg,color-mix(in srgb,#6366f1 20%,transparent),color-mix(in srgb,currentColor 4%,transparent));box-shadow:0 8px 18px color-mix(in srgb,#6366f1 14%,transparent)}
+    .el-reveal-4__slide[data-art="whole"] .el-reveal-4__art::after{content:"";position:absolute;left:50%;top:100px;width:120px;height:7px;margin-left:-60px;border-radius:999px;background:color-mix(in srgb,currentColor 13%,transparent);box-shadow:0 6px 14px color-mix(in srgb,currentColor 10%,transparent)}
+    .el-reveal-4__slide[data-art="top"] .el-reveal-4__art::before{content:"";position:absolute;left:50%;top:50%;width:104px;height:104px;margin:-52px 0 0 -52px;border-radius:50%;border:1px solid color-mix(in srgb,#6366f1 34%,transparent);background:radial-gradient(circle at 50% 50%,color-mix(in srgb,#6366f1 14%,transparent) 0 38%,transparent 39%)}
+    .el-reveal-4__slide[data-art="top"] .el-reveal-4__art::after{content:"";position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:1px dashed color-mix(in srgb,currentColor 26%,transparent)}
+    .el-reveal-4__slide[data-art="knob"] .el-reveal-4__art::before{content:"";position:absolute;left:50%;top:50%;width:114px;height:114px;margin:-57px 0 0 -57px;border-radius:50%;background:repeating-conic-gradient(from 0deg,color-mix(in srgb,#6366f1 62%,transparent) 0 2.6deg,transparent 2.6deg 30deg);-webkit-mask:radial-gradient(circle closest-side,transparent 0 80%,currentColor 81%);mask:radial-gradient(circle closest-side,transparent 0 80%,currentColor 81%)}
+    .el-reveal-4__slide[data-art="knob"] .el-reveal-4__art::after{content:"";position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;border:1px solid color-mix(in srgb,#6366f1 38%,transparent);background:radial-gradient(circle at 34% 28%,color-mix(in srgb,#6366f1 26%,transparent),color-mix(in srgb,currentColor 5%,transparent));box-shadow:0 6px 16px color-mix(in srgb,#6366f1 16%,transparent)}
+    .el-reveal-4__slide[data-art="side"] .el-reveal-4__art{box-shadow:inset 0 -26px 30px -26px color-mix(in srgb,currentColor 22%,transparent)}
+    .el-reveal-4__slide[data-art="side"] .el-reveal-4__art::before{content:"";position:absolute;left:50%;top:44px;width:120px;height:56px;margin-left:-60px;border-radius:8px 8px 14px 14px;border:1px solid color-mix(in srgb,#6366f1 32%,transparent);background:linear-gradient(180deg,color-mix(in srgb,currentColor 7%,transparent),color-mix(in srgb,#6366f1 12%,transparent))}
+    .el-reveal-4__slide[data-art="side"] .el-reveal-4__art::after{content:"";position:absolute;left:50%;top:72px;width:120px;height:0;margin-left:-60px;border-top:1px dashed color-mix(in srgb,currentColor 24%,transparent)}
+    .el-reveal-4__cap{display:flex;align-items:center;gap:6px;margin:8px 0 10px;font-size:12px;line-height:1.4;color:color-mix(in srgb,currentColor 56%,transparent)}
+    .el-reveal-4__cap::before{content:"";flex:none;width:4px;height:4px;border-radius:50%;background:color-mix(in srgb,#6366f1 78%,transparent)}
+    .el-reveal-4__nav{position:absolute;top:85px;z-index:2;display:grid;place-items:center;width:28px;height:28px;margin-top:-14px;padding:0;border-radius:50%;border:1px solid color-mix(in srgb,currentColor 17%,transparent);background:color-mix(in srgb,currentColor 12%,transparent);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:color-mix(in srgb,currentColor 88%,transparent);cursor:pointer;transition:background-color .18s cubic-bezier(.2,.7,.3,1),border-color .18s cubic-bezier(.2,.7,.3,1),opacity .18s cubic-bezier(.2,.7,.3,1)}
+    .el-reveal-4__nav--prev{left:8px}
+    .el-reveal-4__nav--next{right:8px}
+    .el-reveal-4__nav:hover{border-color:color-mix(in srgb,#6366f1 44%,transparent);background:color-mix(in srgb,#6366f1 12%,transparent);color:#6366f1}
+    .el-reveal-4__nav:focus-visible{outline:2px solid #6366f1;outline-offset:2px}
+    .el-reveal-4__nav:disabled{opacity:.28;cursor:default;border-color:color-mix(in srgb,currentColor 12%,transparent);background:color-mix(in srgb,currentColor 6%,transparent);color:color-mix(in srgb,currentColor 74%,transparent)}
+    .el-reveal-4__chev{display:block;width:14px;height:14px}
+    .el-reveal-4__dots{display:flex;align-items:center;justify-content:center;gap:2px;padding:8px 0 0}
+    .el-reveal-4__dot{box-sizing:border-box;width:22px;height:22px;padding:8px;border:0;border-radius:999px;background:color-mix(in srgb,currentColor 24%,transparent);background-clip:content-box;cursor:pointer;transition:width .22s cubic-bezier(.2,.7,.3,1),background-color .22s cubic-bezier(.2,.7,.3,1)}
+    .el-reveal-4__dot:hover{background-color:color-mix(in srgb,currentColor 40%,transparent)}
+    .el-reveal-4__dot[aria-current="true"]{width:32px;background-color:#6366f1}
+    .el-reveal-4__dot:focus-visible{outline:2px solid #6366f1;outline-offset:0}
+    @media (prefers-reduced-motion: reduce){
+      .el-reveal-4__track,.el-reveal-4__dot,.el-reveal-4__nav{transition-duration:1ms}
+    }
+  </style>
+  <script>
+    (function () {
+      var s = document.currentScript;
+      var scope = (s && s.closest && s.closest('template')) || (s && s.parentElement) || document;
+      var root = scope.querySelector('.el-reveal-4');
+      if (!root || root.getAttribute('data-el-init') === '1') return;
+      root.setAttribute('data-el-init', '1');
+
+      var view = root.querySelector('.el-reveal-4__view');
+      var track = root.querySelector('.el-reveal-4__track');
+      var slides = [].slice.call(root.querySelectorAll('.el-reveal-4__slide'));
+      var dots = [].slice.call(root.querySelectorAll('.el-reveal-4__dot'));
+      var prev = root.querySelector('.el-reveal-4__nav--prev');
+      var next = root.querySelector('.el-reveal-4__nav--next');
+      var cur = root.querySelector('.el-reveal-4__cur');
+      if (!view || !track || !slides.length) return;
+
+      var last = slides.length - 1;
+      var at = 0;
+      var dragging = false;
+      var startX = 0;
+      var dx = 0;
+
+      function pad(n) { return (n < 10 ? '0' : '') + n; }
+
+      function width() { return view.clientWidth || 0; }
+
+      function paint(offset) {
+        var w = width();
+        if (w <= 0) return;
+        track.style.transform = 'translateX(' + (-at * w + offset) + 'px)';
+      }
+
+      function sync() {
+        if (cur) cur.textContent = pad(at + 1);
+        for (var i = 0; i < dots.length; i++) {
+          dots[i].setAttribute('aria-current', i === at ? 'true' : 'false');
+        }
+        if (prev) prev.disabled = at <= 0;
+        if (next) next.disabled = at >= last;
+      }
+
+      function go(n) {
+        var t = n < 0 ? 0 : (n > last ? last : n);
+        if (t === at) { paint(0); return; }
+        at = t;
+        paint(0);
+        sync();
+      }
+
+      if (prev) prev.addEventListener('click', function () { go(at - 1); });
+      if (next) next.addEventListener('click', function () { go(at + 1); });
+      dots.forEach(function (d, i) {
+        d.addEventListener('click', function () { go(i); });
+      });
+
+      view.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowLeft') { e.preventDefault(); go(at - 1); }
+        else if (e.key === 'ArrowRight') { e.preventDefault(); go(at + 1); }
+      });
+
+      view.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+      view.addEventListener('pointerdown', function (e) {
+        if (e.button && e.button !== 0) return;
+        if (e.target && e.target.closest && e.target.closest('.el-reveal-4__nav')) return;
+        dragging = true;
+        startX = e.clientX;
+        dx = 0;
+        try { view.setPointerCapture(e.pointerId); } catch (err) { /* 老浏览器没有捕获也不影响 */ }
+        view.classList.add('is-drag');
+      });
+
+      view.addEventListener('pointermove', function (e) {
+        if (!dragging) return;
+        var w = width() || 320;
+        dx = e.clientX - startX;
+        var limit = w * 0.6;
+        if (dx > limit) dx = limit;
+        if (dx < -limit) dx = -limit;
+        /* 到头了拉不动：往回拽时阻尼，给出边界手感 */
+        if ((at === 0 && dx > 0) || (at === last && dx < 0)) dx *= 0.3;
+        paint(dx);
+      });
+
+      function endDrag() {
+        if (!dragging) return;
+        dragging = false;
+        view.classList.remove('is-drag');
+        var w = width() || 320;
+        var moved = Math.abs(dx) > Math.max(36, w * 0.16);
+        if (!moved) { paint(0); dx = 0; return; }
+        var step = dx < 0 ? 1 : -1;
+        dx = 0;
+        go(at + step);
+      }
+
+      view.addEventListener('pointerup', endDrag);
+      view.addEventListener('pointercancel', endDrag);
+      view.addEventListener('lostpointercapture', function () { if (dragging) endDrag(); });
+
+      paint(0);
+      sync();
+
+      if (typeof ResizeObserver === 'function') {
+        new ResizeObserver(function () { paint(0); }).observe(view);
+      } else {
+        window.addEventListener('resize', function () { paint(0); });
+      }
+    })();
+  </script>
+</template>
+
+<template data-el data-cat="reveal" data-name="共享元素转场" data-desc="点卡片，卡片铺满屏幕变成详情页，图与标题从原位飞过来放大；关闭时原路飞回" data-tags="FLIP,共享元素,转场,view-transition,详情页" data-height="360" data-level="hard">
+  <div class="el-reveal-5">
+    <div class="el-reveal-5__grid">
+      <button class="el-reveal-5__card" type="button" data-tone="a" data-nm="砂岩白" data-desc="30cm 高，哑光外壳，底座加了一圈防滑垫。" data-price="¥ 268" aria-haspopup="dialog" aria-expanded="false">
+        <span class="el-reveal-5__thumb" aria-hidden="true"><span class="el-reveal-5__art"></span></span>
+        <span class="el-reveal-5__cap">
+          <span class="el-reveal-5__nm">砂岩白</span>
+          <span class="el-reveal-5__meta">¥ 268</span>
+        </span>
+      </button>
+      <button class="el-reveal-5__card" type="button" data-tone="b" data-nm="雾霾蓝" data-desc="同一套模具，换了釉面；侧面留了一指宽的提手。" data-price="¥ 298" aria-haspopup="dialog" aria-expanded="false">
+        <span class="el-reveal-5__thumb" aria-hidden="true"><span class="el-reveal-5__art"></span></span>
+        <span class="el-reveal-5__cap">
+          <span class="el-reveal-5__nm">雾霾蓝</span>
+          <span class="el-reveal-5__meta">¥ 298</span>
+        </span>
+      </button>
+    </div>
+    <p class="el-reveal-5__tip"><span class="el-reveal-5__dot" aria-hidden="true"></span>点卡片，图和标题会飞进详情页</p>
+    <div class="el-reveal-5__panel" role="dialog" aria-modal="false" aria-label="商品详情" aria-hidden="true">
+      <span class="el-reveal-5__scrim" aria-hidden="true"></span>
+      <div class="el-reveal-5__fill" aria-hidden="true"><span class="el-reveal-5__art"></span></div>
+      <div class="el-reveal-5__info">
+        <p class="el-reveal-5__eyebrow">商品详情</p>
+        <h4 class="el-reveal-5__ptitle">砂岩白</h4>
+        <p class="el-reveal-5__pdesc">30cm 高，哑光外壳，底座加了一圈防滑垫。</p>
+        <p class="el-reveal-5__prow"><span class="el-reveal-5__pprice">¥ 268</span><span class="el-reveal-5__pbadge">现货</span></p>
+      </div>
+      <button class="el-reveal-5__close" type="button" aria-label="关闭详情">
+        <svg class="el-reveal-5__x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <path d="M7 7l10 10M17 7 7 17"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+  <style>
+    .el-reveal-5{position:relative;width:100%;max-width:520px;box-sizing:border-box;display:flex;flex-direction:column;gap:8px;color:currentColor;font-family:ui-sans-serif,system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;text-align:left}
+    .el-reveal-5__grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;height:262px;min-width:0}
+    .el-reveal-5__card{--tone:#6366f1;position:relative;display:flex;flex-direction:column;min-width:0;box-sizing:border-box;padding:0;border:1px solid color-mix(in srgb,currentColor 11%,transparent);border-radius:14px;background:color-mix(in srgb,currentColor 3%,transparent);color:inherit;font:inherit;text-align:left;cursor:pointer;overflow:hidden;-webkit-tap-highlight-color:transparent;transition:border-color .2s cubic-bezier(.2,.7,.3,1),transform .2s cubic-bezier(.2,.7,.3,1)}
+    .el-reveal-5__card[data-tone="b"]{--tone:#14b8a6}
+    .el-reveal-5__card:hover{border-color:color-mix(in srgb,var(--tone) 38%,transparent);transform:translateY(-2px)}
+    .el-reveal-5__card:active{transform:translateY(0)}
+    .el-reveal-5__card:focus-visible{outline:2px solid var(--tone);outline-offset:2px}
+    .el-reveal-5__thumb{position:relative;display:block;flex:1 1 auto;min-height:0;margin:6px;border-radius:10px;overflow:hidden;background:color-mix(in srgb,currentColor 4%,transparent)}
+    .el-reveal-5__art{position:absolute;inset:0;display:block;border-radius:inherit;background:radial-gradient(86% 78% at 28% 16%,color-mix(in srgb,var(--tone) 26%,transparent),transparent 62%),radial-gradient(70% 70% at 78% 88%,color-mix(in srgb,var(--tone) 12%,transparent),transparent 66%),linear-gradient(160deg,color-mix(in srgb,currentColor 8%,transparent),color-mix(in srgb,currentColor 2%,transparent));transition:none}
+    .el-reveal-5__art::before{content:"";position:absolute;left:50%;bottom:16%;width:54%;height:56%;transform:translateX(-50%);border-radius:14px 14px 10px 10px;border:1px solid color-mix(in srgb,var(--tone) 44%,transparent);background:linear-gradient(170deg,color-mix(in srgb,var(--tone) 24%,transparent),color-mix(in srgb,currentColor 4%,transparent));box-shadow:0 10px 22px color-mix(in srgb,var(--tone) 16%,transparent)}
+    .el-reveal-5__art::after{content:"";position:absolute;left:50%;bottom:8%;width:68%;height:5%;transform:translateX(-50%);border-radius:999px;background:color-mix(in srgb,currentColor 14%,transparent)}
+    .el-reveal-5__cap{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:0 10px 10px}
+    .el-reveal-5__nm{font-size:12.5px;font-weight:600;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .el-reveal-5__meta{flex:none;font-size:11.5px;line-height:1.3;font-variant-numeric:tabular-nums;color:color-mix(in srgb,currentColor 52%,transparent)}
+    .el-reveal-5__tip{display:flex;align-items:center;gap:6px;margin:0;font-size:12px;line-height:1.4;color:color-mix(in srgb,currentColor 54%,transparent);transition:opacity .18s cubic-bezier(.2,.7,.3,1)}
+    .el-reveal-5.is-open .el-reveal-5__tip{opacity:0}
+    .el-reveal-5__dot{flex:none;width:5px;height:5px;border-radius:50%;background:color-mix(in srgb,#6366f1 72%,transparent)}
+    .el-reveal-5__panel{--tone:#6366f1;position:absolute;inset:0;z-index:6;overflow:hidden;border-radius:14px;border:1px solid color-mix(in srgb,currentColor 13%,transparent);visibility:hidden;pointer-events:none}
+    .el-reveal-5__panel[data-tone="b"]{--tone:#14b8a6}
+    .el-reveal-5__panel.is-open{visibility:visible;pointer-events:auto}
+    .el-reveal-5__scrim{position:absolute;inset:0;background:color-mix(in srgb,currentColor 9%,transparent);-webkit-backdrop-filter:blur(18px) saturate(1.16);backdrop-filter:blur(18px) saturate(1.16);opacity:0;transition:opacity .18s cubic-bezier(.2,.7,.3,1)}
+    .el-reveal-5__panel.is-open .el-reveal-5__scrim{opacity:1}
+    .el-reveal-5__panel.is-closing .el-reveal-5__scrim{opacity:0;transition-duration:.14s}
+    .el-reveal-5__fill{position:absolute;left:0;right:0;top:0;height:148px;overflow:hidden;border-radius:13px 13px 0 0;background:color-mix(in srgb,currentColor 4%,transparent)}
+    .el-reveal-5__panel.is-play .el-reveal-5__fill{transition:transform .26s cubic-bezier(.2,.7,.3,1)}
+    .el-reveal-5__info{position:absolute;left:0;right:0;top:148px;padding:12px 14px 0;opacity:0;transform:translateY(6px);transition:opacity .18s cubic-bezier(.2,.7,.3,1),transform .18s cubic-bezier(.2,.7,.3,1)}
+    .el-reveal-5__panel.is-open .el-reveal-5__info{opacity:1;transform:translateY(0);transition-delay:.12s,.12s}
+    .el-reveal-5__panel.is-closing .el-reveal-5__info{opacity:0;transform:translateY(4px);transition-delay:0s;transition-duration:.12s}
+    .el-reveal-5__eyebrow{margin:0 0 4px;font-size:10.5px;font-weight:600;letter-spacing:.12em;color:color-mix(in srgb,var(--tone) 82%,transparent)}
+    .el-reveal-5__ptitle{margin:0;font-size:16px;font-weight:650;line-height:1.25;letter-spacing:.01em}
+    .el-reveal-5__panel.is-play .el-reveal-5__ptitle{transition:transform .26s cubic-bezier(.2,.7,.3,1)}
+    .el-reveal-5__pdesc{margin:6px 0 0;font-size:12px;line-height:1.55;color:color-mix(in srgb,currentColor 62%,transparent);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+    .el-reveal-5__prow{display:flex;align-items:baseline;gap:8px;margin:8px 0 0}
+    .el-reveal-5__pprice{font-size:14px;font-weight:650;line-height:1.3;font-variant-numeric:tabular-nums}
+    .el-reveal-5__pbadge{font-size:11px;line-height:1.7;padding:0 7px;border-radius:999px;color:var(--tone);background:color-mix(in srgb,var(--tone) 14%,transparent)}
+    .el-reveal-5__close{position:absolute;top:8px;right:8px;z-index:2;display:grid;place-items:center;width:28px;height:28px;padding:0;border-radius:50%;border:1px solid color-mix(in srgb,currentColor 16%,transparent);background:color-mix(in srgb,currentColor 14%,transparent);color:color-mix(in srgb,currentColor 82%,transparent);cursor:pointer;opacity:0;transition:opacity .18s cubic-bezier(.2,.7,.3,1),background-color .18s cubic-bezier(.2,.7,.3,1)}
+    .el-reveal-5__panel.is-open .el-reveal-5__close{opacity:1;transition-delay:.1s}
+    .el-reveal-5__panel.is-closing .el-reveal-5__close{opacity:0;transition-delay:0s;transition-duration:.1s}
+    .el-reveal-5__close:hover{background:color-mix(in srgb,currentColor 22%,transparent)}
+    .el-reveal-5__close:focus-visible{outline:2px solid var(--tone);outline-offset:2px}
+    .el-reveal-5__x{display:block;width:12px;height:12px}
+    @media (prefers-reduced-motion: reduce){
+      .el-reveal-5__scrim,.el-reveal-5__info,.el-reveal-5__close,.el-reveal-5__card{transition-duration:1ms;transition-delay:0s}
+      .el-reveal-5__panel.is-play .el-reveal-5__fill,.el-reveal-5__panel.is-play .el-reveal-5__ptitle{transition-duration:1ms}
+    }
+  </style>
+  <script>
+    (function () {
+      var s = document.currentScript;
+      var scope = (s && s.closest && s.closest('template')) || (s && s.parentElement) || document;
+      var root = scope.querySelector('.el-reveal-5');
+      if (!root || root.getAttribute('data-el-init') === '1') return;
+      root.setAttribute('data-el-init', '1');
+
+      var panel = root.querySelector('.el-reveal-5__panel');
+      var fill = root.querySelector('.el-reveal-5__fill');
+      var ptitle = root.querySelector('.el-reveal-5__ptitle');
+      var pdesc = root.querySelector('.el-reveal-5__pdesc');
+      var pprice = root.querySelector('.el-reveal-5__pprice');
+      var art = root.querySelector('.el-reveal-5__fill .el-reveal-5__art');
+      var closeBtn = root.querySelector('.el-reveal-5__close');
+      var cards = [].slice.call(root.querySelectorAll('.el-reveal-5__card'));
+      if (!panel || !fill || !ptitle || !closeBtn || !cards.length) return;
+
+      var mq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+      function calm() { return !!(mq && mq.matches); }
+
+      var open = false;
+      var busy = false;
+      var cur = null;
+      var timer = 0;
+      var playing = false;
+
+      function box(el) { return el.getBoundingClientRect(); }
+
+      /* FLIP 的 I：把元素从目标位置，反着摆回旧位置 */
+      function invert(el, from, to) {
+        if (!to.width || !to.height) return;
+        var sx = from.width / to.width;
+        var sy = from.height / to.height;
+        var dx = (from.left + from.width / 2) - (to.left + to.width / 2);
+        var dy = (from.top + from.height / 2) - (to.top + to.height / 2);
+        el.style.transformOrigin = 'center center';
+        el.style.transform = 'translate(' + dx + 'px,' + dy + 'px) scale(' + sx + ',' + sy + ')';
+      }
+
+      function reset(el) { el.style.transform = ''; }
+
+      /* 3. play：把反位撤掉，让它自己飞过去。rAF 与定时器各来一次，后台标签页也不误事 */
+      function play() {
+        if (!playing) return;
+        playing = false;
+        reset(fill);
+        reset(ptitle);
+      }
+
+      function paintCard(card) {
+        var nm = card.querySelector('.el-reveal-5__nm');
+        ptitle.textContent = (nm && nm.textContent) || '';
+        pdesc.textContent = card.getAttribute('data-desc') || '';
+        pprice.textContent = card.getAttribute('data-price') || '';
+        var tone = card.getAttribute('data-tone') || 'a';
+        if (art) art.setAttribute('data-tone', tone);
+        panel.setAttribute('data-tone', tone);
+      }
+
+      function show(card) {
+        if (busy || open) return;
+        var thumb = card.querySelector('.el-reveal-5__thumb');
+        var nm = card.querySelector('.el-reveal-5__nm');
+        if (!thumb || !nm) return;
+
+        /* 1. 先量卡片里缩略图和标题的旧位置 */
+        var fromThumb = box(thumb);
+        var fromTitle = box(nm);
+
+        paintCard(card);
+        cur = card;
+        open = true;
+        card.setAttribute('aria-expanded', 'true');
+        for (var i = 0; i < cards.length; i++) cards[i].setAttribute('tabindex', '-1');
+        panel.setAttribute('aria-hidden', 'false');
+        panel.classList.remove('is-play', 'is-closing');
+        reset(fill);
+        reset(ptitle);
+        panel.classList.add('is-open');
+        root.classList.add('is-open');
+        void panel.offsetWidth; /* 强制重排，目标位置才准 */
+
+        if (!calm()) {
+          /* 2. 面板里的图与标题先落在目标位置（此时是透明的底），再反向位移 */
+          invert(fill, fromThumb, box(fill));
+          invert(ptitle, fromTitle, box(ptitle));
+          void fill.offsetWidth; /* 让 invert 先落到样式里，不参与过渡 */
+          panel.classList.add('is-play');
+          playing = true;
+          requestAnimationFrame(play);
+          setTimeout(play, 48); /* rAF 被挂起时兜底，别把图留在卡片位置 */
+        }
+        closeBtn.focus({ preventScroll: true });
+      }
+
+      function hide() {
+        if (!open || busy) return;
+        busy = true;
+        var card = cur;
+        var thumb = card && card.querySelector('.el-reveal-5__thumb');
+        var nm = card && card.querySelector('.el-reveal-5__nm');
+
+        reset(fill);
+        reset(ptitle);
+        void panel.offsetWidth;
+
+        if (!calm() && thumb && nm) {
+          /* 反向再来一次：目标从面板原位换回卡片的旧位置 */
+          invert(fill, box(thumb), box(fill));
+          invert(ptitle, box(nm), box(ptitle));
+        }
+        panel.classList.add('is-closing');
+        panel.setAttribute('aria-hidden', 'true');
+
+        function done() {
+          if (timer) { clearTimeout(timer); timer = 0; }
+          playing = false;
+          panel.classList.remove('is-open', 'is-play', 'is-closing');
+          root.classList.remove('is-open');
+          reset(fill);
+          reset(ptitle);
+          for (var i = 0; i < cards.length; i++) cards[i].removeAttribute('tabindex');
+          if (card) {
+            card.setAttribute('aria-expanded', 'false');
+            if (card.focus) card.focus({ preventScroll: true });
+          }
+          cur = null;
+          open = false;
+          busy = false;
+        }
+
+        if (calm()) { done(); return; }
+        timer = setTimeout(done, 280);
+      }
+
+      cards.forEach(function (card) {
+        card.addEventListener('click', function () { show(card); });
+      });
+      closeBtn.addEventListener('click', hide);
+      panel.addEventListener('click', function (e) {
+        if (e.target === panel || e.target.classList.contains('el-reveal-5__scrim')) hide();
+      });
+      root.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && open) { e.preventDefault(); hide(); }
+      });
+    })();
+  </script>
+</template>

@@ -4,7 +4,7 @@
 
 | 目录 | 是什么 | 产物 |
 |---|---|---|
-| `elements/` | 54 个可复制的网页元素（九类），单文件构建 | `elements/dist/网页元素库-54个可复制组件-v1.1.html` |
+| `elements/` | 64 个可复制的网页元素（十一类），单文件构建 | `elements/dist/网页元素库-64个可复制组件-v1.2.html` |
 | `skill/` | 「单文件报告页」技能包（v2.1），给 DSH / Grok / 任意 AI 用 | `skill/SKILL.md` + `references/` |
 | `site/` | 在线站构建器：把上面两块合成 `kit.mesmerico.com` | `site/_site/`（部署产物） |
 

@@ -1,0 +1,376 @@
+<template data-el data-cat="cursor" data-name="鼠标跟随 3D" data-desc="卡片随鼠标位置做 rotateX/rotateY 偏转，像在看着你；产品页首屏最常用" data-tags="3D,跟随,视差,产品页,鼠标" data-height="320" data-level="medium">
+  <div class="el-cursor-1">
+    <div class="el-cursor-1__scene">
+      <div class="el-cursor-1__deck">
+        <span class="el-cursor-1__glow" aria-hidden="true"></span>
+        <div class="el-cursor-1__keys" aria-hidden="true">
+          <span class="el-cursor-1__key"></span>
+          <span class="el-cursor-1__key"></span>
+          <span class="el-cursor-1__key"></span>
+          <span class="el-cursor-1__key"></span>
+          <span class="el-cursor-1__key"></span>
+          <span class="el-cursor-1__key"></span>
+          <span class="el-cursor-1__key"></span>
+          <span class="el-cursor-1__key"></span>
+          <span class="el-cursor-1__key"></span>
+          <span class="el-cursor-1__key el-cursor-1__key--wide"></span>
+        </div>
+      </div>
+    </div>
+    <p class="el-cursor-1__hint">鼠标移上来，它会跟着你转</p>
+  </div>
+  <style>
+    .el-cursor-1,
+    .el-cursor-1 * { box-sizing: border-box; }
+    .el-cursor-1 {
+      position: relative;
+      width: 100%;
+      max-width: 320px;
+      margin: 0 auto;
+      color: inherit;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      text-align: center;
+    }
+    /* 透视放在外层，卡片自己只负责旋转，外面看才有纵深 */
+    .el-cursor-1__scene {
+      position: relative;
+      width: 100%;
+      padding: 12px 10px 8px;
+      perspective: 900px;
+      perspective-origin: 50% 45%;
+    }
+    .el-cursor-1__deck {
+      position: relative;
+      width: 100%;
+      height: 168px;
+      padding: 16px;
+      border: 1px solid color-mix(in srgb, currentColor 13%, transparent);
+      border-radius: 14px;
+      background:
+        radial-gradient(120% 90% at 50% -10%, color-mix(in srgb, currentColor 7%, transparent), transparent 68%),
+        color-mix(in srgb, currentColor 4%, transparent);
+      box-shadow:
+        inset 0 1px 0 color-mix(in srgb, currentColor 12%, transparent),
+        0 16px 30px -22px color-mix(in srgb, currentColor 60%, transparent);
+      transform-style: preserve-3d;
+      transform: rotateX(0deg) rotateY(0deg);
+      transition: transform 260ms cubic-bezier(.2, .7, .3, 1);
+      will-change: transform;
+    }
+    /* 跟随鼠标的一团极淡高光，落在卡片表面 */
+    .el-cursor-1__glow {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 200px;
+      height: 200px;
+      margin: -100px 0 0 -100px;
+      border-radius: 50%;
+      background: radial-gradient(closest-side, color-mix(in srgb, #6366f1 26%, transparent), color-mix(in srgb, #6366f1 8%, transparent) 58%, transparent 100%);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 200ms cubic-bezier(.2, .7, .3, 1), transform 120ms cubic-bezier(.2, .7, .3, 1);
+    }
+    .el-cursor-1__keys {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      height: 100%;
+      transform: translateZ(10px);
+    }
+    .el-cursor-1__key {
+      display: block;
+      border: 1px solid color-mix(in srgb, currentColor 15%, transparent);
+      border-radius: 8px;
+      background: linear-gradient(180deg, color-mix(in srgb, currentColor 10%, transparent), color-mix(in srgb, currentColor 5%, transparent));
+      box-shadow:
+        inset 0 1px 0 color-mix(in srgb, currentColor 18%, transparent),
+        inset 0 -2px 4px color-mix(in srgb, currentColor 6%, transparent);
+    }
+    .el-cursor-1__key--wide { grid-column: span 2; }
+    .el-cursor-1__hint {
+      margin: 4px 0 0;
+      font-size: 12px;
+      line-height: 1.5;
+      color: color-mix(in srgb, currentColor 52%, transparent);
+      transition: opacity 200ms cubic-bezier(.2, .7, .3, 1);
+    }
+    .el-cursor-1__scene:hover ~ .el-cursor-1__hint { opacity: .55; }
+    @media (prefers-reduced-motion: reduce) {
+      .el-cursor-1__deck { transition: none; transform: none; }
+      .el-cursor-1__glow { transition: none; display: none; }
+    }
+  </style>
+  <script>
+    (function () {
+      var cur = document.currentScript;
+      var el = null;
+      if (cur) {
+        var n = cur.previousElementSibling;
+        while (n) {
+          if (n.classList && n.classList.contains('el-cursor-1')) { el = n; break; }
+          n = n.previousElementSibling;
+        }
+        if (!el) {
+          var scope = cur.closest('template') || cur.parentElement;
+          if (scope) { el = scope.querySelector('.el-cursor-1'); }
+        }
+      }
+      if (!el || el.dataset.elBound === '1') { return; }
+      el.dataset.elBound = '1';
+
+      var scene = el.querySelector('.el-cursor-1__scene');
+      var deck = el.querySelector('.el-cursor-1__deck');
+      var glow = el.querySelector('.el-cursor-1__glow');
+      if (!scene || !deck || !glow) { return; }
+
+      var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+      if (reduce) { return; }
+
+      var MAX = 14;
+
+      scene.addEventListener('pointermove', function (e) {
+        if (e.pointerType === 'touch') { return; }
+        var r = scene.getBoundingClientRect();
+        if (!r.width || !r.height) { return; }
+        // -1 ~ 1：相对卡片中心的位置
+        var px = (e.clientX - r.left) / r.width - 0.5;
+        var py = (e.clientY - r.top) / r.height - 0.5;
+        var rx = (-py * 2 * MAX).toFixed(2);
+        var ry = (-px * 2 * MAX).toFixed(2);
+        deck.style.transition = 'transform 90ms cubic-bezier(.2, .7, .3, 1)';
+        deck.style.transform = 'rotateX(' + rx + 'deg) rotateY(' + ry + 'deg)';
+        glow.style.transform = 'translate3d(' + (px * r.width * 0.6).toFixed(1) + 'px,' + (py * r.height * 0.6).toFixed(1) + 'px,0)';
+        glow.style.opacity = '1';
+      });
+
+      scene.addEventListener('pointerleave', function () {
+        deck.style.transition = '';
+        deck.style.transform = '';
+        glow.style.transform = '';
+        glow.style.opacity = '';
+      });
+    })();
+  </script>
+</template>
+
+<template data-el data-cat="cursor" data-name="自定义光标" data-desc="把系统箭头换成小点 + 慢半拍跟来的圆圈；悬停按钮时圆圈放大" data-tags="光标,cursor,跟随,延迟,rAF" data-height="320" data-level="medium">
+  <div class="el-cursor-2">
+    <div class="el-cursor-2__stage">
+      <p class="el-cursor-2__eyebrow">CUSTOM CURSOR</p>
+      <p class="el-cursor-2__title">把系统箭头换成它</p>
+      <div class="el-cursor-2__row">
+        <button class="el-cursor-2__btn" type="button">试着指这里</button>
+        <span class="el-cursor-2__card">卡片也能触发</span>
+      </div>
+      <span class="el-cursor-2__dot" aria-hidden="true"></span>
+      <span class="el-cursor-2__ring" aria-hidden="true">
+        <i class="el-cursor-2__ring-in"></i>
+      </span>
+    </div>
+  </div>
+  <style>
+    .el-cursor-2,
+    .el-cursor-2 * { box-sizing: border-box; }
+    .el-cursor-2 {
+      width: 100%;
+      max-width: 340px;
+      margin: 0 auto;
+      color: inherit;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      text-align: left;
+    }
+    /* 只有这一块里换掉系统箭头，页面别处不受影响 */
+    .el-cursor-2__stage {
+      position: relative;
+      overflow: hidden;
+      height: 208px;
+      padding: 20px;
+      border: 1px solid color-mix(in srgb, currentColor 12%, transparent);
+      border-radius: 14px;
+      background:
+        radial-gradient(90% 70% at 18% 0%, color-mix(in srgb, #6366f1 10%, transparent), transparent 70%),
+        color-mix(in srgb, currentColor 3%, transparent);
+      cursor: none;
+      transition: border-color 200ms cubic-bezier(.2, .7, .3, 1);
+    }
+    .el-cursor-2__stage.is-on {
+      border-color: color-mix(in srgb, currentColor 22%, transparent);
+    }
+    .el-cursor-2__eyebrow {
+      margin: 0;
+      font-size: 10.5px;
+      line-height: 1.6;
+      letter-spacing: .16em;
+      color: color-mix(in srgb, currentColor 42%, transparent);
+    }
+    .el-cursor-2__title {
+      margin: 6px 0 0;
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.5;
+      letter-spacing: .01em;
+      color: currentColor;
+    }
+    .el-cursor-2__row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 44px;
+    }
+    .el-cursor-2__btn {
+      height: 34px;
+      padding: 0 14px;
+      border: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+      border-radius: 10px;
+      background: color-mix(in srgb, currentColor 6%, transparent);
+      color: currentColor;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: none;
+      transition: background-color 180ms cubic-bezier(.2, .7, .3, 1),
+                  border-color 180ms cubic-bezier(.2, .7, .3, 1);
+    }
+    .el-cursor-2__btn:hover { background: color-mix(in srgb, currentColor 11%, transparent); }
+    .el-cursor-2__btn:focus-visible {
+      outline: 2px solid #8b8ff9;
+      outline-offset: 2px;
+      cursor: pointer;
+    }
+    .el-cursor-2__card {
+      display: inline-flex;
+      align-items: center;
+      height: 34px;
+      padding: 0 14px;
+      border: 1px dashed color-mix(in srgb, currentColor 22%, transparent);
+      border-radius: 10px;
+      font-size: 12.5px;
+      line-height: 1;
+      color: color-mix(in srgb, currentColor 68%, transparent);
+      cursor: none;
+    }
+    .el-cursor-2__dot {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 6px;
+      height: 6px;
+      margin: -3px 0 0 -3px;
+      border-radius: 50%;
+      background: currentColor;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 180ms cubic-bezier(.2, .7, .3, 1);
+    }
+    .el-cursor-2__ring {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 34px;
+      height: 34px;
+      margin: -17px 0 0 -17px;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 200ms cubic-bezier(.2, .7, .3, 1);
+    }
+    .el-cursor-2__ring-in {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border: 1.5px solid color-mix(in srgb, currentColor 55%, transparent);
+      border-radius: 50%;
+      background: color-mix(in srgb, #6366f1 0%, transparent);
+      transform: scale(1);
+      transition: transform 220ms cubic-bezier(.2, .7, .3, 1),
+                  border-color 220ms cubic-bezier(.2, .7, .3, 1),
+                  background-color 220ms cubic-bezier(.2, .7, .3, 1);
+    }
+    .el-cursor-2__stage.is-on .el-cursor-2__dot,
+    .el-cursor-2__stage.is-on .el-cursor-2__ring { opacity: 1; }
+    .el-cursor-2__ring.is-grow .el-cursor-2__ring-in {
+      transform: scale(1.8);
+      border-color: color-mix(in srgb, #6366f1 78%, transparent);
+      background: color-mix(in srgb, #6366f1 12%, transparent);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .el-cursor-2__stage { cursor: default; }
+      .el-cursor-2__btn,
+      .el-cursor-2__card { cursor: pointer; }
+      .el-cursor-2__dot,
+      .el-cursor-2__ring {
+        opacity: .85;
+        transition: none;
+      }
+      .el-cursor-2__ring-in { transition: none; }
+    }
+  </style>
+  <script>
+    (function () {
+      var cur = document.currentScript;
+      var el = null;
+      if (cur) {
+        var n = cur.previousElementSibling;
+        while (n) {
+          if (n.classList && n.classList.contains('el-cursor-2')) { el = n; break; }
+          n = n.previousElementSibling;
+        }
+        if (!el) {
+          var scope = cur.closest('template') || cur.parentElement;
+          if (scope) { el = scope.querySelector('.el-cursor-2'); }
+        }
+      }
+      if (!el || el.dataset.elBound === '1') { return; }
+      el.dataset.elBound = '1';
+
+      var stage = el.querySelector('.el-cursor-2__stage');
+      var dot = el.querySelector('.el-cursor-2__dot');
+      var ring = el.querySelector('.el-cursor-2__ring');
+      if (!stage || !dot || !ring) { return; }
+
+      var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+      if (reduce) { return; }
+
+      var EASE = 0.12;
+      var tx = 0, ty = 0, cx = 0, cy = 0, raf = 0, active = false;
+
+      function put(node, x, y) {
+        node.style.transform = 'translate3d(' + x.toFixed(2) + 'px, ' + y.toFixed(2) + 'px, 0)';
+      }
+
+      function tick() {
+        raf = 0;
+        cx += (tx - cx) * EASE;
+        cy += (ty - cy) * EASE;
+        put(ring, cx, cy);
+        var left = Math.abs(tx - cx) + Math.abs(ty - cy);
+        if (active || left > 0.4) { raf = window.requestAnimationFrame(tick); }
+      }
+
+      stage.addEventListener('pointerenter', function () {
+        active = true;
+        stage.classList.add('is-on');
+        if (!raf) { raf = window.requestAnimationFrame(tick); }
+      });
+
+      stage.addEventListener('pointermove', function (e) {
+        if (e.pointerType === 'touch') { return; }
+        var r = stage.getBoundingClientRect();
+        if (!r.width || !r.height) { return; }
+        tx = e.clientX - r.left - r.width / 2;
+        ty = e.clientY - r.top - r.height / 2;
+        put(dot, tx, ty);
+        var over = e.target && e.target.closest ? e.target.closest('.el-cursor-2__btn, .el-cursor-2__card') : null;
+        if (over) { ring.classList.add('is-grow'); } else { ring.classList.remove('is-grow'); }
+      });
+
+      stage.addEventListener('pointerleave', function () {
+        active = false;
+        stage.classList.remove('is-on');
+        ring.classList.remove('is-grow');
+      });
+    })();
+  </script>
+</template>
